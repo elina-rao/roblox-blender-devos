@@ -5,6 +5,7 @@
 First public release. Install with `/plugin marketplace add elina-rao/roblox-blender-devos`, then `/plugin install roblox-devos@roblox-blender-devos`.
 
 ### Plugin
+- Works in Codex as is (Codex reads `.claude-plugin/`); tested install from GitHub with codex-cli 0.162.1.
 - Claude Code marketplace: `roblox-devos` (five Dev OS skills, standards, template, vault) and 11 vault topic plugins.
 - SessionStart hook: tells Claude to use the Dev OS skills for any Roblox or Blender task.
 - `building-design`, `blender-roblox` and `luau-engineering` now search the vault first, like `roleplay-systems`.

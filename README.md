@@ -132,6 +132,19 @@ To update later, run `/plugin marketplace update roblox-blender-devos`, then upd
 
 For example: `/plugin install roblox-coding@roblox-blender-devos`. The topic plugins come from the Roblox Obsidian Vault by Filhao2019 (MIT).
 
+### Option A2: install in Codex (OpenAI, works with a ChatGPT plan)
+
+Codex reads the same plugin files, so no extra setup is needed:
+
+```
+codex plugin marketplace add elina-rao/roblox-blender-devos
+codex plugin add roblox-devos@roblox-blender-devos
+```
+
+All five skills load in Codex. The session-start hint is a plugin hook: Codex asks you to review and trust it once, the first time you start Codex after installing. Topic plugins install the same way, for example `codex plugin add roblox-coding@roblox-blender-devos`.
+
+ChatGPT on the web or in the app cannot install this kind of plugin, because the skills need the vault files and a terminal. Use Codex, which signs in with the same ChatGPT account.
+
 ### Option B: clone the repo
 
 ```bash
