@@ -43,6 +43,7 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
 | `scripts/` | `check.sh` (runs every check), `sync_vault.sh`, `vault_search_eval.py` |
+| `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins |
 
 `docs/README.md` maps each document to what it's for.
 
@@ -106,6 +107,30 @@ Search with 2–4 Roblox terms ("MDT dispatch"), not a long question. In a 10-qu
 Choose *Open folder as vault* → `vault/`. The dashboards use these community plugins, which Obsidian offers to install: Dataview, Homepage, QuickAdd, Omnisearch, Style Settings, Tasks, Templater, Kanban, 3D Graph, Graph Insight. Plugin and theme code is not included in this repo; the vault was made with the Minimal theme.
 
 ## 3. Quick start
+
+### Option A: install as Claude Code plugins (no clone needed)
+
+In Claude Code:
+
+```
+/plugin marketplace add elina-rao/roblox-blender-devos
+/plugin install roblox-devos@roblox-blender-devos
+```
+
+`roblox-devos` gives you the five Dev OS skills, the standards, the template and the vault (about 125 MB). You can also install single vault topics from the same marketplace:
+
+| Plugin | Topic |
+|---|---|
+| `roblox-coding` | Luau architecture, data, remotes, anti-exploit, performance |
+| `roblox-game-design` | Loops, retention, monetization, economy |
+| `roblox-top-games` | Studies of the most-played games |
+| `roblox-ui`, `cartoony-ui`, `horror-ui` | UI and GUI styles |
+| `roblox-3d-models`, `voxel-models` | Modelling and asset styles |
+| `roblox-animation`, `roblox-audio`, `roblox-vfx` | Animation, sound, effects |
+
+For example: `/plugin install roblox-coding@roblox-blender-devos`. The topic plugins come from the Roblox Obsidian Vault by Filhao2019 (MIT).
+
+### Option B: clone the repo
 
 ```bash
 git clone <this repo> ~/Developer/roblox-blender-devos

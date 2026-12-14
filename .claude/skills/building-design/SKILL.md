@@ -2,6 +2,7 @@
 name: building-design
 description: Plan Roblox buildings and interiors as real, usable spaces: program, floor plans on a stud grid, circulation, scale, modular kit, materials and lighting; and turn reference photos, videos or floor plans into a buildable plan. Use for "design a police station/hospital/house", "floor plan", "interior", "make this building from this photo", "is this to scale".
 ---
+Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
 
 # Building design
 

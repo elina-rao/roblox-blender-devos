@@ -2,6 +2,7 @@
 name: luau-engineering
 description: Write, review or structure Roblox Luau code: Rojo project layout, modules, client/server split, secure RemoteEvents, DataStores, performance, testing and linting. Use for any Luau script, "set up a Rojo project", "review this script", "is this remote secure", "optimise", or a new game repo.
 ---
+Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
 
 # Luau engineering
 

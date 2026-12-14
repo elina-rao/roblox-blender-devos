@@ -2,6 +2,7 @@
 name: vault-research
 description: Search the local Roblox reference vault (Filhao + LihFolk V2 notes) before designing or coding a Roblox, Blender or game-design topic. Use when a task needs proven patterns, API notes, genre examples or checklists, or the user says "check the vault", "what does the vault say".
 ---
+Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
 
 # Vault research
 

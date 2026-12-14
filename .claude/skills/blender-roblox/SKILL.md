@@ -2,6 +2,7 @@
 name: blender-roblox
 description: Model, clean, validate and export Blender assets for Roblox (props, modular building kits, vehicles, furniture), including scale, naming, UVs, materials, triangle budgets and Studio import settings. Use for "make this in Blender", "export to Roblox", "why is my mesh the wrong size", "asset pipeline".
 ---
+Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
 
 # Blender → Roblox
 
