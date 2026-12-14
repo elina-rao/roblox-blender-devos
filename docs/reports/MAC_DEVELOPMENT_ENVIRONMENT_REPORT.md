@@ -28,7 +28,7 @@ Date: 2026-12-14. Also covers: DISCORD_RESEARCH_REPORT, GITHUB_REPOSITORY_AUDIT,
 | Blender headless (`-b --python`) | Works; used for the pipeline tests | VERIFIED |
 | Terminal / shell | Full | VERIFIED |
 
-macOS App Management blocks Blender's Python from writing `.pyc` into `Blender.app`. Fix used everywhere: `--python-expr "import sys; sys.dont_write_bytecode = True"` (from the earlier LihFolk-Schnell mission, re-confirmed: no prompt appeared this run).
+macOS App Management blocks Blender's Python from writing `.pyc` into `Blender.app`. Fix used everywhere: `--python-expr "import sys; sys.dont_write_bytecode = True"`.
 
 ## 3. Windows gaming PC
 
@@ -48,7 +48,7 @@ Done 2026-12-14 with full-screen control, read-only. Findings: `docs/research/DI
 | New repo `~/Developer/roblox-blender-devos` | created, local commits only, no remote |
 | Vault's own CI workflow (`.github/workflows/vault-checks.yml`) | present, cannot run (no Git remote) |
 
-Status: **PUSHED TO REMOTE** as `elina-rao/roblox-blender-devos` (user approved, 2026-12-14).
+Status: **PUBLIC** as `elina-rao/roblox-blender-devos` (user approved, 2026-12-14).
 
 ## 6. External research progress
 
