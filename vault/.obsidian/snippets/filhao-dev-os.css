@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Filhao Dev OS — one modular snippet, built on the Minimal theme.
+   Sections: 1 palette · 2 typography · 3 headings · 4 callouts · 5 tables
+             6 code · 7 tags · 8 nav cards (.cssclasses: filhao-home / filhao-moc)
+             9 dashboards (.cssclasses: filhao-dashboard) · 10 images · 11 canvas
+   Everything is scoped to variables or opt-in classes, so Minimal still works.
+   Opt in per note with frontmatter:  cssclasses: [filhao-home]
+   ========================================================================== */
+
+/* 1 — palette: deep slate with a Roblox-blue accent ----------------------- */
+.theme-dark {
+  --accent-h: 211;
+  --accent-s: 90%;
+  --accent-l: 60%;
+  --background-primary: #14171c;
+  --background-primary-alt: #191d24;
+  --background-secondary: #101318;
+  --background-modifier-border: #262c36;
+  --text-normal: #d7dce4;
+  --text-muted: #9099a8;
+  --filhao-ok: #4cc38a;
+  --filhao-warn: #e5a93c;
+  --filhao-bad: #e5534b;
+  --filhao-card: #1a1f27;
+  --filhao-card-border: #2a313c;
+}
+.theme-light {
+  --accent-h: 211;
+  --accent-s: 85%;
+  --accent-l: 45%;
+  --filhao-ok: #1f9d63;
+  --filhao-warn: #b9770e;
+  --filhao-bad: #c0392b;
+  --filhao-card: #f4f6f9;
+  --filhao-card-border: #d9dee6;
+}
+
+/* 2 — typography ---------------------------------------------------------- */
+body {
+  --font-text-theme: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-monospace-theme: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --line-height-normal: 1.6;
+}
+
+/* 3 — heading hierarchy --------------------------------------------------- */
+.markdown-rendered h1, .markdown-source-view.mod-cm6 .cm-header-1 {
+  letter-spacing: -0.01em;
+}
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.2em;
+}
+.markdown-rendered h3 { color: var(--text-accent); }
+
+/* 4 — callouts: Roblox-dev flavoured types -------------------------------- */
+.callout[data-callout="studio"]   { --callout-color: 0, 162, 255; --callout-icon: lucide-box; }
+.callout[data-callout="luau"]     { --callout-color: 76, 195, 138; --callout-icon: lucide-code-2; }
+.callout[data-callout="security"] { --callout-color: 229, 83, 75; --callout-icon: lucide-shield-alert; }
+.callout[data-callout="perf"]     { --callout-color: 229, 169, 60; --callout-icon: lucide-gauge; }
+.callout[data-callout="verified"] { --callout-color: 76, 195, 138; --callout-icon: lucide-badge-check; }
+.callout[data-callout="untested"] { --callout-color: 229, 169, 60; --callout-icon: lucide-flask-conical; }
+.callout[data-callout="planned"]  { --callout-color: 144, 153, 168; --callout-icon: lucide-clipboard-list; }
+.callout { border-radius: 8px; }
+
+/* 5 — tables --------------------------------------------------------------- */
+.markdown-rendered table { border-radius: 8px; overflow: hidden; }
+.markdown-rendered thead th {
+  background: var(--background-secondary);
+  border-bottom: 2px solid var(--interactive-accent);
+}
+.markdown-rendered tbody tr:nth-child(even) td { background: var(--background-primary-alt); }
+
+/* 6 — code blocks ---------------------------------------------------------- */
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 6px;
+}
+
+/* 7 — status chips: tag the status property/tag to colour it ---------------- */
+a.tag[href="#verified"]  { color: var(--filhao-ok);   background: color-mix(in srgb, var(--filhao-ok) 15%, transparent); }
+a.tag[href="#untested"]  { color: var(--filhao-warn); background: color-mix(in srgb, var(--filhao-warn) 15%, transparent); }
+a.tag[href="#stub"]      { color: var(--filhao-bad);  background: color-mix(in srgb, var(--filhao-bad) 15%, transparent); }
+
+/* 8 — nav cards: tables in notes with cssclasses filhao-home / filhao-moc -- */
+.filhao-home table, .filhao-moc table, .filhao-dashboard table { width: 100%; }
+.filhao-home tbody tr:hover td,
+.filhao-moc tbody tr:hover td,
+.filhao-dashboard tbody tr:hover td { background: var(--background-modifier-hover); }
+.filhao-home blockquote, .filhao-moc blockquote, .filhao-dashboard blockquote {
+  background: var(--filhao-card);
+  border: 1px solid var(--filhao-card-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 8px;
+  padding: 0.6em 1em;
+}
+
+/* 9 — dashboards: Dataview tables and lists --------------------------------- */
+.filhao-dashboard .dataview.table-view-table { font-size: 0.92em; }
+.filhao-dashboard .dataview.table-view-table thead th { text-transform: uppercase; font-size: 0.78em; letter-spacing: 0.05em; }
+.filhao-dashboard .block-language-dataview { margin-block: 0.6em 1.2em; }
+
+/* 10 — images -------------------------------------------------------------- */
+.markdown-rendered img { border-radius: 6px; }
+.markdown-rendered .image-embed img { border: 1px solid var(--background-modifier-border); }
+
+/* 11 — canvas -------------------------------------------------------------- */
+.canvas-node-container { border-radius: 10px; }

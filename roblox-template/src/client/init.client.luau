@@ -1,0 +1,2 @@
+--!strict
+-- Client entry point. Controllers go here; never trust or store authority on the client.

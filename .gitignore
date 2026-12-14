@@ -1,0 +1,24 @@
+# OS / editors
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+# Build output and generated files
+*.rbxl
+*.rbxlx
+roblox.yml
+roblox-template/roblox.yml
+# Blender sources and exports belong in art-source / game repos, not here
+*.blend
+*.blend1
+*.fbx
+*.glb
+*.gltf
+# Downloads and archives never get committed
+*.zip
+# Local-only notes
+.claude/settings.local.json
+local/
+
+# The vault keeps one small original example model
+!vault/_Media/Voxel/*.glb

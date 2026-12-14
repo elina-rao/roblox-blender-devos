@@ -1,0 +1,160 @@
+"""Validate and export Blender assets for Roblox Studio.
+
+Run headless (Blender 5.x; tested on 5.2.2 LTS):
+
+  /Applications/Blender.app/Contents/MacOS/Blender -b path/to/asset.blend \
+    --factory-startup --python-exit-code 1 \
+    --python-expr "import sys; sys.dont_write_bytecode = True" \
+    --python blender/devos_asset.py -- --out exports/ [--format fbx|glb] [--max-tris 10000] [--max-materials 4]
+
+`sys.dont_write_bytecode` stops Blender's Python from writing .pyc files into
+Blender.app, which macOS App Management blocks.
+
+Scale contract: 1 Blender unit = 1 stud. Import in Studio with
+File Geometry > Scale Unit = Stud, World Forward = Front, World Up = Top.
+Settings follow the Roblox Creator docs page "Blender" (art/blender.md).
+"""
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+
+NAME_RE = re.compile(r"^(SM|SK|COL)_[A-Za-z0-9]+(_[A-Za-z0-9]+)*$")
+DEFAULT_MAX_TRIS = 10_000  # Roblox MeshPart import limit is higher; this is a house budget per object
+DEFAULT_MAX_MATERIALS = 4
+
+
+def mesh_objects(scene):
+    return [o for o in scene.objects if o.type == "MESH"]
+
+
+def tri_count(obj):
+    mesh = obj.data
+    mesh.calc_loop_triangles()
+    return len(mesh.loop_triangles)
+
+
+def check_object(obj, max_tris, max_materials):
+    """Return a list of problem strings for one mesh object (empty = pass)."""
+    problems = []
+    if not NAME_RE.match(obj.name):
+        problems.append(f"name '{obj.name}' must match SM_/SK_/COL_ + PascalCase parts")
+    if any(not math.isclose(s, 1.0, abs_tol=1e-4) for s in obj.scale):
+        problems.append(f"unapplied scale {tuple(round(s, 4) for s in obj.scale)} (Ctrl+A > Scale)")
+    if any(not math.isclose(r, 0.0, abs_tol=1e-4) for r in obj.rotation_euler):
+        problems.append("unapplied rotation (Ctrl+A > Rotation)")
+    tris = tri_count(obj)
+    if tris > max_tris:
+        problems.append(f"{tris} triangles > budget {max_tris}")
+    used = {s.material.name for s in obj.material_slots if s.material}
+    if len(used) > max_materials:
+        problems.append(f"{len(used)} materials > budget {max_materials}")
+    if not obj.name.startswith("COL_") and len(obj.data.polygons) and not obj.data.uv_layers:
+        problems.append("no UV map")
+    problems += geometry_problems(obj)
+    return problems
+
+
+def geometry_problems(obj):
+    """Origin, non-manifold edges and inverted normals."""
+    problems = []
+    verts = [v.co for v in obj.data.vertices]  # bound_box can be stale in background mode
+    lo = [min(v[i] for v in verts) - 0.01 for i in range(3)] if verts else []
+    hi = [max(v[i] for v in verts) + 0.01 for i in range(3)] if verts else []
+    if verts and not all(lo[i] <= 0 <= hi[i] for i in range(3)):
+        problems.append("origin is outside the mesh bounds (Set Origin > Origin to Geometry, or to the base)")
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(obj.data)
+        bad = sum(1 for e in bm.edges if len(e.link_faces) == 0 or len(e.link_faces) > 2)
+        open_edges = sum(1 for e in bm.edges if len(e.link_faces) == 1)
+        if bad:
+            problems.append(f"{bad} non-manifold edges (loose or shared by 3+ faces)")
+        if open_edges and obj.name.startswith("COL_"):
+            problems.append(f"collision mesh is not closed ({open_edges} open edges)")
+        if not bad and not open_edges and bm.faces and bm.calc_volume(signed=True) < 0:
+            problems.append("normals point inward (Mesh > Normals > Recalculate Outside)")
+    finally:
+        bm.free()
+    return problems
+
+
+def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS):
+    objs = mesh_objects(scene)
+    result = {"objects": [], "ok": bool(objs)}
+    if not objs:
+        result["error"] = "scene has no mesh objects"
+    for obj in objs:
+        problems = check_object(obj, max_tris, max_materials)
+        dims = [round(d, 3) for d in obj.dimensions]
+        result["objects"].append({
+            "name": obj.name,
+            "triangles": tri_count(obj),
+            "materials": sorted({s.material.name for s in obj.material_slots if s.material}),
+            "dimensions_studs": dims,
+            "problems": problems,
+        })
+        if problems:
+            result["ok"] = False
+    return result
+
+
+def export(out_dir, fmt):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = Path(bpy.data.filepath).stem or "untitled"
+    path = out_dir / f"{stem}.{fmt}"
+    if fmt == "fbx":
+        bpy.ops.export_scene.fbx(
+            filepath=str(path),
+            apply_scale_options="FBX_SCALE_UNITS",  # Roblox docs: "recommended way to export .fbx files at the same scale"
+            axis_forward="Z",
+            axis_up="Y",
+            object_types={"MESH", "ARMATURE", "EMPTY"},
+            use_mesh_modifiers=True,
+            add_leaf_bones=False,
+            bake_anim=False,
+        )
+    elif fmt == "glb":
+        bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_apply=True)
+    else:
+        raise ValueError(f"unknown format {fmt}")
+    return path
+
+
+def main(argv):
+    p = argparse.ArgumentParser(prog="devos_asset")
+    p.add_argument("--out", help="export folder; omit to validate only")
+    p.add_argument("--format", choices=["fbx", "glb"], default="fbx")
+    p.add_argument("--max-tris", type=int, default=DEFAULT_MAX_TRIS)
+    p.add_argument("--max-materials", type=int, default=DEFAULT_MAX_MATERIALS)
+    p.add_argument("--force", action="store_true", help="export even if validation fails")
+    args = p.parse_args(argv)
+
+    result = report(bpy.context.scene, args.max_tris, args.max_materials)
+    if args.out and (result["ok"] or args.force):
+        path = export(args.out, args.format)
+        result["export"] = {
+            "file": path.name,
+            "format": args.format,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "blender": bpy.app.version_string,
+            "source": bpy.data.filepath,
+            "import_settings": {"Scale Unit": "Stud", "World Forward": "Front", "World Up": "Top"},
+            "status": "exported-not-imported",  # set to "tested" only after a Studio import check
+        }
+        path.with_suffix(".json").write_text(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=2))
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    sys.exit(main(argv))

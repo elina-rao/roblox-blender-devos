@@ -1,0 +1,79 @@
+{
+    "items":  [
+                  {
+                      "type":  "file",
+                      "path":  "00 Home.md",
+                      "title":  "Home"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Development Dashboard.md",
+                      "title":  "Development Dashboard"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Getting Started.md",
+                      "title":  "Getting Started"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Asset Library.md",
+                      "title":  "Asset Library"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Reference Library.md",
+                      "title":  "Reference Library"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Learning Dashboard.md",
+                      "title":  "Learning Dashboard"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Workflow Index.md",
+                      "title":  "Workflow Index"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/Technical Documentation Index.md",
+                      "title":  "Technical Docs"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "00 Dashboards/System Documentation.md",
+                      "title":  "System Documentation"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "12 Roleplay Systems/Roleplay Systems MOC.md",
+                      "title":  "Roleplay Systems"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "13 Environment Building/Environment Building MOC.md",
+                      "title":  "Environment Building"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "14 Projects/Projects MOC.md",
+                      "title":  "Projects"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "15 Engineering Practice/Engineering Practice MOC.md",
+                      "title":  "Engineering Practice"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "11 LihFolk V2/00 Start Here.md",
+                      "title":  "LihFolk Start Here"
+                  },
+                  {
+                      "type":  "file",
+                      "path":  "11 LihFolk V2/SYMPTOMS.md",
+                      "title":  "Symptoms"
+                  }
+              ]
+}

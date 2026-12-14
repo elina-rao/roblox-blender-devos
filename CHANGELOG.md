@@ -1,0 +1,27 @@
+# Changelog
+
+## Unreleased — 2026-12-14
+
+First version of the Dev OS, built on the architecture audit of the same day.
+
+### Packaged for sharing 2026-12-14
+- `vault/` bundled (Filhao2019 MIT + LihFolk V2 CC BY 4.0 + Dev OS folders); `README.md`, `CREDITS.md`, `LICENSE` (MIT for original work).
+- Agent paths now point at `vault/`; `scripts/sync_vault.sh` refreshes it.
+
+### Verified 2026-12-14 (later the same day)
+- Studio 3D import of the exported test cube: 4.000 × 4.000 × 4.000 studs.
+- Job remote in Play mode (1 client): bad ids ignored, cooldown holds.
+- Avatar measured at 5.60 studs; static camera check of corridor, door, ceiling.
+- Vault set to Keep Downloaded; search and unit tests run.
+- Discord read-only research: `docs/research/DISCORD_COMMUNITY_RESEARCH.md`.
+
+### Added
+- `CLAUDE.md` core (~40 lines) with task sizing, rules and approval list.
+- Skills: `roleplay-systems`, `building-design`, `luau-engineering`, `blender-roblox`, `vault-research` (replace the vault's 9 `filhao-*` skills for work on this Mac).
+- Building and interior standard (official 28 cm stud, touch vs space sizes, dimension table, 11 room programs, kit rules, budgets).
+- Architectural planning and reference-to-Roblox workflows.
+- Blender → Roblox pipeline doc and `blender/devos_asset.py` validator/exporter with 7 self-tests.
+- `roblox-template/`: Rokit-pinned Rojo project, `Guard` validation module, example secure remote, 16 Luau tests.
+- Roleplay research: role loops, economy numbers, authority table, build order.
+- Architecture, source-of-truth, git policy, resource inventory, environment, weakness and verification reports.
+- `scripts/check.sh` running every check.

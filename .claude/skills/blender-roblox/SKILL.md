@@ -1,0 +1,17 @@
+---
+name: blender-roblox
+description: Model, clean, validate and export Blender assets for Roblox (props, modular building kits, vehicles, furniture), including scale, naming, UVs, materials, triangle budgets and Studio import settings. Use for "make this in Blender", "export to Roblox", "why is my mesh the wrong size", "asset pipeline".
+---
+
+# Blender → Roblox
+
+Read `docs/pipelines/BLENDER_TO_ROBLOX_PIPELINE.md` (contract table + steps). Key points:
+- 1 Blender unit = 1 stud. Sizes from `docs/standards/BUILDING_AND_INTERIOR_DESIGN_STANDARD.md`.
+- Names `SM_/SK_/COL_` + PascalCase; transforms applied; ≤ 4 materials; triangle budget per object.
+- Validate and export headless with `blender/devos_asset.py` (command in the pipeline doc). Always include
+  `--python-expr "import sys; sys.dont_write_bytecode = True"` on macOS.
+- Scripted modelling: write a bpy script, run it headless, then validate. Do not hand-edit .blend files you cannot inspect.
+- Studio import: Scale Unit = Stud, Forward = Front, Up = Top. The sidecar stays `exported-not-imported` until checked in Studio.
+
+Blender is at `/Applications/Blender.app/Contents/MacOS/Blender` (5.2.2 LTS). After a Blender upgrade, re-run `scripts/check.sh`.
+Licensed packs (folk-treadmills, roblox-map-builder, LihFolk voxel) may be used for the user's own work only; never copy them into a repo.

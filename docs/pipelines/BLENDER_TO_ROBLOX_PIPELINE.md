@@ -1,0 +1,53 @@
+# Blender → Roblox Pipeline
+
+Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (7 checks, all pass).
+
+## Contract
+
+| Item | Rule | Source |
+|---|---|---|
+| Units | 1 Blender unit = 1 stud. Leave Scene Unit Scale at 1.0 | Roblox docs `art/blender.md` (DOCUMENTED CLAIM); round trip DEMONSTRATED |
+| FBX export | Apply Scaling = FBX Unit Scale, Forward = Z, Up = Y, no leaf bones | Roblox docs `art/blender.md` |
+| Studio import | Scale Unit = Stud, World Forward = Front, World Up = Top, Insert Using Scene Position if placing a kit | Roblox docs `art/blender.md` |
+| Transforms | Scale and rotation applied (1,1,1 / 0,0,0) | enforced by the validator |
+| Names | `SM_` static mesh, `SK_` skinned mesh, `COL_` collision helper, PascalCase parts | enforced |
+| Materials | ≤ 4 per object (aim 1–2); PBR textures as separate files | enforced (count) |
+| Triangles | house budget per object, default 10,000; kit pieces 2,000 | enforced |
+| UVs | every visible mesh has a UV map | enforced |
+| Origin | bottom-centre of the footprint, on the grid | **not** enforced yet (manual check) |
+
+Formats: **FBX** for meshes and rigs (Roblox's main documented path). **glTF/GLB** works too (`--format glb`) and keeps PBR materials; use it when the importer's material mapping is wanted. OBJ only for simple static meshes.
+
+## Steps
+
+1. **Prepare.** One `.blend` per asset or kit. Collections: `EXPORT` (what ships), `WIP`, `REF`. Keep `.blend` files outside Git (`~/Developer/art-source/<game>/`, backed up).
+2. **Model to studs.** Use the building standard's sizes. Snap to the 4-stud grid (Blender snapping increment 1, grid scale 1).
+3. **Clean.** Apply transforms (Ctrl+A), recalculate normals, remove loose geometry, merge by distance.
+4. **UV + materials.** One UV map, texel density consistent across a kit. Bake detail to textures rather than adding geometry.
+5. **Validate and export (headless):**
+
+   ```bash
+   /Applications/Blender.app/Contents/MacOS/Blender -b ~/Developer/art-source/<game>/<asset>.blend \
+     --factory-startup --python-exit-code 1 \
+     --python-expr "import sys; sys.dont_write_bytecode = True" \
+     --python ~/Developer/roblox-blender-devos/blender/devos_asset.py -- --out <game-repo>/art/exports --max-tris 2000
+   ```
+
+   Exit code 0 means valid and exported. The sidecar `<asset>.json` records triangles, materials, size in studs, SHA-256, Blender version and import settings, with `status: exported-not-imported`.
+   The `sys.dont_write_bytecode` line matters on macOS: it stops Blender writing `.pyc` files into `Blender.app`, which App Management blocks.
+6. **Import into Studio.** File > Import (3D Importer) with the settings above. Check the preview's warnings. **Untick "Upload to Roblox" for tests**: it is on by default and creates an asset on the account.
+7. **Check in Studio.** Size against a 4-stud part; orientation; pivot; `CollisionFidelity` (Box for walls/floors, Hull for props, PreciseConvexDecomposition only if needed); `RenderFidelity` Automatic.
+8. **Record.** Set the sidecar `status` to `tested` only after steps 6–7 pass. Commit export + sidecar to the game repo.
+9. **Optimise.** Check draw calls and memory in the busiest scene. Reuse meshes (same MeshId) instead of unique copies.
+
+## Rojo live sync (code)
+
+Per game: `roblox-template/scripts/dev.sh` (copied into each game repo) (runs `rokit install`, then `rojo serve`). One-time Studio setup, done on this Mac 2026-12-14: Plugins → Manage Plugins → Rojo → allow HTTP to `localhost:34872` only, and allow Script Injection. Then `rojo serve` in the game repo and press Connect.
+
+## Known limits
+
+- Non-manifold and normal checks run on the base mesh, before modifiers.
+- Studio import is manual. Open Cloud asset upload is not set up and needs an API key (user approval).
+- Armatures and animation export are untested here; use the `animate-roblox-characters` resource (MIT) when needed.
+- Blender's Python API changes between versions; re-run the self-test after every Blender upgrade.

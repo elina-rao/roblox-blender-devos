@@ -1,0 +1,6 @@
+# Pinned toolchain. Run `rokit install` in a new game repo.
+[tools]
+rojo = "rojo-rbx/rojo@7.7.1"
+stylua = "JohnnyMorganz/StyLua@2.6.0"
+selene = "Kampfkarren/selene@0.32.0"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.71.0" # type checker; needs `rokit trust JohnnyMorganz/luau-lsp` once

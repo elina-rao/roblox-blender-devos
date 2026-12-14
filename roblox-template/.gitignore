@@ -1,0 +1,7 @@
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+roblox.yml
+roblox.yml.lock
+.DS_Store

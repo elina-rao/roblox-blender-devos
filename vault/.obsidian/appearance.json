@@ -1,0 +1,9 @@
+{
+  "showRibbon": true,
+  "theme": "obsidian",
+  "cssTheme": "Minimal",
+  "enabledCssSnippets": [
+    "filhao-dev-os"
+  ],
+  "baseFontSize": 16
+}

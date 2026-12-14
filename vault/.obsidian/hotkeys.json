@@ -1,0 +1,37 @@
+{
+    "templater-obsidian:insert-templater":  [
+                                                {
+                                                    "modifiers":  [
+                                                                      "Alt"
+                                                                  ],
+                                                    "key":  "T"
+                                                }
+                                            ],
+    "templater-obsidian:create-new-note-from-template":  [
+                                                             {
+                                                                 "modifiers":  [
+                                                                                   "Alt",
+                                                                                   "Ctrl"
+                                                                               ],
+                                                                 "key":  "N"
+                                                             }
+                                                         ],
+    "homepage:open-homepage":  [
+                                   {
+                                       "modifiers":  [
+                                                         "Alt",
+                                                         "Ctrl"
+                                                     ],
+                                       "key":  "H"
+                                   }
+                               ],
+    "omnisearch:show-modal":  [
+                                  {
+                                      "modifiers":  [
+                                                        "Alt",
+                                                        "Ctrl"
+                                                    ],
+                                      "key":  "O"
+                                  }
+                              ]
+}
