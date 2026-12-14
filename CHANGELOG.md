@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — 2026-12-14
+## 1.0.0 — 2026-12-14
+
+First public release. Install with `/plugin marketplace add elina-rao/roblox-blender-devos`, then `/plugin install roblox-devos@roblox-blender-devos`.
+
+### Plugin
+- Claude Code marketplace: `roblox-devos` (five Dev OS skills, standards, template, vault) and 11 vault topic plugins.
+- SessionStart hook: tells Claude to use the Dev OS skills for any Roblox or Blender task.
+- `building-design`, `blender-roblox` and `luau-engineering` now search the vault first, like `roleplay-systems`.
+- `roblox-devos` now has a version (1.0.0). Installed copies update only when this number goes up.
 
 First version of the Dev OS, built on the architecture audit of the same day.
 

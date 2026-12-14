@@ -117,7 +117,9 @@ In Claude Code:
 /plugin install roblox-devos@roblox-blender-devos
 ```
 
-`roblox-devos` gives you the five Dev OS skills, the standards, the template and the vault (about 125 MB). Once installed, it tells Claude at the start of every session to use these skills for any Roblox or Blender task, so you don't have to ask for them. You can also install single vault topics from the same marketplace:
+`roblox-devos` gives you the five Dev OS skills, the standards, the template and the vault (about 125 MB). Once installed, it tells Claude at the start of every session to use these skills for any Roblox or Blender task, so you don't have to ask for them.
+
+To update later, run `/plugin marketplace update roblox-blender-devos`, then update `roblox-devos` from `/plugin`. Each release on the [Releases page](https://github.com/elina-rao/roblox-blender-devos/releases) has a new version number and a `vault` zip you can open in Obsidian. You can also install single vault topics from the same marketplace:
 
 | Plugin | Topic |
 |---|---|

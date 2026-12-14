@@ -6,6 +6,8 @@ Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this s
 
 # Building design
 
+First, search the vault for the topic with the `vault-research` steps (2–4 Roblox terms, e.g. "police station layout", "modular building") and read the best matching section. Skip only for a one-line fact you already have from the docs below. Cite the notes you use.
+
 Read only what the task needs:
 - Always: `docs/standards/BUILDING_AND_INTERIOR_DESIGN_STANDARD.md` §1–2 (scale and dimensions).
 - New building or interior: `docs/workflows/ARCHITECTURAL_PLANNING_WORKFLOW.md` and standard §4 (room programs).

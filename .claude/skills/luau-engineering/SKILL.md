@@ -6,6 +6,8 @@ Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this s
 
 # Luau engineering
 
+First, search the vault for the topic with the `vault-research` steps (2–4 Roblox terms, e.g. "session lock datastore", "remote security") and read the best matching section. Skip only for a one-line fact you already have from the docs below. Cite the notes you use.
+
 New game repo:
 1. Copy `roblox-template/` to `~/Developer/<game>` (not iCloud). `git init`, then `rokit install`.
 2. Code-only Rojo mapping: `src/shared` → ReplicatedStorage.Shared, `src/server` → ServerScriptService.Server, `src/client` → StarterPlayerScripts.Client. Maps, models and UI stay in the place file.
