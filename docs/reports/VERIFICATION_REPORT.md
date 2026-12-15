@@ -75,5 +75,5 @@ Limits, still open:
 
 ## Repository state
 
-PUSHED TO REMOTE: private repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Not public, no releases, no licence file.
+PUSHED TO REMOTE: repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Public, with release `v1.0.0` (published 2026-12-14) and an MIT `LICENSE` file (checked on GitHub 2026-12-15).
 Nothing in the vault, the architecture audit or `~/Downloads` was modified. Changes outside the repo: the vault folder is set to iCloud "Keep Downloaded" (Finder) and was downloaded with `brctl download`. Studio test work ran in a scratch place file (`devos-test.rbxl` in the session scratch folder), not saved, not in any game.
