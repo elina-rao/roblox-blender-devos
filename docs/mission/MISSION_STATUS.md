@@ -30,7 +30,7 @@ The mission asked for several tracking files. Existing reports already cover som
 | # | Phase | State |
 |---|---|---|
 | 1 | Baseline and repository audit | DONE 2026-12-15 (`BASELINE_ASSESSMENT_2026-12-15.md`) |
-| 2 | Professional project foundation | PARTIAL 2026-12-15: changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI never run on GitHub; no push yet. No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
+| 2 | Professional project foundation | PARTIAL 2026-12-15: changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI `static` job passed on GitHub via PR 1 (not merged). No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
 | 3 | Research infrastructure (skills, coverage files) | DONE 2026-12-15 (written; skills not yet run on real material) |
 | 4 | Community mapping (Discord) | NOT STARTED |
 | 5 | Deep community research | NOT STARTED |
@@ -52,14 +52,15 @@ The mission asked for several tracking files. Existing reports already cover som
 
 ## Next actions (in order)
 
-1. **Phase 2 rest:** ask the user to approve a push of `mission/devos-os` (or a PR) so `.github/workflows/check.yml` runs once on GitHub; only then mark CI done and consider a CI badge. The workflow covers vault tests and check, JSON, skill frontmatter, doc paths and secret scan; Luau/Blender steps stay local in `scripts/check.sh`.
-3. **Phase 3:** write research skills (community research, resource and archive inspection with licence review, cross-source synthesis) and `RESEARCH_COVERAGE.md`.
-4. **Phase 4–5:** Discord full read-only pass in the 4 priority servers (FWJ Studios, Two Brick Studio, Millionaires Club, Roblox Studio Community) via the desktop app. Private notes in `local/`.
-5. **Phase 6:** list downloads as DISCOVERED; ask the user per batch.
+1. **CI:** pull request https://github.com/elina-rao/roblox-blender-devos/pull/1 (opened 2026-12-15 with the user's approval, not merged). The `static` job passed on GitHub (run 49521303228). Merge only on the user's approval; then Phase 2 and the roadmap CI row can be marked DONE.
+2. **Phase 4-5:** Discord full read-only pass in the 4 priority servers (FWJ Studios, Two Brick Studio, Millionaires Club, Roblox Studio Community) via Vesktop. Private notes in `local/`. Blocked right now: see Blockers.
+3. **Phase 6:** list downloads as DISCOVERED; ask the user per batch.
+4. **Phases 7-13:** see the table above.
 
 ## Blockers and limits
 
-- Pushing to GitHub needs the user's approval (the repo is public). All commits stay local until then.
+- Pushing to `main`, merging and releases need the user's approval (the repo is public). The branch and PR 1 were approved.
 - Downloads need approval per batch (ADR-20).
 - Discord research uses a lot of plan usage. Stop at 80 % with a `HANDOFF.md` (user's usage guard).
+- Vesktop's window is on a full-screen Space, so background clicks are refused and the window cannot be moved (2026-12-15). Fix: the user switches to a normal desktop Space, or approves full-screen control. Only the FWJ Studios channel list was seen (screenshot); no coverage counted.
 - `~/Documents/Roblox-DevOS-Vault` reads very slowly (`vault.py check` > 200 s). Do not use it as a work copy.
