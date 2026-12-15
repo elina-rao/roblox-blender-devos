@@ -2,6 +2,7 @@
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -210,7 +211,11 @@ class Hardening(unittest.TestCase):
     # --- malicious or damaged archives ---
 
     def test_unsafe_names_are_refused(self):
-        for name in ('../evil.md', '/abs.md', 'C:evil.md', 'a\\b.md', 'con.md', 'dir/trailing.', 'x\x01.md'):
+        # On Windows, zipfile itself reads 'a\\b.md' as the safe path 'a/b.md'; '..\\' must still be refused.
+        names = ['../evil.md', '..\\evil.md', '/abs.md', 'C:evil.md', 'con.md', 'dir/trailing.', 'x\x01.md']
+        if os.name != 'nt':
+            names.append('a\\b.md')
+        for name in names:
             path = self.tmp / 'bad.zip'
             with zipfile.ZipFile(path, 'w') as z:
                 z.writestr('Roblox-DevOS-Vault/_tools/vault.py', 'x')
@@ -255,6 +260,19 @@ class Hardening(unittest.TestCase):
         self.assertEqual((outside / 'note.md').read_text(), 'old\n')
         self.assertFalse((outside / 'added.md').exists())
         self.assertIn('symbolic link', (self.vault / '.devos' / 'last-update.md').read_text())
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows junctions')
+    def test_junction_in_vault_is_never_written_through(self):
+        outside = self.tmp / 'outside'
+        outside.mkdir()
+        (outside / 'note.md').write_text('old\n')
+        self.build({'Linked/note.md': 'old\n'}, {'Linked/note.md': 'new\n'})
+        shutil.rmtree(self.vault / 'Linked')
+        subprocess.run(['cmd', '/c', 'mklink', '/J', str(self.vault / 'Linked'), str(outside)], check=True,
+                       capture_output=True)
+        self.assertTrue(update.is_link(self.vault / 'Linked'))
+        self.apply()
+        self.assertEqual((outside / 'note.md').read_text(), 'old\n')
 
     # --- checksums and downloads ---
 

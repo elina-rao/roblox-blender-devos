@@ -21,6 +21,7 @@ import os
 import re
 import shutil
 import ssl
+import stat
 import subprocess
 import sys
 import tempfile
@@ -133,7 +134,12 @@ class Release:
 
 
 def is_link(path):
-    return path.is_symlink() or bool(getattr(path, 'is_junction', lambda: False)())
+    """A symlink, or a Windows junction (Path.is_junction only exists from Python 3.12)."""
+    try:
+        info = os.lstat(path)
+    except OSError:
+        return False
+    return stat.S_ISLNK(info.st_mode) or getattr(info, 'st_reparse_tag', 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
 
 
 def scan_disk(root):
