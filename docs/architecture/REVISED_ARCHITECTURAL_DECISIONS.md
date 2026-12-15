@@ -25,7 +25,7 @@ Also covers: SECOND_STAGE_ARCHITECTURE_REVIEW. Builds on `~/Documents/Roblox-Obs
 | 06 `.blend` outside Git | Kept | DOCUMENTED (`*.blend` ignored) |
 | 07 Tiny core, task skills, hooks | Core + skills done. **Hooks deferred**: no enforcement need yet that `scripts/check.sh` doesn't cover; hooks change user settings | PARTIAL |
 | 08 One knowledge path: `vault.py` | Kept | IMPLEMENTED (`vault-research`); search quality not measured |
-| 09 Official Studio MCP only, test places only | Kept | DOCUMENTED; Studio MCP is installed (`StudioMCP` process) but no Studio instance connected during this run |
+| 09 Official Studio MCP only, test places only | Kept | IMPLEMENTED: connection verified 2026-12-14 once Studio was opened and signed in by hand (`MAC_DEVELOPMENT_ENVIRONMENT_REPORT.md`, `VERIFICATION_REPORT.md`). Connection checklist: `docs/workflows/STUDIO_MCP_CONNECTION_CHECKLIST.md` (not yet run as a checklist) |
 | 10 Code outside iCloud; vault fully local | Kept, **raised to CRITICAL** | Repo in `~/Developer`. Vault still evicts |
 | 11 Static checks + unit tests + recorded playtests | Kept. Test runner: plain `luau` CLI scripts (no framework needed yet) | IMPLEMENTED for pure modules |
 | 12 Human approval matrix | Kept | In `CLAUDE.md` "Needs the user's approval" |

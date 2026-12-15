@@ -8,13 +8,20 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 ### Changed
 - `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
+- Reference workflow: record which sides have a reference; render a Blender model from the reference camera before export (P1).
+- ADR-09 status corrected to match the 2026-12-14 verified Studio MCP connection.
 
 ### Added
 - Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
-- GitHub Actions workflow `.github/workflows/check.yml` (not yet run on GitHub: see `ROADMAP.md`).
+- GitHub Actions workflow `.github/workflows/check.yml` (the `static` job passed on PR 1 and PR 2).
 - `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.
+- `docs/mission/CROSS_COMMUNITY_SYNTHESIS.md`: first cross-community synthesis (evidence-labelled findings, overlaps, proposals P1-P4, Discord terms check).
+- `docs/workflows/STUDIO_MCP_CONNECTION_CHECKLIST.md` (P3; not yet run).
 - ADR-18 to ADR-20 (single workspace, vault edited in repo, Discord research and download rules).
+
+### Deferred
+- P2 (UI standard): waits for contrast and spacing figures checked against official Roblox documentation.
 
 ## [1.0.0] - 2026-12-14
 
