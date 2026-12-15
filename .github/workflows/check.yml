@@ -1,0 +1,39 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vault unit tests
+        run: python3 -I -m unittest discover -s vault/_tools -p 'test_*.py'
+      - name: Vault check (metadata, links, media checksums)
+        run: python3 -I vault/_tools/vault.py check
+      - name: JSON files parse
+        run: |
+          git ls-files '*.json' | while read -r f; do python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$f" || { echo "bad JSON: $f"; exit 1; }; done
+      - name: Skill frontmatter (name matches folder, description present)
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, sys
+          bad = 0
+          for f in glob.glob('.claude/skills/*/SKILL.md'):
+              t = open(f).read()
+              n = re.search(r'^name: (.+)$', t, re.M)
+              d = re.search(r'^description: (.+)$', t, re.M)
+              if not n or n.group(1) != os.path.basename(os.path.dirname(f)) or not d:
+                  print('bad skill:', f); bad = 1
+          sys.exit(bad)
+          PY
+      - name: Repo paths named in docs exist
+        run: |
+          missing=$(grep -rhoE '`(docs|blender|roblox-template|scripts|\.claude)/[A-Za-z0-9_./-]+`' CLAUDE.md README.md docs .claude | tr -d '`' | sort -u | while read -r p; do [ -e "$p" ] || echo "$p"; done)
+          [ -z "$missing" ] || { echo "$missing"; exit 1; }
+      - name: Secret patterns
+        run: |
+          if git ls-files | grep -v '^scripts/check.sh$' | xargs grep -nIE '(gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,})'; then exit 1; fi

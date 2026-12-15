@@ -47,6 +47,8 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 
 `docs/README.md` maps each document to what it's for.
 
+Project documents: [`CHANGELOG.md`](CHANGELOG.md), [`ROADMAP.md`](ROADMAP.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`docs/SKILL_REGISTRY.md`](docs/SKILL_REGISTRY.md).
+
 ## 2. The vault
 
 `vault/` is an [Obsidian](https://obsidian.md) vault: plain Markdown notes you can read in any editor, or open as a vault in Obsidian.

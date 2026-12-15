@@ -22,15 +22,15 @@ The mission asked for several tracking files. Existing reports already cover som
 | VERIFICATION_REPORT | `docs/reports/VERIFICATION_REPORT.md` |
 | RESOURCE_INVENTORY | `docs/reports/LOCAL_RESOURCE_INVENTORY.md` (public) + `local/LOCAL_RESOURCE_INVENTORY.private.md` |
 | RESEARCH_COVERAGE, KNOWLEDGE_EXTRACTION | Not created yet: Phase 3 (planned as docs/mission/RESEARCH_COVERAGE.md; private detail in `local/`) |
-| SKILL_REGISTRY | Not created yet: Phase 2 |
-| CHANGELOG, ROADMAP | `CHANGELOG.md`; `ROADMAP.md` not created yet: Phase 2 |
+| SKILL_REGISTRY | `docs/SKILL_REGISTRY.md` |
+| CHANGELOG, ROADMAP | `CHANGELOG.md`; `ROADMAP.md` |
 
 ## Phases
 
 | # | Phase | State |
 |---|---|---|
 | 1 | Baseline and repository audit | DONE 2026-12-15 (`BASELINE_ASSESSMENT_2026-12-15.md`) |
-| 2 | Professional project foundation | NOT STARTED |
+| 2 | Professional project foundation | PARTIAL 2026-12-15: changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI never run on GitHub; no push yet. No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
 | 3 | Research infrastructure (skills, coverage files) | NOT STARTED |
 | 4 | Community mapping (Discord) | NOT STARTED |
 | 5 | Deep community research | NOT STARTED |
@@ -52,8 +52,7 @@ The mission asked for several tracking files. Existing reports already cover som
 
 ## Next actions (in order)
 
-1. **Phase 2:** convert `CHANGELOG.md` to Keep a Changelog with `[Unreleased]` (keep 1.0.0 facts as they are); write `ROADMAP.md` from the weakness register; add `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates; add a skill registry (planned as docs/SKILL_REGISTRY.md).
-2. **Phase 2:** add `.github/workflows/check.yml` running the checks that need no Studio or Blender (vault check + unit tests, Luau tests, StyLua, Selene, doc paths, secret scan). Claim CI passes only after a pushed run succeeds.
+1. **Phase 2 rest:** ask the user to approve a push of `mission/devos-os` (or a PR) so `.github/workflows/check.yml` runs once on GitHub; only then mark CI done and consider a CI badge. The workflow covers vault tests and check, JSON, skill frontmatter, doc paths and secret scan; Luau/Blender steps stay local in `scripts/check.sh`.
 3. **Phase 3:** write research skills (community research, resource and archive inspection with licence review, cross-source synthesis) and `RESEARCH_COVERAGE.md`.
 4. **Phase 4–5:** Discord full read-only pass in the 4 priority servers (FWJ Studios, Two Brick Studio, Millionaires Club, Roblox Studio Community) via the desktop app. Private notes in `local/`.
 5. **Phase 6:** list downloads as DISCOVERED; ask the user per batch.

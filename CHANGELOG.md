@@ -1,5 +1,8 @@
 # Changelog
 
+All notable changes are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/) (rules in `ROADMAP.md`, "Versioning").
+Entries for 1.0.0 and earlier were written on the day of the release; they are kept as written, with only the headings regrouped.
+
 ## [Unreleased]
 
 ### Changed
@@ -7,10 +10,12 @@
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
 
 ### Added
+- `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
+- GitHub Actions workflow `.github/workflows/check.yml` (not yet run on GitHub: see `ROADMAP.md`).
 - `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.
 - ADR-18 to ADR-20 (single workspace, vault edited in repo, Discord research and download rules).
 
-## 1.0.0 — 2026-12-14
+## [1.0.0] - 2026-12-14
 
 First public release. Install with `/plugin marketplace add elina-rao/roblox-blender-devos`, then `/plugin install roblox-devos@roblox-blender-devos`.
 
@@ -44,3 +49,6 @@ First version of the Dev OS, built on the architecture audit of the same day.
 - Roleplay research: role loops, economy numbers, authority table, build order.
 - Architecture, source-of-truth, git policy, resource inventory, environment, weakness and verification reports.
 - `scripts/check.sh` running every check.
+
+[Unreleased]: https://github.com/elina-rao/roblox-blender-devos/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/elina-rao/roblox-blender-devos/releases/tag/v1.0.0
