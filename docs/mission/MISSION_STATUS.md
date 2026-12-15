@@ -30,7 +30,7 @@ The mission asked for several tracking files. Existing reports already cover som
 | # | Phase | State |
 |---|---|---|
 | 1 | Baseline and repository audit | DONE 2026-12-15 (`BASELINE_ASSESSMENT_2026-12-15.md`) |
-| 2 | Professional project foundation | DONE 2026-12-15 (merged): changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI `static` job passed on GitHub via PR 1 (not merged). No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
+| 2 | Professional project foundation | DONE 2026-12-15 (merged): changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. Merged to `main` via PR 1 (merge commit 324cfbc) and PR 2 (merge commit 8fda7c4); CI `static` job passed on both. No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
 | 3 | Research infrastructure (skills, coverage files) | DONE 2026-12-15 (written; skills not yet run on real material) |
 | 4 | Community mapping (Discord) | DONE for the 4 priority servers 2026-12-15 (mapped from screenshots); other accessible servers not mapped |
 | 5 | Deep community research | IN PROGRESS: see `RESEARCH_COVERAGE.md`; private notes in `local/DISCORD_COMMUNITY_RESEARCH.private.md` |
@@ -52,9 +52,9 @@ The mission asked for several tracking files. Existing reports already cover som
 
 ## Next actions (in order)
 
-1. **CI:** pull request https://github.com/elina-rao/roblox-blender-devos/pull/1 (opened 2026-12-15 with the user's approval, not merged). The `static` job passed on GitHub (run 49521303228). PR 1 was merged into `main` on 2026-12-15 (merge commit 324cfbc) with the user's approval; no release or tag was made.
+1. **CI: done.** PR 1 (merge commit 324cfbc) and PR 2 (merge commit 8fda7c4) were merged into `main` on 2026-12-15 with the user's approval. The `static` job passed on both (runs 49521303228, 49523427317). No release or tag was made.
 2. **Phase 5:** deeper read of the forums marked NOT READ in `local/DISCORD_COMMUNITY_RESEARCH.private.md` (Millionaires Club: Everything Vault, zone builder pack, lfdev, 3d-models, vfx; FWJ: voxel pipeline thread, general threads; Roblox Studio Community: scripting-help, studio-help). Then map other accessible servers. Use cmd+k to switch servers.
-3. **Phase 6:** list downloads as DISCOVERED; ask the user per batch.
+3. **Phase 6:** batch A (Ouro and Flux) was partly inspected on 2026-12-15 (reference only). Batches B and C remain unapproved: do not download them. Ask the user per batch before any download.
 4. **Phases 7-13:** see the table above.
 
 ## Blockers and limits
