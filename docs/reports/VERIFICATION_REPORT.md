@@ -73,6 +73,28 @@ Limits, still open:
 - `main` already holds `community-research` without the pause notice; the notice arrives only when PR 4 is merged. Updating the plugin from `main` before that would install the skill without it. Do not update the plugin until PR 4 is merged. Version 1.0.0 is unchanged, so no automatic update is expected; this was not tested.
 - Cloud routines were listed with this account only. Sessions in other apps or on other machines were not checked.
 
+## Vault updater review (2026-12-15)
+
+Review of `vault/_tools/update.py` before merge. "Verified" means a test or run on this Mac showed it; CI results are in the `updater` job of PR 5.
+
+| Area | Verified | How |
+|---|---|---|
+| Zip paths leaving the vault, absolute paths, Windows drive and reserved names, names differing only in case, damaged zips | Refused | Unit tests |
+| A zip entry marked as a symlink | Written as a plain file | Unit test |
+| A symlinked folder inside the vault | Never written through | Unit test; fails when the guard is removed |
+| Checksums | Required; mismatch and missing checksum refused; real 102 MB download verified | Unit tests; live GitHub run |
+| Case-only rename on a case-insensitive disk | File kept (the first version deleted it) | Unit test on APFS; fails with the old code |
+| New official file vs personal file in other letter case or Unicode form | Personal file kept | Unit tests |
+| Windows line endings and byte-order marks | Not counted as edits; kept in merges | Unit tests |
+| Notes moved in Obsidian | Updated in their new place | Unit test |
+| Bootstrap of a 1.0.0 vault | Detects 1.0.0, downloads it from GitHub, starting point 2980 of 2980 files unchanged | Copy of a real vault |
+| Wrong starting point | Refused when fewer than half the files match | Unit test |
+| Interrupted update | `kill -9` after 867 of 2,852 files: marker kept, `plan` refused, `rollback` restored the vault byte for byte | Copy of a real vault |
+| Failed rollback, full disk, read-only files | Rollback can be rerun; nothing changed before a refusal | Unit tests |
+| Rollback after later edits | Stops; `--force` saves the edits first | Unit test |
+
+Not verified here: a run on a real Windows machine (CI only), a real release after 1.0.0, iCloud or OneDrive placeholder files, and Obsidian running during an update (the guide says to close it).
+
 ## Repository state
 
 PUSHED TO REMOTE: repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Public, with release `v1.0.0` (published 2026-12-14) and an MIT `LICENSE` file (checked on GitHub 2026-12-15).

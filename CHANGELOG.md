@@ -12,7 +12,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - ADR-09 status corrected to match the 2026-12-14 verified Studio MCP connection.
 
 ### Added
-- Vault updater `vault/_tools/update.py` (ADR-22): `check`, `plan`, `apply`, `conflicts`, `resolve` and `rollback`. It keeps users' edits, personal files and Obsidian settings while taking official updates. `scripts/build_vault_release.sh` builds release zips from committed files; `vault/_tools/release.json` holds the vault version. Guide: `docs/workflows/UPDATING_YOUR_VAULT.md`.
+- Vault updater `vault/_tools/update.py` (ADR-22): `check`, `plan`, `apply`, `conflicts`, `resolve` and `rollback`. It keeps users' edits, personal files and Obsidian settings while taking official updates. `scripts/build_vault_release.sh` builds release zips from committed files; `vault/_tools/release.json` holds the vault version. Guide: `docs/workflows/UPDATING_YOUR_VAULT.md`. CI job `updater` runs its tests on Windows, macOS and Linux with Python 3.10 and 3.13.
 - Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
 - GitHub Actions workflow `.github/workflows/check.yml` (the `static` job passed on PR 1 and PR 2).

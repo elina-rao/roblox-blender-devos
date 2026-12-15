@@ -1,12 +1,12 @@
 # Updating your vault
 
-Status: tested on 2026-12-15 with fake releases (13 unit tests) and on a copy of a real 1.0.0 vault with a simulated 1.1.0 release. No real release after 1.0.0 exists yet, so no user has run it on a live update.
+Status: reviewed and hardened on 2026-12-15. Tested with 40 unit tests (including damaged and malicious zips, interrupted updates, killed processes and failed rollbacks), and on copies of a real 1.0.0 vault: a bootstrap from 1.0.0 with the real GitHub download, a second update, and a `kill -9` halfway through a 2,852-file update followed by a rollback. Windows and Linux are covered by CI (`updater` job). No real release after 1.0.0 exists yet, so no user has run it on a live update.
 
 This guide is for people who installed the vault from a release zip, opened it in Obsidian and changed it. The updater brings in the new official files and keeps your work.
 
 ## The short version
 
-Run these from your vault folder (the one with `_tools/` in it):
+Close Obsidian first. Then run these from your vault folder (the one with `_tools/` in it). On Windows, type `py` instead of `python3`. You need Python 3.10 or newer.
 
 ```shell
 python3 _tools/update.py check      # is there a newer release?
@@ -41,7 +41,10 @@ The updater compares three versions of every file: the release you installed, yo
 | Changed by you | Removed | Kept, and listed in the report |
 | Deleted by you | Still there | Stays deleted |
 | Any | Renamed | Moved to the new name, with your edits. Your own notes are never edited, so the report lists those that still link to the old name |
-| A file you made with the same name as a new official file | — | Conflict; yours is kept |
+| A file you made with the same name as a new official file, even in other letter case | — | Conflict; yours is kept |
+| An official note you moved or renamed in Obsidian without editing it | Changed | The update goes to your moved copy |
+| An official note you moved and also edited | Changed | Listed as not in your vault; nothing is overwritten |
+| Anything inside a folder that is a symbolic link or junction | Any | Never written; listed in the report |
 
 ### Obsidian settings, plugins and themes
 
@@ -83,14 +86,29 @@ The updater keeps its state in `.devos/` inside your vault. Obsidian hides folde
 | `backups/` | One folder per update, with every file it changed or removed. `rollback` uses the newest one. Delete old backups whenever you like |
 | `conflicts/` | Official versions waiting for your decision |
 | `last-update.md` | The full report of the last update |
+| `apply-in-progress.json` | Only while an update runs. If it is still there, the update was interrupted |
 
 ## Safety
 
 - `plan` changes no notes. It only downloads the release into `.devos/releases/`.
-- `apply` writes the backup before it changes any file.
-- Downloads come only from this project's GitHub releases. They are checked against the SHA-256 checksum that GitHub publishes, and a mismatch is rejected. Zip entries that point outside the vault are refused.
-- If your Python cannot verify HTTPS certificates (common with the python.org installer on macOS), the updater uses `curl`, which still verifies them.
+- Before writing anything, `apply` checks that every file it will change is writable and that there is enough free disk space. If not, it stops with nothing changed.
+- `apply` writes the backup before it changes any file, and writes each file through a temporary copy, so a crash never leaves half a note.
+- The report starts with a check of the starting point: how many files of the release you installed are unchanged. If fewer than half are, the updater stops and asks for the zip you installed (`--base`), instead of guessing.
+- Downloads come only from this project's GitHub releases and must match the SHA-256 checksum GitHub publishes. A mismatch, a missing checksum or a damaged zip is refused. Zips with paths that leave the vault, names Windows cannot store, or two names that differ only in letter case are refused too.
+- Links in your vault are never followed: nothing is written through a symbolic link or junction.
+- If your Python cannot verify HTTPS certificates (common with the python.org installer on macOS), the updater uses `curl`, which still verifies them and is limited to HTTPS.
 - The updater sends nothing about your vault anywhere. Its only network requests are GitHub's public release list and the zip download.
+
+## If something goes wrong
+
+| What happened | What to do |
+|---|---|
+| The update stopped part-way (power cut, crash, full disk) | Run `rollback`. Until you do, `plan` and `apply` refuse to run |
+| You don't like the result | Run `rollback` |
+| You edited files after updating, then want to roll back | `rollback` stops and lists those files. `rollback --force` rolls back anyway and first saves your current copies in `.devos/backups/<date>/kept-at-rollback/` |
+| Rollback itself stopped part-way | Run `rollback` again. It continues where it stopped |
+| `Not enough free disk space` or `read-only` | Free space or fix the permissions, then run `apply` again. Nothing was changed |
+| `Checksum mismatch` | Run it again later. Nothing was changed, and the bad download was deleted |
 
 ## Not for these installs
 

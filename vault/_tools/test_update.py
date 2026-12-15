@@ -1,5 +1,6 @@
 """Tests for update.py with small fake releases. Standard library only, no network."""
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -59,14 +60,14 @@ class Update(unittest.TestCase):
         base_files = {
             'untouched.md': 'old\n', 'edited-by-me.md': 'one\ntwo\n', 'both.md': 'a\nb\nc\nd\ne\n',
             'clash.md': 'a\nb\nc\n', 'gone.md': 'bye\n', 'gone-edited.md': 'bye\n', 'deleted-by-me.md': 'v1\n',
-            'old name.md': 'same body\n', 'pic.png': b'\x89PNG1',
+            'old name.md': 'same body, long enough to count as a renamed note rather than a coincidence\n', 'pic.png': b'\x89PNG1',
             '.obsidian/community-plugins.json': '["dataview", "old-plugin"]',
             '.obsidian/app.json': '{"theme": "dark", "spellcheck": false}',
         }
         new_files = {
             'untouched.md': 'new\n', 'edited-by-me.md': 'one\ntwo\n', 'both.md': 'a\nb\nc\nd\nE\n',
             'clash.md': 'a\nOFFICIAL\nc\n', 'gone-edited.md': 'bye\n', 'deleted-by-me.md': 'v2\n',
-            'new name.md': 'same body\n', 'pic.png': b'\x89PNG2', 'added.md': 'fresh\n',
+            'new name.md': 'same body, long enough to count as a renamed note rather than a coincidence\n', 'pic.png': b'\x89PNG2', 'added.md': 'fresh\n',
             '.obsidian/community-plugins.json': '["dataview", "tasks"]',
             '.obsidian/app.json': '{"theme": "dark", "spellcheck": true}',
         }
@@ -83,7 +84,7 @@ class Update(unittest.TestCase):
         (v / 'clash.md').write_text('a\nMINE\nc\n')
         (v / 'gone-edited.md').write_text('bye\nkeep me\n')
         (v / 'deleted-by-me.md').unlink()
-        (v / 'old name.md').write_text('same body\nmy note\n')
+        (v / 'old name.md').write_text('same body, long enough to count as a renamed note rather than a coincidence\nmy note\n')
         (v / 'pic.png').write_bytes(b'\x89PNGmine')
         (v / 'My Notes').mkdir()
         (v / 'My Notes' / 'idea.md').write_text('mine, see [[old name]]\n')
@@ -105,7 +106,7 @@ class Update(unittest.TestCase):
         self.assertEqual((v / 'gone-edited.md').read_text(), 'bye\nkeep me\n')
         self.assertFalse((v / 'deleted-by-me.md').exists())
         self.assertFalse((v / 'old name.md').exists())
-        self.assertEqual((v / 'new name.md').read_text(), 'same body\nmy note\n')  # rename keeps edits
+        self.assertEqual((v / 'new name.md').read_text(), 'same body, long enough to count as a renamed note rather than a coincidence\nmy note\n')  # rename keeps edits
         self.assertEqual((v / 'pic.png').read_bytes(), b'\x89PNGmine')
         self.assertEqual((v / 'added.md').read_text(), 'fresh\n')
         self.assertEqual((v / 'My Notes' / 'idea.md').read_text(), 'mine, see [[old name]]\n')
@@ -173,6 +174,305 @@ class Update(unittest.TestCase):
         (self.vault / '.git').mkdir()
         with self.assertRaises(SystemExit):
             self.run_update()
+
+
+
+LONG = 'a note body long enough to be recognised when it is renamed or moved by a user\n'
+
+
+class Hardening(unittest.TestCase):
+    """Security, platform and failure cases. Each builds a tiny base and new release and a vault."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+    def build(self, base_files, new_files, new_version='1.1.0'):
+        self.base = make_release(self.tmp, 'Roblox-DevOS-Vault-1.0.0.zip', base_files)
+        self.new = make_release(self.tmp, 'Roblox-DevOS-Vault-1.1.0.zip', new_files, version=new_version)
+        self.vault = self.tmp / 'vault'
+        with zipfile.ZipFile(self.base) as z:
+            z.extractall(self.tmp / 'x')
+        shutil.move(str(self.tmp / 'x' / 'Roblox-DevOS-Vault'), str(self.vault))
+        return self.vault
+
+    def apply(self, *extra):
+        update.main(['--vault', str(self.vault), 'apply', '--yes', '--new', str(self.new), '--base', str(self.base),
+                     *extra])
+
+    def rollback(self, *extra):
+        update.main(['--vault', str(self.vault), 'rollback', *extra])
+
+    def snapshot(self):
+        return {p.relative_to(self.vault).as_posix(): p.read_bytes() for p in self.vault.rglob('*')
+                if p.is_file() and '.devos' not in p.parts}
+
+    # --- malicious or damaged archives ---
+
+    def test_unsafe_names_are_refused(self):
+        for name in ('../evil.md', '/abs.md', 'C:evil.md', 'a\\b.md', 'con.md', 'dir/trailing.', 'x\x01.md'):
+            path = self.tmp / 'bad.zip'
+            with zipfile.ZipFile(path, 'w') as z:
+                z.writestr('Roblox-DevOS-Vault/_tools/vault.py', 'x')
+                z.writestr('Roblox-DevOS-Vault/' + name, 'x')
+            with self.assertRaises(SystemExit, msg=name):
+                update.Release(path)
+
+    def test_names_differing_only_in_case_are_refused(self):
+        path = make_release(self.tmp, 'dup.zip', {'Note.md': 'a', 'note.md': 'b'})
+        with self.assertRaises(SystemExit):
+            update.Release(path)
+
+    def test_damaged_zip_is_refused(self):
+        good = make_release(self.tmp, 'good.zip', {'a.md': 'x' * 1000})
+        bad = self.tmp / 'bad.zip'
+        bad.write_bytes(good.read_bytes()[:200])
+        with self.assertRaises(SystemExit):
+            update.Release(bad)
+
+    def test_symlink_entry_in_zip_becomes_a_plain_file(self):
+        self.build({'a.md': 'x\n'}, {'a.md': 'x\n'})
+        with zipfile.ZipFile(self.new, 'a') as z:
+            info = zipfile.ZipInfo('Roblox-DevOS-Vault/link.md')
+            info.external_attr = (0o120777 << 16)  # marked as a symlink
+            z.writestr(info, '/etc/passwd')
+        self.apply()
+        link = self.vault / 'link.md'
+        self.assertFalse(link.is_symlink())
+        self.assertEqual(link.read_text(), '/etc/passwd')
+
+    def test_symlinked_folder_in_vault_is_never_written_through(self):
+        outside = self.tmp / 'outside'
+        outside.mkdir()
+        (outside / 'note.md').write_text('old\n')
+        self.build({'Linked/note.md': 'old\n'}, {'Linked/note.md': 'new\n', 'Linked/added.md': 'add\n'})
+        shutil.rmtree(self.vault / 'Linked')
+        try:
+            (self.vault / 'Linked').symlink_to(outside, target_is_directory=True)
+        except OSError:
+            self.skipTest('this system does not allow symlinks')
+        self.apply()
+        self.assertEqual((outside / 'note.md').read_text(), 'old\n')
+        self.assertFalse((outside / 'added.md').exists())
+        self.assertIn('symbolic link', (self.vault / '.devos' / 'last-update.md').read_text())
+
+    # --- checksums and downloads ---
+
+    def test_missing_checksum_is_refused(self):
+        with self.assertRaises(SystemExit):
+            update.download({'name': 'Roblox-DevOS-Vault-9.9.9.zip', 'size': 1, 'browser_download_url': 'x'},
+                            self.tmp / 'cache')
+
+    def test_interrupted_download_leaves_nothing(self):
+        def broken(url, target=None):
+            Path(target).write_bytes(b'half')
+            raise OSError('connection reset')
+        original, update.fetch = update.fetch, broken
+        self.addCleanup(setattr, update, 'fetch', original)
+        asset = {'name': 'Roblox-DevOS-Vault-9.9.9.zip', 'size': 4, 'browser_download_url': 'x',
+                 'digest': 'sha256:' + '0' * 64}
+        with self.assertRaises(OSError):
+            update.download(asset, self.tmp / 'cache')
+        self.assertEqual(list((self.tmp / 'cache').iterdir()), [])
+
+    def test_not_enough_space_for_download(self):
+        original = shutil.disk_usage
+        shutil.disk_usage = lambda path: original(path)._replace(free=1)
+        self.addCleanup(setattr, shutil, 'disk_usage', original)
+        asset = {'name': 'Roblox-DevOS-Vault-9.9.9.zip', 'size': 10, 'browser_download_url': 'x',
+                 'digest': 'sha256:' + '0' * 64}
+        with self.assertRaises(SystemExit):
+            update.download(asset, self.tmp / 'cache')
+
+    # --- names on Mac and Windows ---
+
+    def test_case_only_rename(self):
+        self.build({'Note.md': LONG}, {'note.md': LONG})
+        self.apply()
+        names = [p.name for p in self.vault.iterdir() if p.suffix == '.md']
+        self.assertEqual(names, ['note.md'])
+        self.assertEqual((self.vault / 'note.md').read_text(), LONG)
+
+    def test_new_file_never_overwrites_a_file_differing_in_case(self):
+        self.build({'a.md': 'x\n'}, {'a.md': 'x\n', 'My Note.md': 'official\n'})
+        (self.vault / 'my note.md').write_text('personal\n')
+        self.apply()
+        self.assertEqual((self.vault / 'my note.md').read_text(), 'personal\n')
+        state = json.loads((self.vault / '.devos' / 'state.json').read_text())
+        self.assertEqual(state['conflicts'], ['My Note.md'])
+
+    def test_decomposed_unicode_name_is_the_same_note(self):
+        nfc_name, nfd_name = 'Pok\u00e9mon.md', 'Poke\u0301mon.md'
+        self.build({}, {})
+        self.base = make_release(self.tmp, 'b.zip', {nfc_name: 'old\n'})
+        self.new = make_release(self.tmp, 'n.zip', {nfc_name: 'new\n'}, version='1.1.0')
+        for p in self.vault.glob('*.md'):
+            p.unlink()
+        (self.vault / nfd_name).write_text('old\n')
+        self.apply()
+        notes = [p for p in self.vault.iterdir() if p.suffix == '.md']
+        self.assertEqual(len(notes), 1)
+        self.assertEqual(notes[0].read_text(), 'new\n')
+
+    def test_crlf_and_bom_are_kept_in_merges(self):
+        self.build({'n.md': 'a\nb\nc\nd\ne\n'}, {'n.md': 'a\nb\nc\nd\nE\n'})
+        (self.vault / 'n.md').write_bytes('\ufeffA\r\nb\r\nc\r\nd\r\ne\r\n'.encode())
+        self.apply()
+        self.assertEqual((self.vault / 'n.md').read_bytes(), '\ufeffA\r\nb\r\nc\r\nd\r\nE\r\n'.encode())
+
+    @unittest.skipIf(os.name == 'nt', 'POSIX file modes')
+    def test_file_mode_is_kept(self):
+        self.build({'n.md': 'old\n'}, {'n.md': 'new\n'})
+        (self.vault / 'n.md').chmod(0o640)
+        self.apply()
+        self.assertEqual((self.vault / 'n.md').stat().st_mode & 0o777, 0o640)
+
+    def test_read_only_file_stops_before_any_change(self):
+        self.build({'n.md': 'old\n', 'm.md': 'old\n'}, {'n.md': 'new\n', 'm.md': 'new\n'})
+        (self.vault / 'n.md').chmod(0o444)
+        self.addCleanup((self.vault / 'n.md').chmod, 0o644)
+        if os.access(self.vault / 'n.md', os.W_OK):
+            self.skipTest('running as an administrator, read-only files are writable')
+        before = self.snapshot()
+        with self.assertRaises(SystemExit):
+            self.apply()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_paths_longer_than_windows_limit(self):
+        deep = '/'.join(['a folder name that is quite long'] * 7) + '/note.md'  # about 240 characters
+        self.base = make_release(self.tmp, 'b.zip', {deep: 'old\n'})
+        self.new = make_release(self.tmp, 'n.zip', {deep: 'new\n'}, version='1.1.0')
+        self.vault = self.tmp / 'vault'
+        root = update.long_paths(self.vault)
+        for rel, text in (('_tools/vault.py', 'x\n'), (deep, 'old\n')):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(text)
+        self.apply()
+        self.assertEqual((root / deep).read_text(), 'new\n')
+        self.rollback()
+        self.assertEqual((root / deep).read_text(), 'old\n')
+
+    # --- migration ---
+
+    def test_note_moved_in_obsidian_still_gets_updates(self):
+        self.build({'Old Place/Guide.md': LONG}, {'Old Place/Guide.md': LONG + 'new line\n'})
+        (self.vault / 'Mine').mkdir()
+        shutil.move(str(self.vault / 'Old Place' / 'Guide.md'), str(self.vault / 'Mine' / 'Guide.md'))
+        self.apply()
+        self.assertEqual((self.vault / 'Mine' / 'Guide.md').read_text(), LONG + 'new line\n')
+        self.assertFalse((self.vault / 'Old Place' / 'Guide.md').exists())
+
+    def test_small_identical_files_are_not_renames(self):
+        self.build({'old.md': 'tiny\n'}, {'new.md': 'tiny\n'})
+        (self.vault / 'old.md').write_text('tiny\nmine\n')
+        self.apply()
+        self.assertEqual((self.vault / 'old.md').read_text(), 'tiny\nmine\n')  # kept, not moved
+        self.assertEqual((self.vault / 'new.md').read_text(), 'tiny\n')
+
+    def test_removed_folder_is_cleaned_up(self):
+        self.build({'Gone/a.md': 'x\n', 'keep.md': 'k\n'}, {'keep.md': 'k\n'})
+        self.apply()
+        self.assertFalse((self.vault / 'Gone').exists())
+
+    def test_hand_downloaded_updater_is_replaced(self):
+        self.build({'a.md': 'x\n'}, {'a.md': 'x\n', '_tools/update.py': 'new updater\n'})
+        (self.vault / '_tools' / 'update.py').write_text('older updater\n')
+        self.apply()
+        self.assertEqual((self.vault / '_tools' / 'update.py').read_text(), 'new updater\n')
+
+    def test_baseline_check_counts_unchanged_files(self):
+        self.build({'a.md': 'x\n', 'b.md': 'y\n'}, {'a.md': 'x\n'})
+        (self.vault / 'b.md').write_text('changed\n')
+        mine = update.scan_vault(self.vault)
+        self.assertEqual(update.baseline_check(update.Release(self.base), mine), (2, 3))  # vault.py, a.md
+
+    def test_wrong_starting_point_is_refused(self):
+        self.build({f'n{i}.md': f'{i}\n' for i in range(6)}, {'n0.md': 'new\n'})
+        for p in self.vault.glob('n*.md'):
+            p.write_text('rewritten\n')
+        (self.vault / '_tools' / 'vault.py').write_text('changed\n')
+        originals = update.release_asset, update.download
+        update.release_asset = lambda tag=None: ('1.0.0', {})
+        update.download = lambda asset, folder: self.base
+        self.addCleanup(lambda: (setattr(update, 'release_asset', originals[0]),
+                                 setattr(update, 'download', originals[1])))
+        with self.assertRaises(SystemExit) as stop:
+            update.main(['--vault', str(self.vault), 'apply', '--yes', '--new', str(self.new)])
+        self.assertIn('too few', str(stop.exception))
+        self.assertFalse((self.vault / '.devos').exists())
+
+    # --- failure recovery ---
+
+    def test_interrupted_apply_then_rollback(self):
+        self.build({'a.md': 'a\n', 'b.md': 'b\n', 'c.md': 'c\n'}, {'a.md': 'A\n', 'b.md': 'B\n', 'c.md': 'C\n'})
+        before = self.snapshot()
+        original, calls = update.write_atomic, []
+
+        def crash(path, data):
+            calls.append(path)
+            if len(calls) == 4:  # backup.json and the marker are written first
+                raise OSError('disk full')
+            original(path, data)
+        update.write_atomic = crash
+        self.addCleanup(setattr, update, 'write_atomic', original)
+        with self.assertRaises(SystemExit):
+            self.apply()
+        update.write_atomic = original
+        self.assertNotEqual(self.snapshot(), before)  # really stopped part-way
+        with self.assertRaises(SystemExit):  # a new update refuses until rollback
+            self.apply()
+        (self.vault / '.devos-tmp123').write_text('left by a killed write')
+        self.rollback()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_failed_rollback_can_be_run_again(self):
+        self.build({'a.md': 'a\n', 'b.md': 'b\n'}, {'a.md': 'A\n', 'b.md': 'B\n'})
+        before = self.snapshot()
+        self.apply()
+        original, calls = update.write_atomic, []
+
+        def crash(path, data):
+            calls.append(path)
+            if len(calls) == 2:
+                raise OSError('disk full')
+            original(path, data)
+        update.write_atomic = crash
+        with self.assertRaises(SystemExit):
+            self.rollback()
+        update.write_atomic = original
+        self.rollback()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_not_enough_disk_space_changes_nothing(self):
+        self.build({'a.md': 'a\n'}, {'a.md': 'A\n'})
+        before = self.snapshot()
+        original = shutil.disk_usage
+        shutil.disk_usage = lambda path: original(path)._replace(free=1)
+        self.addCleanup(setattr, shutil, 'disk_usage', original)
+        with self.assertRaises(SystemExit):
+            self.apply()
+        self.assertEqual(self.snapshot(), before)
+        self.assertFalse((self.vault / '.devos' / 'backups').exists())
+
+    def test_rollback_protects_edits_made_after_the_update(self):
+        self.build({'a.md': 'a\n'}, {'a.md': 'A\n', 'new.md': 'n\n'})
+        self.apply()
+        (self.vault / 'new.md').write_text('my edit after updating\n')
+        with self.assertRaises(SystemExit):
+            self.rollback()
+        self.assertEqual((self.vault / 'a.md').read_text(), 'A\n')  # nothing rolled back
+        self.rollback('--force')
+        self.assertEqual((self.vault / 'a.md').read_text(), 'a\n')
+        saved = list((self.vault / '.devos' / 'backups').glob('*/kept-at-rollback/new.md'))
+        self.assertEqual(saved[0].read_text(), 'my edit after updating\n')
+
+    def test_second_rollback_has_nothing_to_undo(self):
+        self.build({'a.md': 'a\n'}, {'a.md': 'A\n'})
+        self.apply()
+        self.rollback()
+        with self.assertRaises(SystemExit):
+            self.rollback()
+        self.assertEqual((self.vault / 'a.md').read_text(), 'a\n')
 
 
 if __name__ == '__main__':

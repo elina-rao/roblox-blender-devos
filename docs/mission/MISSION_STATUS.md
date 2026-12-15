@@ -58,7 +58,7 @@ The mission asked for several tracking files. Existing reports already cover som
    **Discord method:** decided 2026-12-15: paused (ADR-21). Compliance of AI-controlled Discord browsing is unresolved, neither prohibited nor approved.
 3. **Phase 6:** batch A (Ouro and Flux) was partly inspected on 2026-12-15 (reference only). Batches B and C remain unapproved: do not download them. Ask the user per batch before any download.
 4. **Phases 7-13:** see the table above.
-5. **Vault updater (ADR-22): built and tested 2026-12-15, PR under review.** The next release (1.1.0) is its first live use: bump `.claude-plugin/plugin.json` and `vault/_tools/release.json` together, run `scripts/build_vault_release.sh`, and attach the zip and `update.py`. A release needs the user's approval.
+5. **Vault updater (ADR-22): built, reviewed and hardened 2026-12-15 (`docs/reports/VERIFICATION_REPORT.md`), PR 5 under review.** The next release (1.1.0) is its first live use: bump `.claude-plugin/plugin.json` and `vault/_tools/release.json` together, run `scripts/build_vault_release.sh`, and attach the zip and `update.py`. A release needs the user's approval.
 
 ## Blockers and limits
 
