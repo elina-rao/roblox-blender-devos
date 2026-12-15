@@ -11,5 +11,5 @@ States: NOT STARTED, MAPPED (channels listed), READ (useful channels read in dep
 | Roblox Studio Community | MAPPED 2026-12-15 (about 20 channels listed); READ: pro-resources forum list and the pinned guide (top only); help channels not read | same |
 | Other accessible servers | NOT STARTED: not mapped | none |
 
-Totals (2026-12-15): servers mapped 4 of 4; resources discovered 11 candidates (names only, in `local/`); downloaded 0; inspected 0 (from this mission).
+Totals (2026-12-15): servers mapped 4 of 4; resources discovered 12 candidates (2 are MIT-licensed GitHub repos; rest unknown; details in `local/`); downloaded 0; inspected 0 (from this mission).
 Method and rules: `.claude/skills/community-research/SKILL.md`, `.claude/skills/resource-inspection/SKILL.md`.
