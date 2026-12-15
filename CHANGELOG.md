@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.
+- `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
+
+### Added
+- `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.
+- ADR-18 to ADR-20 (single workspace, vault edited in repo, Discord research and download rules).
+
 ## 1.0.0 — 2026-12-14
 
 First public release. Install with `/plugin marketplace add elina-rao/roblox-blender-devos`, then `/plugin install roblox-devos@roblox-blender-devos`.

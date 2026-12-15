@@ -18,7 +18,7 @@ Vague or vibe-only ask ("make it feel like X")? Turn it into a brief first with 
 ## Paths
 
 - This repo: `~/Developer/roblox-blender-devos` (outside iCloud on purpose).
-- Reference vault (read-only): `vault/` in this repo (a snapshot; refresh with `scripts/sync_vault.sh`).
+- Reference vault: `vault/` in this repo, edited here (ADR-19). Never edit `vault/11 LihFolk V2`. `scripts/sync_vault.sh <path>` overwrites `vault/` from an outside vault: run it only on purpose.
 - Game template: `roblox-template/`. Blender pipeline: `blender/devos_asset.py`.
 - Docs map: `docs/README.md`.
 

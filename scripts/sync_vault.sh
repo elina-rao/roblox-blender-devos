@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Refresh the repo's vault/ snapshot from your working Obsidian vault. Review `git diff --stat vault` before committing.
-# Usage: scripts/sync_vault.sh [path-to-obsidian-vault]
+# Copy an outside Obsidian vault over the repo's vault/. Since 2026-12-15 (ADR-19) vault/ is edited here,
+# so this deletes repo-only changes: run it only on purpose, then review `git diff --stat vault`.
+# Usage: scripts/sync_vault.sh <path-to-obsidian-vault>
 set -eu
 cd "$(dirname "$0")/.."
-SRC=${1:-$HOME/Documents/Roblox-Obsidian-Vault-2.5.0/Roblox-Obsidian-Vault-2.5.0}
+[ $# -eq 1 ] || { echo "Usage: $0 <path-to-obsidian-vault> (no default since ADR-19)" >&2; exit 2; }
+SRC=$1
 [ -f "$SRC/_tools/vault.py" ] || { echo "Not a vault: $SRC" >&2; exit 1; }
 # Personal Obsidian state, third-party plugin code and old agent skills stay out of the repo.
 rsync -a --delete \
