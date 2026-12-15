@@ -34,7 +34,7 @@ The mission asked for several tracking files. Existing reports already cover som
 | 3 | Research infrastructure (skills, coverage files) | DONE 2026-12-15 (written; skills not yet run on real material) |
 | 4 | Community mapping (Discord) | DONE for the 4 priority servers 2026-12-15 (mapped from screenshots); other accessible servers not mapped |
 | 5 | Deep community research | IN PROGRESS: see `RESEARCH_COVERAGE.md`; private notes in `local/DISCORD_COMMUNITY_RESEARCH.private.md` |
-| 6 | Resource discovery and inspection | IN PROGRESS: 12 candidates listed (private inventory); download batches proposed to the user 2026-12-15, none downloaded |
+| 6 | Resource discovery and inspection | IN PROGRESS: 12 candidates listed (private inventory); batch A (2 MIT GitHub repos) approved, cloned and partly inspected 2026-12-15; batches B and C not approved |
 | 7 | Cross-community synthesis | NOT STARTED |
 | 8 | Skill architecture and engineering | NOT STARTED |
 | 9 | Prompt library | NOT STARTED |
