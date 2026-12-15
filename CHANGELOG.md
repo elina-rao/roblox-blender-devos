@@ -10,6 +10,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
 
 ### Added
+- Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
 - GitHub Actions workflow `.github/workflows/check.yml` (not yet run on GitHub: see `ROADMAP.md`).
 - `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.

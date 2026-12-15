@@ -35,7 +35,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 | Item | Status |
 |---|---|
 | Five Dev OS skills | DONE (small; see registry) |
-| Research skills: community research, resource and archive inspection with licence review, synthesis | PLANNED |
+| Research skills: community research, resource and archive inspection with licence review, synthesis | IN PROGRESS: written 2026-12-15, not yet run on real material |
 | Blender depth: Geometry Nodes, UV, rigging, batch export | PLANNED |
 | Skill tests against sample tasks | PLANNED |
 

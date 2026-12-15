@@ -21,7 +21,7 @@ The mission asked for several tracking files. Existing reports already cover som
 | BLOCKERS_AND_LIMITATIONS | `docs/reports/WEAKNESS_AND_IMPROVEMENT_REGISTER.md` + "Blockers" below |
 | VERIFICATION_REPORT | `docs/reports/VERIFICATION_REPORT.md` |
 | RESOURCE_INVENTORY | `docs/reports/LOCAL_RESOURCE_INVENTORY.md` (public) + `local/LOCAL_RESOURCE_INVENTORY.private.md` |
-| RESEARCH_COVERAGE, KNOWLEDGE_EXTRACTION | Not created yet: Phase 3 (planned as docs/mission/RESEARCH_COVERAGE.md; private detail in `local/`) |
+| RESEARCH_COVERAGE, KNOWLEDGE_EXTRACTION | `docs/mission/RESEARCH_COVERAGE.md`, `docs/mission/KNOWLEDGE_EXTRACTION.md` (private detail in `local/`) |
 | SKILL_REGISTRY | `docs/SKILL_REGISTRY.md` |
 | CHANGELOG, ROADMAP | `CHANGELOG.md`; `ROADMAP.md` |
 
@@ -31,7 +31,7 @@ The mission asked for several tracking files. Existing reports already cover som
 |---|---|---|
 | 1 | Baseline and repository audit | DONE 2026-12-15 (`BASELINE_ASSESSMENT_2026-12-15.md`) |
 | 2 | Professional project foundation | PARTIAL 2026-12-15: changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI never run on GitHub; no push yet. No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
-| 3 | Research infrastructure (skills, coverage files) | NOT STARTED |
+| 3 | Research infrastructure (skills, coverage files) | DONE 2026-12-15 (written; skills not yet run on real material) |
 | 4 | Community mapping (Discord) | NOT STARTED |
 | 5 | Deep community research | NOT STARTED |
 | 6 | Resource discovery and inspection | NOT STARTED |
