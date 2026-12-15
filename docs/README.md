@@ -7,6 +7,8 @@ Agents: read only the file a skill names. Humans: start with `docs/reports/VERIF
 | Scale, dimensions, room programs, kit rules | `docs/standards/BUILDING_AND_INTERIOR_DESIGN_STANDARD.md` |
 | Plan a building step by step | `docs/workflows/ARCHITECTURAL_PLANNING_WORKFLOW.md` |
 | Photos/video/plans → buildable plan | `docs/workflows/REFERENCE_TO_ROBLOX_BUILD_WORKFLOW.md` |
+| Connect Claude to Roblox Studio (MCP) | `docs/workflows/STUDIO_MCP_CONNECTION_CHECKLIST.md` |
+| Update a customised vault to a new release | `docs/workflows/UPDATING_YOUR_VAULT.md` |
 | Blender export and Studio import | `docs/pipelines/BLENDER_TO_ROBLOX_PIPELINE.md` |
 | Roleplay design, economy, build order | `docs/research/ROLEPLAY_GAME_DEVELOPMENT_RESEARCH.md` |
 | System map, source of truth, repo policy | `docs/architecture/SYSTEM_MAP.md` |

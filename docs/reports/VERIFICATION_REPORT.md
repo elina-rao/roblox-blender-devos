@@ -52,7 +52,50 @@ Full run: `scripts/check.sh` → see the final line printed by the last run in t
 6. Audited resources, GitHub and GUI access.
 7. Wrote `scripts/check.sh`; ran it until every path and test passed.
 
+## ADR-21 enforcement check (2026-12-15)
+
+Question: can any skill, hook, command, agent or scheduled job start Discord research through Vesktop or the official Discord client?
+
+| Place checked | Method | Result | Label |
+|---|---|---|---|
+| Installed `roblox-devos` plugin (`installPath` `~/.claude/plugins/cache/roblox-blender-devos/roblox-devos/1.0.0`, commit 6e08c0f) | `installed_plugins.json`; listed `.claude/skills` | 5 skills only. **No `community-research` skill**: version 1.0.0 predates it (added in 25dbedb). Nothing to update, and no copy was made | VERIFIED |
+| Two older cache folders and the marketplace clone (also at 6e08c0f) | listed skills; grep for "discord" and "vesktop" outside `vault/` | Same 5 skills. Matches are in docs and reports only (research findings, the environment report), not in skills or hooks | VERIFIED |
+| Plugin and repo hooks | read `hooks/hooks.json` | One SessionStart hook that prints `hooks/session-start.md`; no Discord text | VERIFIED |
+| Repo `.claude/`, `hooks/`, `.github/workflows/`, `scripts/`, `blender/`, `roblox-template/` | grep | Only `.claude/skills/community-research/SKILL.md`, which carries the ADR-21 pause notice | VERIFIED |
+| Vault topic plugins (`vault/.plugins`, repo and installed) and the `~/Documents/Roblox-DevOS-Vault/.claude` folder | grep in `SKILL.md` files | No Discord matches | VERIFIED |
+| User-level skills, commands, agents, hooks, settings | grep `~/.claude/` | No Discord research trigger. Matches are unrelated: an image-edit skill (Discord banners), a video skill's planned webhook, a prompt skill that lists public Discord write-ups as a source type | VERIFIED |
+| Scheduled jobs | app scheduled tasks, session cron, cloud routines (`RemoteTrigger list`), user crontab, `~/Library/LaunchAgents` | None of them exist, except one LaunchAgent for usage resets, which has no Discord text | VERIFIED |
+
+Result: ADR-21 is consistent across the repository and the installed plugin. No automated path starts Discord research.
+
+Limits, still open:
+- Enforcement is by instruction (ADR-21, the skill notice, `MISSION_STATUS.md`), not by a technical block. Computer use still needs the user to grant each app (`request_access`). No hook denies it (ADR-07 defers hooks).
+- `main` already holds `community-research` without the pause notice; the notice arrives only when PR 4 is merged. Updating the plugin from `main` before that would install the skill without it. Do not update the plugin until PR 4 is merged. Version 1.0.0 is unchanged, so no automatic update is expected; this was not tested.
+- Cloud routines were listed with this account only. Sessions in other apps or on other machines were not checked.
+
+## Vault updater review (2026-12-15)
+
+Review of `vault/_tools/update.py` before merge. "Verified" means a test or run on this Mac showed it; CI results are in the `updater` job of PR 5.
+
+| Area | Verified | How |
+|---|---|---|
+| Zip paths leaving the vault, absolute paths, Windows drive and reserved names, names differing only in case, damaged zips | Refused | Unit tests |
+| A zip entry marked as a symlink | Written as a plain file | Unit test |
+| A symlinked folder inside the vault | Never written through | Unit test; fails when the guard is removed |
+| Checksums | Required; mismatch and missing checksum refused; real 102 MB download verified | Unit tests; live GitHub run |
+| Case-only rename on a case-insensitive disk | File kept (the first version deleted it) | Unit test on APFS; fails with the old code |
+| New official file vs personal file in other letter case or Unicode form | Personal file kept | Unit tests |
+| Windows line endings and byte-order marks | Not counted as edits; kept in merges | Unit tests |
+| Notes moved in Obsidian | Updated in their new place | Unit test |
+| Bootstrap of a 1.0.0 vault | Detects 1.0.0, downloads it from GitHub, starting point 2980 of 2980 files unchanged | Copy of a real vault |
+| Wrong starting point | Refused when fewer than half the files match | Unit test |
+| Interrupted update | `kill -9` after 867 of 2,852 files: marker kept, `plan` refused, `rollback` restored the vault byte for byte | Copy of a real vault |
+| Failed rollback, full disk, read-only files | Rollback can be rerun; nothing changed before a refusal | Unit tests |
+| Rollback after later edits | Stops; `--force` saves the edits first | Unit test |
+
+Not verified here: a run on a real Windows machine (CI only), a real release after 1.0.0, iCloud or OneDrive placeholder files, and Obsidian running during an update (the guide says to close it).
+
 ## Repository state
 
-PUSHED TO REMOTE: private repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Not public, no releases, no licence file.
+PUSHED TO REMOTE: repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Public, with release `v1.0.0` (published 2026-12-14) and an MIT `LICENSE` file (checked on GitHub 2026-12-15).
 Nothing in the vault, the architecture audit or `~/Downloads` was modified. Changes outside the repo: the vault folder is set to iCloud "Keep Downloaded" (Finder) and was downloaded with `brctl download`. Studio test work ran in a scratch place file (`devos-test.rbxl` in the session scratch folder), not saved, not in any game.
