@@ -32,8 +32,8 @@ The mission asked for several tracking files. Existing reports already cover som
 | 1 | Baseline and repository audit | DONE 2026-12-15 (`BASELINE_ASSESSMENT_2026-12-15.md`) |
 | 2 | Professional project foundation | PARTIAL 2026-12-15: changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI `static` job passed on GitHub via PR 1 (not merged). No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
 | 3 | Research infrastructure (skills, coverage files) | DONE 2026-12-15 (written; skills not yet run on real material) |
-| 4 | Community mapping (Discord) | NOT STARTED |
-| 5 | Deep community research | NOT STARTED |
+| 4 | Community mapping (Discord) | IN PROGRESS: 2 of 4 priority servers mapped 2026-12-15 (FWJ Studios, Two Brick Studio); Millionaires Club and Roblox Studio Community next |
+| 5 | Deep community research | IN PROGRESS: see `RESEARCH_COVERAGE.md`; private notes in `local/DISCORD_COMMUNITY_RESEARCH.private.md` |
 | 6 | Resource discovery and inspection | NOT STARTED |
 | 7 | Cross-community synthesis | NOT STARTED |
 | 8 | Skill architecture and engineering | NOT STARTED |
@@ -62,5 +62,5 @@ The mission asked for several tracking files. Existing reports already cover som
 - Pushing to `main`, merging and releases need the user's approval (the repo is public). The branch and PR 1 were approved.
 - Downloads need approval per batch (ADR-20).
 - Discord research uses a lot of plan usage. Stop at 80 % with a `HANDOFF.md` (user's usage guard).
-- Vesktop's window is on a full-screen Space, so background clicks are refused and the window cannot be moved (2026-12-15). Fix: the user switches to a normal desktop Space, or approves full-screen control. Only the FWJ Studios channel list was seen (screenshot); no coverage counted.
+- Vesktop sits on a full-screen Space, so background clicks are refused. The user approved full-screen control on 2026-12-15 for this reading; it was released at the checkpoint. Ask again to resume (`request_full_control`). Quick switcher: cmd+k, type the server name, Return.
 - `~/Documents/Roblox-DevOS-Vault` reads very slowly (`vault.py check` > 200 s). Do not use it as a work copy.
