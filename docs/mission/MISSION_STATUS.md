@@ -32,7 +32,7 @@ The mission asked for several tracking files. Existing reports already cover som
 | 1 | Baseline and repository audit | DONE 2026-12-15 (`BASELINE_ASSESSMENT_2026-12-15.md`) |
 | 2 | Professional project foundation | PARTIAL 2026-12-15: changelog, roadmap, contributing, security, templates, skill registry and CI workflow written. CI `static` job passed on GitHub via PR 1 (not merged). No CODE_OF_CONDUCT (one maintainer; add if contributors appear) |
 | 3 | Research infrastructure (skills, coverage files) | DONE 2026-12-15 (written; skills not yet run on real material) |
-| 4 | Community mapping (Discord) | IN PROGRESS: 2 of 4 priority servers mapped 2026-12-15 (FWJ Studios, Two Brick Studio); Millionaires Club and Roblox Studio Community next |
+| 4 | Community mapping (Discord) | DONE for the 4 priority servers 2026-12-15 (mapped from screenshots); other accessible servers not mapped |
 | 5 | Deep community research | IN PROGRESS: see `RESEARCH_COVERAGE.md`; private notes in `local/DISCORD_COMMUNITY_RESEARCH.private.md` |
 | 6 | Resource discovery and inspection | NOT STARTED |
 | 7 | Cross-community synthesis | NOT STARTED |
@@ -53,7 +53,7 @@ The mission asked for several tracking files. Existing reports already cover som
 ## Next actions (in order)
 
 1. **CI:** pull request https://github.com/elina-rao/roblox-blender-devos/pull/1 (opened 2026-12-15 with the user's approval, not merged). The `static` job passed on GitHub (run 49521303228). Merge only on the user's approval; then Phase 2 and the roadmap CI row can be marked DONE.
-2. **Phase 4-5:** Discord full read-only pass in the 4 priority servers (FWJ Studios, Two Brick Studio, Millionaires Club, Roblox Studio Community) via Vesktop. Private notes in `local/`. Blocked right now: see Blockers.
+2. **Phase 5:** deeper read of the forums marked NOT READ in `local/DISCORD_COMMUNITY_RESEARCH.private.md` (Millionaires Club: Everything Vault, zone builder pack, lfdev, 3d-models, vfx; FWJ: voxel pipeline thread, general threads; Roblox Studio Community: scripting-help, studio-help). Then map other accessible servers. Use cmd+k to switch servers.
 3. **Phase 6:** list downloads as DISCOVERED; ask the user per batch.
 4. **Phases 7-13:** see the table above.
 
@@ -62,5 +62,5 @@ The mission asked for several tracking files. Existing reports already cover som
 - Pushing to `main`, merging and releases need the user's approval (the repo is public). The branch and PR 1 were approved.
 - Downloads need approval per batch (ADR-20).
 - Discord research uses a lot of plan usage. Stop at 80 % with a `HANDOFF.md` (user's usage guard).
-- Vesktop sits on a full-screen Space, so background clicks are refused. The user approved full-screen control on 2026-12-15 for this reading; it was released at the checkpoint. Ask again to resume (`request_full_control`). Quick switcher: cmd+k, type the server name, Return.
+- Vesktop sits on a full-screen Space, so background clicks are refused. The user approved full-screen control on 2026-12-15 for this reading (twice); released at each checkpoint. Ask again to resume (`request_full_control`). Quick switcher: cmd+k, type the server name, Return.
 - `~/Documents/Roblox-DevOS-Vault` reads very slowly (`vault.py check` > 200 s). Do not use it as a work copy.
