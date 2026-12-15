@@ -96,3 +96,5 @@ Checked 2026-12-15 against Discord's own pages. Terms of Service: effective 2026
 What this means for F7: the claim is correct, and it may be cited.
 
 What it means for our own method (INFERENCE, the user's decision): our reading uses computer use to operate Vesktop, a third-party Discord client. The Terms do not name AI agents, but two clauses come close. One forbids unauthorized software that modifies the services. The other forbids scraping by any automatic device without consent. Reading one channel by hand-like steps is not clearly covered, and not clearly allowed either. Until the user decides, treat Phase 5 as paused at its bounded pass. Lower-risk options: read through the official Discord client, or have the user read and paste.
+
+**User decision, 2026-12-15 (ADR-21):** automated Discord research is PAUSED. The compliance status of AI-controlled Discord browsing is **unresolved**: it has not been found prohibited, and it has not been approved. Switching to the official client is not used as a workaround. The findings above are kept as written. Resume only on the user's new authorization.

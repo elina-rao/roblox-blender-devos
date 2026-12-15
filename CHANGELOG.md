@@ -18,7 +18,11 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.
 - `docs/mission/CROSS_COMMUNITY_SYNTHESIS.md`: first cross-community synthesis (evidence-labelled findings, overlaps, proposals P1-P4, Discord terms check).
 - `docs/workflows/STUDIO_MCP_CONNECTION_CHECKLIST.md` (P3; not yet run).
+- ADR-21 (automated Discord research paused).
 - ADR-18 to ADR-20 (single workspace, vault edited in repo, Discord research and download rules).
+
+### Paused
+- Automated Discord research (ADR-21): compliance of AI-controlled Discord browsing is unresolved. Existing findings kept; Phase 5 stays incomplete.
 
 ### Deferred
 - P2 (UI standard): waits for contrast and spacing figures checked against official Roblox documentation.

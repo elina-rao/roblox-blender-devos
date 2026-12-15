@@ -44,7 +44,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 | Item | Status |
 |---|---|
 | First read-only Discord pass (4 communities, attachments not opened) | DONE |
-| Deep read-only pass (user chose full, ADR-20) | IN PROGRESS: bounded pass done at list/top level 2026-12-15; deep thread reads and other servers remain |
+| Deep read-only pass (user chose full, ADR-20) | PAUSED 2026-12-15 (ADR-21), not completed: bounded pass done at list/top level 2026-12-15; deep thread reads and other servers remain |
 | Resource inventory with statuses (DISCOVERED to VERIFIED) | PLANNED |
 | Downloads | BLOCKED until the user approves each batch |
 
