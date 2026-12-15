@@ -47,6 +47,8 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 
 `docs/README.md` maps each document to what it's for.
 
+Project documents: [`CHANGELOG.md`](CHANGELOG.md), [`ROADMAP.md`](ROADMAP.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`docs/SKILL_REGISTRY.md`](docs/SKILL_REGISTRY.md).
+
 ## 2. The vault
 
 `vault/` is an [Obsidian](https://obsidian.md) vault: plain Markdown notes you can read in any editor, or open as a vault in Obsidian.
@@ -204,7 +206,7 @@ If the model passes, it exports an FBX and writes a JSON record with sizes and a
 4. In Roblox Studio, install the Rojo plugin. Then go to Plugins → Manage Plugins → Rojo: allow HTTP to `localhost:34872` only, and allow Script Injection.
 5. Run `scripts/check.sh`. Blender and the type check say SKIPPED if those tools are missing.
 
-The vault is included, so it needs no setup. If you keep your own working copy in Obsidian, refresh the repo snapshot with `scripts/sync_vault.sh <path>`.
+The vault is included, so it needs no setup. Since 2026-12-15 the vault is edited in this repo. `scripts/sync_vault.sh <path>` copies an outside Obsidian vault over `vault/` and deletes repo-only changes, so run it only on purpose and review `git diff --stat vault`.
 
 ## 7. What is tested
 

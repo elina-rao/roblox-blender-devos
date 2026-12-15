@@ -11,14 +11,14 @@ Primary focus: roleplay. Also: buildings and interiors, Blender, Luau engineerin
 | Standard | an interior, a gameplay feature, one asset | The one matching skill |
 | Deep | a full RP system, a major building, city layout, security audit | Skill + the standard docs it names |
 
-Skills (in `.claude/skills/`): `roleplay-systems`, `building-design`, `luau-engineering`, `blender-roblox`, `vault-research`.
+Skills (in `.claude/skills/`): `roleplay-systems`, `building-design`, `luau-engineering`, `blender-roblox`, `vault-research`; research: `community-research`, `resource-inspection`, `knowledge-synthesis`.
 Never read the whole vault or every doc. Search first (`vault-research`), then read single sections.
 Vague or vibe-only ask ("make it feel like X")? Turn it into a brief first with the global `/4ghouls-prompter quick`.
 
 ## Paths
 
 - This repo: `~/Developer/roblox-blender-devos` (outside iCloud on purpose).
-- Reference vault (read-only): `vault/` in this repo (a snapshot; refresh with `scripts/sync_vault.sh`).
+- Reference vault: `vault/` in this repo, edited here (ADR-19). Never edit `vault/11 LihFolk V2`. `scripts/sync_vault.sh <path>` overwrites `vault/` from an outside vault: run it only on purpose.
 - Game template: `roblox-template/`. Blender pipeline: `blender/devos_asset.py`.
 - Docs map: `docs/README.md`.
 

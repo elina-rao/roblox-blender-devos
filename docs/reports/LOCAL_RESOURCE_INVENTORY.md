@@ -13,6 +13,8 @@ Method: archive listings and licence files read; nothing executed. This public v
 | A prompt-builder skill (research first, then one self-contained prompt) | no licence file | **Use, not bundled** | Its "Done when" checks and pitfalls list match this OS; called only on request |
 | rbx-dom | MIT | **WATCH** | Rojo already embeds it |
 | Roblox Place CI/CD demo (Roblox) | MIT | **ADAPT** | Same code-only layout as `roblox-template/`; its Open Cloud test runner is the path for engine tests in CI |
+| Flux (kohltastrophe, UI library for Luau) | MIT | **WATCH** | Reactive UI library with a bundled agent skill. Partly inspected 2026-12-15 (licence, README, scan; not run). Not bundled. Needs a Studio test before use (newer Luau syntax) |
+| Ouro (kohltastrophe, Luau VM in Luau) | MIT (+ Roblox and Lua.org notices) | **WATCH** | Low relevance; partly inspected 2026-12-15; not bundled |
 | Animation skill repos | MIT | **ADOPT when animating** | Not needed yet |
 | Map and VFX skill packs with "credit, no selling" terms | custom | **Reference only** | Not copied into this repo |
 | Asset packs with proprietary or no-redistribution licences | proprietary | **Local use only, never committed** | Blocked by `.gitignore` and `CLAUDE.md` rule 7 |

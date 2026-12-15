@@ -18,6 +18,9 @@ Agents: read only the file a skill names. Humans: start with `docs/reports/VERIF
 | What was built and tested | `docs/reports/VERIFICATION_REPORT.md` |
 | First game slice plan (player housing) | `docs/plans/PLAYER_HOUSING_PLAN.md` |
 | Community research (creator claims) | `docs/research/DISCORD_COMMUNITY_RESEARCH.md` |
+| Skills: purpose, state, dependencies | `docs/SKILL_REGISTRY.md` |
+| Current mission: status, next actions, resume steps | `docs/mission/MISSION_STATUS.md` |
+| Baseline audit of 2026-12-15 | `docs/mission/BASELINE_ASSESSMENT_2026-12-15.md` |
 
 ## Mission deliverable names → where they are
 
