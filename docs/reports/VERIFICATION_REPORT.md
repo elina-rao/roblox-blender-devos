@@ -52,6 +52,27 @@ Full run: `scripts/check.sh` → see the final line printed by the last run in t
 6. Audited resources, GitHub and GUI access.
 7. Wrote `scripts/check.sh`; ran it until every path and test passed.
 
+## ADR-21 enforcement check (2026-12-15)
+
+Question: can any skill, hook, command, agent or scheduled job start Discord research through Vesktop or the official Discord client?
+
+| Place checked | Method | Result | Label |
+|---|---|---|---|
+| Installed `roblox-devos` plugin (`installPath` `~/.claude/plugins/cache/roblox-blender-devos/roblox-devos/1.0.0`, commit 6e08c0f) | `installed_plugins.json`; listed `.claude/skills` | 5 skills only. **No `community-research` skill**: version 1.0.0 predates it (added in 25dbedb). Nothing to update, and no copy was made | VERIFIED |
+| Two older cache folders and the marketplace clone (also at 6e08c0f) | listed skills; grep for "discord" and "vesktop" outside `vault/` | Same 5 skills. Matches are in docs and reports only (research findings, the environment report), not in skills or hooks | VERIFIED |
+| Plugin and repo hooks | read `hooks/hooks.json` | One SessionStart hook that prints `hooks/session-start.md`; no Discord text | VERIFIED |
+| Repo `.claude/`, `hooks/`, `.github/workflows/`, `scripts/`, `blender/`, `roblox-template/` | grep | Only `.claude/skills/community-research/SKILL.md`, which carries the ADR-21 pause notice | VERIFIED |
+| Vault topic plugins (`vault/.plugins`, repo and installed) and the `~/Documents/Roblox-DevOS-Vault/.claude` folder | grep in `SKILL.md` files | No Discord matches | VERIFIED |
+| User-level skills, commands, agents, hooks, settings | grep `~/.claude/` | No Discord research trigger. Matches are unrelated: an image-edit skill (Discord banners), a video skill's planned webhook, a prompt skill that lists public Discord write-ups as a source type | VERIFIED |
+| Scheduled jobs | app scheduled tasks, session cron, cloud routines (`RemoteTrigger list`), user crontab, `~/Library/LaunchAgents` | None of them exist, except one LaunchAgent for usage resets, which has no Discord text | VERIFIED |
+
+Result: ADR-21 is consistent across the repository and the installed plugin. No automated path starts Discord research.
+
+Limits, still open:
+- Enforcement is by instruction (ADR-21, the skill notice, `MISSION_STATUS.md`), not by a technical block. Computer use still needs the user to grant each app (`request_access`). No hook denies it (ADR-07 defers hooks).
+- `main` already holds `community-research` without the pause notice; the notice arrives only when PR 4 is merged. Updating the plugin from `main` before that would install the skill without it. Do not update the plugin until PR 4 is merged. Version 1.0.0 is unchanged, so no automatic update is expected; this was not tested.
+- Cloud routines were listed with this account only. Sessions in other apps or on other machines were not checked.
+
 ## Repository state
 
 PUSHED TO REMOTE: private repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Not public, no releases, no licence file.

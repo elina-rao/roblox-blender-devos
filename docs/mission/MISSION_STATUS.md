@@ -63,7 +63,7 @@ The mission asked for several tracking files. Existing reports already cover som
 
 - Pushing to `main`, merging and releases need the user's approval (the repo is public). The branch and PR 1 were approved.
 - Downloads need approval per batch (ADR-20).
-- Automated Discord research is PAUSED (ADR-21) until the user authorizes it again. Discord terms (checked 2026-12-15) forbid self-bots, scraping by automatic devices and unauthorized client-modifying software; whether AI-controlled browsing falls under them is unresolved. See `CROSS_COMMUNITY_SYNTHESIS.md` section 8.
+- Automated Discord research is PAUSED (ADR-21) until the user authorizes it again. Discord terms (checked 2026-12-15) forbid self-bots, scraping by automatic devices and unauthorized client-modifying software; whether AI-controlled browsing falls under them is unresolved. See `CROSS_COMMUNITY_SYNTHESIS.md` section 8. Enforcement checked 2026-12-15 (`docs/reports/VERIFICATION_REPORT.md`): no automated trigger exists. Do not update the installed plugin until PR 4 is merged; `main` still has the skill without the pause notice.
 - Discord research uses a lot of plan usage. Stop at 80 % with a `HANDOFF.md` (user's usage guard).
 - Vesktop sits on a full-screen Space, so background clicks are refused. The user approved full-screen control on 2026-12-15 for this reading (twice); released at each checkpoint. Ask again to resume (`request_full_control`). Quick switcher: cmd+k, type the server name, Return. (Historical: not to be used while ADR-21 is in force.)
 - `~/Documents/Roblox-DevOS-Vault` reads very slowly (`vault.py check` > 200 s). Do not use it as a work copy.
