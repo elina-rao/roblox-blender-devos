@@ -64,7 +64,7 @@ Method: Discord desktop app, channels physically opened, scrolled to the oldest 
 | Akiya Collective / `announcements` | PARTIAL; `dev-help`, `prompt-share` verified empty; `claude-setups` PARTIAL (titles only); all other channels NOT INSPECTED |
 | Two Brick Studio / `prompts` | PARTIAL (newest part); other channels NOT INSPECTED |
 | Roblox Studio Community / `studio-help` | PARTIAL (first screen); other channels NOT INSPECTED |
-| FWJ Studios | CORRECTION: the account is a member (earlier "not joined" was wrong; found through the web quick switcher). Categories seen: 02 IMPORTANT, 03 YOUTUBE, 04 FWJ GAMES, 05 FREE KITS (`free-ai-kits`, `showcases`, `support-me`, `community-kits`, `4-sale`), 06 LEARN & BUILD (`community-games`, `looking-for-work`, `looking-to-hire`, `ai-help`, `prompt-sharing`). `free-ai-kits` newest part opened (see findings); all else NOT INSPECTED |
+| FWJ Studios | CORRECTION: the account is a member (earlier "not joined" was wrong; found through the web quick switcher). Categories seen: 02 IMPORTANT, 03 YOUTUBE, 04 FWJ GAMES, 05 FREE KITS (`free-ai-kits`, `showcases`, `support-me`, `community-kits`, `4-sale`), 06 LEARN & BUILD (`community-games`, `looking-for-work`, `looking-to-hire`, `ai-help`, `prompt-sharing`). `free-ai-kits`: COMPLETE (scrolled from 2026-10-16 to 12-07); `community-kits`, `showcases`, `prompt-sharing` (newest only), `ai-help`, other categories: NOT INSPECTED |
 | millionaires club / CREATOR HUB / `vfx`, `3d-models`, `ui-design`, `animations` | SCANNED (post lists): showcases, WIPs and feedback requests; no finished downloads. `lfdev`, `try-my-game`: SKIPPED by relevance (hiring and game promotion) |
 | Akiya Collective | `claude-setups` (3 prompt-only posts by twixx), `claude-tips`, `claude-chat`, `prompt-share`, `dev-help`, `show-your-build`: COMPLETE (the last three empty). HUSTLE, MY GAMES, CONTENT, COMMUNITY, START HERE: SKIPPED by relevance |
 | Two Brick Studio / `prompts` | COMPLETE for 2026-12-02 to 12-07 and newer; older posts not scrolled. Other channels (`starter-prompt`, `sneak-peeks`, `announcements`, `my-project`): NOT INSPECTED |
@@ -84,6 +84,31 @@ Direct messages were not opened. No attachment was downloaded, scanned or run.
 - Akiya `claude-setups`: three text prompts that make Claude build a "Galaxy" Obsidian vault from a Roblox project; text only, no files. `claude-tips`: a generic Claude setup guide (Projects, memory, CLAUDE.md, first skill).
 - Two Brick `prompts`: free `.txt` prompt files by travis x szcoach: Roblox lighting prompt (Studio MCP, backs up Lighting first, self-scores with screenshots), electric dirt-bike Blender prompt (20 KB), 4-hit M1 combo prompts for Blender (R15) and for Studio (R15 and R6), and a hit VFX plus knockback prompt. Text attachments, none downloaded.
 - FWJ Studios `free-ai-kits`: `claude-eyes-v1.zip` (11.59 KB, 2026-11-30) and `make-ragdoll.zip` (276 KB, 2026-12-07) posted by FWJELBO; the author's video describes a video-watching skill ("better than /watch"). Not downloaded or scanned. Channel not scrolled to its oldest message.
+
+## FWJ Studios `free-ai-kits` inventory (all by FWJELBO, 2026-10-16 to 12-07)
+
+All attachments below were listed only; none downloaded, scanned or run. Sizes as shown by Discord.
+
+| Date | Resource | Size | Notes |
+|---|---|---|---|
+| 10-16 | gofile link (skeleton models) | n/a | external link, not opened |
+| 10-17 | `roblox-art-pipeline.zip` | 1.35 MB | art pipeline |
+| 10-18 | `UI-Icon-Pack.zip` | 21.27 MB | about 3k icons; compare with the FOLK Icon Pack before importing |
+| 10-19 | `Picture-to-Roblox-Model-by-fwjelaa.zip` | 1.42 MB | Blender pipeline |
+| 10-20 | `fwjelaa vfx method.md` | 22 KB | "Roblox VFX Master" directive prompt; author notes users must refine the base to their own style |
+| 10-24 | `Roblox-Animations-by-fwjelaa.zip` | 7.04 MB | |
+| 10-25 | `Roblox-Maps-by-fwjelaa.zip` | 4.53 MB | |
+| 10-29 | `MASTER_PROMPT.md` (18 KB) and `roblox ui references.rar` (154.28 MB) | | ForgeGUI UI recreation; RAR archive, untrusted, not opened |
+| 10-31 | gofile "free anime chibi models" | n/a | not opened |
+| 11-03 | `fwjelaa-vault-0.1.0-new.zip` | 308.99 MB | author's Obsidian vault; do not import without scanning (see the Security Disclaimer finding) |
+| 11-03 | `voxel-pet-design-prompts.skill` | 6.91 KB | |
+| 11-11 | `cutscene skill by fwjelaa.zip` | 15.38 MB | |
+| 11-14 | `Roblox-Story-Shorts-Kit-by-fwjelaa.zip` | 147.52 MB | |
+| 11-22 | `Porcelain-Line-FREE-kit.zip` | 1.55 MB | game-file MDs, planning phase |
+| 11-30 | `claude-eyes-v1.zip` | 11.59 KB | video-watching skill |
+| 12-07 | `make-ragdoll.zip` | 276 KB | |
+
+The author repeatedly asks for video likes and server boosts in exchange; no licence terms were stated. Several posts include a plain gofile link instead of a file.
 
 ## Limits of this survey
 
