@@ -19,11 +19,13 @@ Channel group FOLK REPO. Posts are by Dihfolk.
 | Folk 3D Toybox UI (Claude skill) | `folk-3d-ui` | 2026-12-11 | `folk-toybox-ui.zip`, 5.5 MB | Free skill | Zip in Downloads, not installed |
 | Folk Pet Sim UI (Claude skill) | `folk-sim-ui` | 2026-12-16 | `folk-pet-sim-ui.zip` | Free skill | Installed as a Claude skill |
 | Folk Pull-Up Pack: 50 voxel pull-up bars | `folk-pullup-bars` | 2026-12-01 | `Folk-PullUpBar-Pack.zip`, 13.2 MB | Not stated in post | Zip in Downloads |
-| Folk Stud UI skill and FOLK Icon Pack | `folk-stud-gui` | 2026-11-05 and 2026-11-08 | `folk-stud-ui.skill` 3.5 MB, `FOLK Icon Pack.zip` 25 MB | Icon licences mixed, see [[FOLK Icon Pack]] | Skill installed; icon pack stored |
+| Folk Stud UI skill and FOLK Icon Pack (a community member, eyesi, posted a VirusTotal "0 flags" claim and a static inspection note; **not independently verified**) | `folk-stud-gui` | 2026-11-05 and 2026-11-08 | `folk-stud-ui.skill` 3.5 MB, `FOLK Icon Pack.zip` 25 MB | Icon licences mixed, see [[FOLK Icon Pack]] | Skill installed; icon pack stored |
 | Stud Voxel Pack (Claude skill, Blender) | `folk-stud-voxel-models` | 2026-11-11 and 2026-11-12 | `LihFolk-Stud-Voxel-Pack-Full.zip` 134.8 MB, `Folk Stud-Voxel Model Skill.zip` 20.4 MB | Not stated in post | Installed as a Claude skill |
 | Roblox Map Builder (Blender logic) v1.1.0 | `folk-map-generation` | 2026-11-19 | zip, about 68 MB | Free drop; `LICENSE.md` says personal use, no redistribution | Installed as a Claude skill |
-| Treadmill skill and asset pack | `folk-treadmills` | not read | `treadmill SKILL ONLY.zip` 15.4 MB, `treadmill skill + asset pack.zip` 79.2 MB | Own designs; reselling or sharing the skill is not allowed | Installed as a Claude skill |
-| `lihfolk-vault`, `lihfolk-vault-v2`, `staff-repo` | same names | not opened | not read | not read | Unreviewed |
+| Treadmill skill and asset pack (84 treadmills, 512 GLB parts) | `folk-treadmills` | 2026-11-25 | `treadmill SKILL ONLY.zip` 15.4 MB, `treadmill skill + asset pack.zip` 79.2 MB | Own designs; reselling or sharing the skill is not allowed | Installed as a Claude skill |
+| LihFolk Vault V1 (Celestial Vault Lite 32 MB; full 46 GB torrent from `vault.urmad.lol`) | `lihfolk-vault` | 2026-10-27 to 10-29 | `LihFolk Vault V1 Lite.zip` 32.22 MB, SwissTransfer link, torrent | Free; V1 notes, HDRIs, Poly Haven and Kenney kits | Superseded by V2. Torrent not opened |
+| LihFolk Vault V2: Claude Code plugin (22 skills), vault (1,300+ notes), asset pack (815 models) | `lihfolk-vault-v2` | 2026-10-29 | GitHub `lihfolk-cy/v2-vault`, release v2.5.0 | "Free to use in your games, no re-uploads or resale"; accuracy claims (91-94% on 4 blind tests) are **CREATOR CLAIM** | Zip in Downloads (`LIH.FOLK.VAULT.V2.FULL.zip`) and extracted at `~/Documents/LIH.FOLK.VAULT.V2.FULL`; vault folder `11 LihFolk V2` |
+| `staff-repo`: community-shared skills and tools (4ghouls Prompter, CTR thumbnail pack, a chief-of-staff skill, a map-making workflow, UI textures, trending-games site) | `staff-repo` | from 2026-11-17 | Google Drive and gofile links, GitHub `mattpocock/skills` | Per post, not checked | **Partial**: newest part read, not scrolled to the oldest message. `4ghouls-prompter` is installed. Third-party links not opened |
 
 Creator hub forums in the same server (`vaults-skills`, `vfx`, `3d-models`, `ui-design`, `animations`, `try-my-game`, `lfdev`) are community showcase, feedback and request forums. Items seen in `vaults-skills`, none inspected: a security disclaimer about importing Obsidian vaults (scan with an antivirus first), a "zone builder pack", a 1:1 reference-skill project, a thumbnail skill and a combined "Everything Vault" thread. See also [[Reference Driven Roblox Workflow]] for the matching reference skill idea.
 
@@ -44,6 +46,25 @@ A help and support forum (`studio-help`, `scripting-help`), with news and sponso
 ## FWJ Studios
 
 Not found as a server this account has joined. A user's profile card showed a "Join the FWJ Discord" button, so the server is probably not joined. Not reviewed.
+
+
+## Coverage report (updated 2026-12-18, second pass)
+
+Method: Discord desktop app, channels physically opened, scrolled to the oldest message, then down to the newest. "COMPLETE" means scrolled both ways. Nothing here came from API or search.
+
+| Server / category / channel | Status |
+|---|---|
+| millionaires club / FOLK REPO / `lihfolk-vault`, `lihfolk-vault-v2`, `folk-stud-gui`, `folk-stud-voxel-models`, `folk-map-generation`, `folk-treadmills`, `folk-pullup-bars`, `folk-fish`, `folk-3d-ui`, `folk-sim-ui` | COMPLETE (short channels, 1 to 3 posts each) |
+| millionaires club / FOLK REPO / `staff-repo` | PARTIAL (long channel; newest part and the start of a long scroll read) |
+| millionaires club / welcome, rules and other Important and Intro channels | PARTIAL (`welcome` read; others not opened) |
+| millionaires club / THE LOBBY, SUPPORT | NOT INSPECTED |
+| millionaires club / CREATOR HUB forums (`vaults-skills`, `vfx`, `3d-models`, `ui-design`, `animations`) | PARTIAL (first screen of each; no post opened); `try-my-game`, `lfdev` NOT INSPECTED |
+| Akiya Collective / `announcements` | PARTIAL; `dev-help`, `prompt-share` verified empty; `claude-setups` PARTIAL (titles only); all other channels NOT INSPECTED |
+| Two Brick Studio / `prompts` | PARTIAL (newest part); other channels NOT INSPECTED |
+| Roblox Studio Community / `studio-help` | PARTIAL (first screen); other channels NOT INSPECTED |
+| FWJ Studios | INACCESSIBLE (not a joined server) |
+
+Direct messages were not opened. No attachment was downloaded, scanned or run.
 
 ## Limits of this survey
 
