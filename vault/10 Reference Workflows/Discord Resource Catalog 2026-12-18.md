@@ -145,6 +145,34 @@ Method: SHA-256 of every archive in `~/Downloads` (read-only; nothing extracted 
 Identical-hash groups among related files: FOLK Icon Pack (3), folk-stud-ui.skill (2), Stud-Voxel pack (2), map generation (2), pull-up bars (2), treadmill pack (2), Zone Builder (2). Unrelated duplicates exist too (FiveM prototypes x9, AltTab, Network Radar) and were left alone.
 `Roblox-Obsidian-Vault-2.5.0.zip` is the old vault and was not used.
 
+## Discord downloads, scan and verdicts (2026-12-18)
+
+Source: FWJ Studios `free-ai-kits` attachments, fetched with the owner's approval into a staging folder outside this repository. Nothing was installed, executed or merged. Scan: ClamAV 1.5.5 with signatures fetched the same day (3.29 million in `main.cvd`), run on the archives without extracting them, plus `zipinfo` listings for risky entry types and path traversal, plus a read of the hook, PowerShell and Obsidian-plugin code. **Result: no detections, no executables, no traversal paths, no archive bombs.** A clean scan is not proof of safety. Full SHA-256 values are kept in the staging folder.
+
+| File | MiB | SHA-256 (first 16) | What it is | Verdict |
+|---|---|---|---|---|
+| `MASTER_PROMPT.md` | 0.02 | `911bbf5b3c0fe1b5…` | Text prompt (17 KB). | Reference only. |
+| `Picture-to-Roblox-Model-by-fwjelaa.zip` | 1.42 | `7091d7d0399d9c48…` | `make-model` kit; has `build.sh`, `build.bat`, `.secrets/README.txt` (no secrets seen in the listing). | Candidate; needs Blender 4.2+. |
+| `Porcelain-Line-FREE-kit.zip` | 1.55 | `db66073405527434…` | Game design specs and plans (16 markdown files). | Docs only; safe reading. |
+| `Roblox-Animations-by-fwjelaa.zip` | 7.04 | `7ebb9019e3936650…` | `make-anim` kit, 282 files, 7.4 MB. | Candidate for comparison with `roblox-devos:blender-roblox`. |
+| `Roblox-Maps-by-fwjelaa.zip` | 4.53 | `c0b5a94391f4b1a5…` | `make-map` kit, 117 files. | Overlaps `roblox-map-builder`; compare, do not install. |
+| `Roblox-Story-Shorts-Kit-by-fwjelaa.zip` | 147.52 | `e9a5032cfa086b5c…` | Story-shorts kit (121 files, 158 MB unpacked). Includes one `.ps1`, 16 `.py`, 18 `.luau`. | Niche (video shorts). Keep in staging. |
+| `UI-Icon-Pack.zip` | 21.27 | `d34593fd17917e7e…` | 3,122 icon files in 11 groups, per-group licences. 3,037 file names also appear in the FOLK Icon Pack. | Largely overlaps the FOLK Icon Pack already in the vault. Do not add a second copy. |
+| `cutscene_skill_by_fwjelaa.zip` | 15.38 | `b85ceff1f41bc6f7…` | Skill set, 115 `.luau` and 181 `.py`, many SKILL.md files. | Candidate to compare with `roblox-devos` animation and cutscene skills. |
+| `fwjelaa-vault-0.1.0-new.zip` | 308.99 | `9abcc72954a58615…` | Claude Code plugin plus Obsidian vault (7,114 files, 1,400+ notes, 412 skill files, CC BY 4.0). Windows-first install paths. Hooks are a local Luau lint with no network calls; the Obsidian plugin is 2 KB and only imports `obsidian`. | Useful as a reference. Compare notes by topic; do not merge wholesale (size, overlap, CC BY credit needed). |
+| `fwjelaa_vfx_method.md` | 0.02 | `4347177b0b689cc5…` | VFX method note (21 KB). | Identical to `~/Downloads/fwjelaa vfx method.md`. |
+| `make-ragdoll.zip` | 0.27 | `790aa15e9c84520c…` | RagdollKit skill, 49 files, 276 KB. | Useful, small. Not yet in the vault. |
+| `roblox-art-pipeline.zip` | 1.35 | `22d733ca75be30cf…` | Art pipeline (22 `.py`); entries use Windows backslash paths. | Do not extract with tar; read via `unzip -p` only. |
+| `roblox_ui_references.rar` | 154.28 | `c5de3f8375a8a5e5…` | RAR v5 (161.8 MB). Listing only: UI skill plan docs, icon PNGs, a `.rbxm` community UI pack by Lando. | Held in staging. Not extracted (no RAR tool; do not add one for this). Listing shows UI references only. |
+| `voxel-pet-design-prompts.skill` | 0.01 | `6bb9b126e0121bef…` | Single prompt file (16 KB). | Prompt reference only. |
+
+Matches with `~/Downloads` (exact SHA-256): `make-ragdoll.zip` and `fwjelaa_vfx_method.md`. All other FWJ files are new to this machine.
+Not fetched: `claude-eyes-v1.zip` (the link signature was filtered out of the page text, so the file was skipped; the same skill ships inside the Orchestrator repository below) and attachments inside `community-kits` posts.
+
+### Roblox Creative Task Orchestrator (GitHub)
+
+`Tinchisop/Roblox-creative-Task-orchestrator`, commit `a49007a`, shallow clone, 103 MB, pushed 2026-12-09. It now lists 34 skills, 28 Blender skills, 274 guides and 1,857 notes. ClamAV found nothing; `install.sh` only copies folders. **It has no licence file**, so all rights are reserved: read and compare, but do not copy its notes into this vault.
+
 ## Limits of this survey
 
 - Attachments were not downloaded, scanned or opened. No antivirus result exists for any item here.
