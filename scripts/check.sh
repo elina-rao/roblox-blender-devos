@@ -45,6 +45,9 @@ else
 	echo "SKIPPED: Blender not found at $BLENDER"
 fi
 
+step "Luau pitfalls hook tests"
+run sh hooks/tests/test_luau_check.sh
+
 step "Repo paths named in docs and skills exist"
 missing=$(grep -rhoE '`(docs|blender|roblox-template|scripts|\.claude)/[A-Za-z0-9_./-]+`' CLAUDE.md README.md docs .claude \
 	| tr -d '`' | sort -u | while read -r p; do [ -e "$ROOT/$p" ] || echo "$p"; done)
