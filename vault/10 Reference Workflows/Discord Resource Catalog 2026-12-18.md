@@ -119,6 +119,32 @@ Posts seen in the grid (author, topic, tag): "Massive obsidian vault" (Gabrioche
 - **Roblox Creative Task Orchestrator** (posted by Zincho, 2026-12-07; updated 12-09; monthly updates promised): a skill for Claude Code and Codex that orchestrates Roblox Studio and Blender, described as 30 skills, guides and 1,633 notes in a GitHub repository (`nchisop`). The poster says the credit belongs to the repository author and that it also learns from videos. Closest comparable to this Dev OS; worth a read-only comparison, not an import. GitHub link not opened.
 - None of these posts were downloaded or scanned. Vault posts fall under the Security Disclaimer finding above.
 
+## Downloads comparison (2026-12-18)
+
+Method: SHA-256 of every archive in `~/Downloads` (read-only; nothing extracted or run). **A SHA-256 match against a Discord attachment was not possible**, because that needs the file downloaded from Discord, which was not approved. Instead each Downloads file was compared with the size Discord shows (MiB, two decimals). A matching size is strong evidence of the same file, not proof.
+
+| Resource | Downloads file | MiB (local) | Discord size | Result |
+|---|---|---|---|---|
+| FOLK Icon Pack | `FOLK Icon Pack (1).zip` (+2 identical copies) | 25.37 | 25.37 | size match; 3 identical copies |
+| Folk Stud UI skill | `folk-stud-ui.skill` (+1 identical copy) | 3.54 | 3.54 | size match; installed as skill |
+| Stud-Voxel pack | `LihFolk-Stud-Voxel-Pack-Full.zip` (+1 copy) | 134.84 | 134.84 | size match; installed |
+| Stud-Voxel skill only | `Folk Stud-Voxel Model Skill.zip` | 20.40 | 20.40 | size match; same family as the full pack |
+| Map generation | `folk map generation (blender logic).zip` (+1 copy) | 68.28 | 68.28 | size match; installed as `roblox-map-builder` |
+| Fish pack | `LihFolk_FishPack.zip` | 74.93 | 74.93 | size match (earlier catalog said 14.92 MB, a misread, now corrected) |
+| Pull-up bars | `Folk-PullUpBar-Pack.zip` (+1 copy) | 13.22 | 13.22 | size match |
+| Pet sim UI | `folk-pet-sim-ui.zip` | 2.37 | 2.37 | size match; installed |
+| Toybox UI | `folk-toybox-ui.zip` | 5.48 | 5.48 | size match |
+| Treadmills | `treadmill SKILL ONLY.zip`, `treadmill skill + asset pack.zip` (+1 copy) | 15.40, 79.22 | 15.40, 79.22 | size match |
+| LihFolk Vault V2 | `LIH.FOLK.VAULT.V2.FULL.zip` | 1338.30 | not shown (GitHub release) | present; vault folder `11 LihFolk V2` is read-only per repo rules |
+| Zone Builder Pack (Richa) | `THE ULTIMATE ZONE BUILDER PACK BY Richa.zip` (+1 copy) | 0.24 | not shown | present; 2 identical copies |
+| `staff-repo` shares | `4ghouls-prompter.zip`, `replicate-mode-4ghouls.zip`, `roblox-development-skills.zip`, `rbx-video-reference-match.zip`, `SLOP THUMBNAIL GENERATOR (FOR CODEX).zip` | various | not shown | present |
+| FWJ free kits | `fwjelaa vfx method.md` only | 22 KB | 22 KB | present; all FWJ zips (art pipeline, icon pack, animations, maps, vault 309 MB, cutscene, story shorts, porcelain, claude-eyes, ragdoll) are **missing** from Downloads |
+| Roblox Creative Task Orchestrator (GitHub) | not present | | | missing; needs a read-only look at the repo first |
+| `roblox ui references.rar` (FWJ) | not present | | | missing; archive type is untrusted, do not fetch without review |
+
+Identical-hash groups among related files: FOLK Icon Pack (3), folk-stud-ui.skill (2), Stud-Voxel pack (2), map generation (2), pull-up bars (2), treadmill pack (2), Zone Builder (2). Unrelated duplicates exist too (FiveM prototypes x9, AltTab, Network Radar) and were left alone.
+`Roblox-Obsidian-Vault-2.5.0.zip` is the old vault and was not used.
+
 ## Limits of this survey
 
 - Attachments were not downloaded, scanned or opened. No antivirus result exists for any item here.
