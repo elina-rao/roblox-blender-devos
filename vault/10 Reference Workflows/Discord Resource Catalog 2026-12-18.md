@@ -64,7 +64,10 @@ Method: Discord desktop app, channels physically opened, scrolled to the oldest 
 | Akiya Collective / `announcements` | PARTIAL; `dev-help`, `prompt-share` verified empty; `claude-setups` PARTIAL (titles only); all other channels NOT INSPECTED |
 | Two Brick Studio / `prompts` | PARTIAL (newest part); other channels NOT INSPECTED |
 | Roblox Studio Community / `studio-help` | PARTIAL (first screen); other channels NOT INSPECTED |
-| FWJ Studios | INACCESSIBLE (not a joined server) |
+| FWJ Studios | CORRECTION: the account is a member (earlier "not joined" was wrong; found through the web quick switcher). Categories seen: 02 IMPORTANT, 03 YOUTUBE, 04 FWJ GAMES, 05 FREE KITS (`free-ai-kits`, `showcases`, `support-me`, `community-kits`, `4-sale`), 06 LEARN & BUILD (`community-games`, `looking-for-work`, `looking-to-hire`, `ai-help`, `prompt-sharing`). `free-ai-kits` newest part opened (see findings); all else NOT INSPECTED |
+| millionaires club / CREATOR HUB / `vfx`, `3d-models`, `ui-design`, `animations` | SCANNED (post lists): showcases, WIPs and feedback requests; no finished downloads. `lfdev`, `try-my-game`: SKIPPED by relevance (hiring and game promotion) |
+| Akiya Collective | `claude-setups` (3 prompt-only posts by twixx), `claude-tips`, `claude-chat`, `prompt-share`, `dev-help`, `show-your-build`: COMPLETE (the last three empty). HUSTLE, MY GAMES, CONTENT, COMMUNITY, START HERE: SKIPPED by relevance |
+| Two Brick Studio / `prompts` | COMPLETE for 2026-12-02 to 12-07 and newer; older posts not scrolled. Other channels (`starter-prompt`, `sneak-peeks`, `announcements`, `my-project`): NOT INSPECTED |
 
 Direct messages were not opened. No attachment was downloaded, scanned or run.
 
@@ -74,6 +77,13 @@ Direct messages were not opened. No attachment was downloaded, scanned or run.
 - "Everything Vault!" (`vaults-skills`, by itz.carter, 1,447 replies): the author said on 2026-12-16 it is still being finished and not yet released. No download exists as of this scan.
 - "High CTR thumbnail skill": the author closed the thread; the skill was handed out by direct message only. Not available.
 - `staff-repo` shares: 4ghouls Prompter (installed), Replicate Mode (replicate-mode-4ghouls.zip), a CTR thumbnail pack (gofile), `roblox-development-skills.zip` (55 skills), `rbx-video-reference-match.zip`, a chief-of-staff skill (GitHub mattpocock/skills), Xyzin's `Xyzinblender-toolkit.zip`, a Photoshop MCP effects-texture prompt (BitTorrent download instructions; do not follow), free icon packs on itch.io, a Claude Skills Registry site, and a map-making workflow on gofile. None downloaded or scanned.
+
+## Findings, third pass (2026-12-18)
+
+- `vaults-skills` posts: ULTIMATE UI VAULT (work in progress, no download), Zone Builder Pack by Richa (free skill plus prompts, needs Blender MCP, author says untested, no resale), 6-models skill (author is trading skills), free 1:1 reference skill (promised, not posted).
+- Akiya `claude-setups`: three text prompts that make Claude build a "Galaxy" Obsidian vault from a Roblox project; text only, no files. `claude-tips`: a generic Claude setup guide (Projects, memory, CLAUDE.md, first skill).
+- Two Brick `prompts`: free `.txt` prompt files by travis x szcoach: Roblox lighting prompt (Studio MCP, backs up Lighting first, self-scores with screenshots), electric dirt-bike Blender prompt (20 KB), 4-hit M1 combo prompts for Blender (R15) and for Studio (R15 and R6), and a hit VFX plus knockback prompt. Text attachments, none downloaded.
+- FWJ Studios `free-ai-kits`: `claude-eyes-v1.zip` (11.59 KB, 2026-11-30) and `make-ragdoll.zip` (276 KB, 2026-12-07) posted by FWJELBO; the author's video describes a video-watching skill ("better than /watch"). Not downloaded or scanned. Channel not scrolled to its oldest message.
 
 ## Limits of this survey
 
