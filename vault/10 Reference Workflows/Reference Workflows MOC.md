@@ -56,5 +56,6 @@ The reviewed izzyfrm repository is a media collection, not an installable plugin
 - [[Troubleshooting Index]] — symptom-based starting points with uncertainty preserved.
 - [[Evidence and Quality Review]] · [[Evidence Record]] — explicit evidence and acceptance results.
 
+- [[Discord Resource Catalog 2026-12-18]] — third-party Discord resources, skills and prompt packs, with licence claims and status.
 
 Links: [[Reference Workflows MOC]] · [[Visual References MOC]] · [[00 Home]]

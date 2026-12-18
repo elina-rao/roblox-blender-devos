@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added Discord Resource Catalog 2026-12-18 (listing-level survey of third-party Discord resources) and FOLK Icon Pack note, linked from Reference Workflows MOC and UI MOC.
+
 ## v2.5.0 — Brainrot Games and Voxel Models — 2026-11-20
 
 - Added Brainrot Games Roundup, comparing Steal a Brainrot, Grow a Garden, Steal An Egg, Escape Tsunami for Brainrots and Plants vs Brainrots. It covers their loops, rarity × mutation systems, timers and lessons.
