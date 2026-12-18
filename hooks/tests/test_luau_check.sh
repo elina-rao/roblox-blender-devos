@@ -3,6 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 chk=../scripts/luau-check.sh
 fail=0
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ok() { echo "ok: $1"; }
 bad() { echo "FAILED: $1"; fail=1; }
 
@@ -27,6 +28,15 @@ printf 'not json' | "$chk" >/dev/null 2>&1; rc=$?
 [ "$rc" -eq 0 ] && ok "invalid JSON ignored" || bad "invalid JSON exit $rc"
 "$chk" /nonexistent/x.luau >/dev/null 2>&1; rc=$?
 [ "$rc" -eq 0 ] && ok "missing file ignored" || bad "missing file exit $rc"
+
+# "--" inside a string must not hide a later deprecated call (review finding)
+printf 'local s = "a--b"; wait(1)\nlocal c = 1 -- wait(2) in a comment\n' > "$tmp/str.luau"
+out=$("$chk" "$tmp/str.luau" 2>&1); rc=$?
+[ "$rc" -eq 2 ] && echo "$out" | grep -q 'str.luau:1:' && ! echo "$out" | grep -q 'str.luau:2:' && ok "-- inside string does not hide a call; real comment still ignored" || bad "string/comment handling: rc=$rc $out"
+# backslashes in the reported path stay literal (awk -v would expand \t)
+mkdir -p "$tmp/dir" && cp bad.luau "$tmp/dir/t\\temp.luau" 2>/dev/null
+out=$("$chk" "$tmp/dir/t\\temp.luau" 2>&1)
+printf '%s\n' "$out" | grep -qF 't\temp.luau:' && ok "backslash path reported literally" || bad "backslash path mangled"
 
 [ $fail -eq 0 ] && echo "HOOK TESTS PASSED" || echo "HOOK TESTS FAILED"
 exit $fail
