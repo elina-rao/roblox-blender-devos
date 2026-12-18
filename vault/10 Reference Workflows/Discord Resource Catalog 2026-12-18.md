@@ -64,7 +64,7 @@ Method: Discord desktop app, channels physically opened, scrolled to the oldest 
 | Akiya Collective / `announcements` | PARTIAL; `dev-help`, `prompt-share` verified empty; `claude-setups` PARTIAL (titles only); all other channels NOT INSPECTED |
 | Two Brick Studio / `prompts` | PARTIAL (newest part); other channels NOT INSPECTED |
 | Roblox Studio Community / `studio-help` | PARTIAL (first screen); other channels NOT INSPECTED |
-| FWJ Studios | CORRECTION: the account is a member (earlier "not joined" was wrong; found through the web quick switcher). Categories seen: 02 IMPORTANT, 03 YOUTUBE, 04 FWJ GAMES, 05 FREE KITS (`free-ai-kits`, `showcases`, `support-me`, `community-kits`, `4-sale`), 06 LEARN & BUILD (`community-games`, `looking-for-work`, `looking-to-hire`, `ai-help`, `prompt-sharing`). `free-ai-kits`: COMPLETE (scrolled from 2026-10-16 to 12-07); `community-kits`, `showcases`, `prompt-sharing` (newest only), `ai-help`, other categories: NOT INSPECTED |
+| FWJ Studios | CORRECTION: the account is a member (earlier "not joined" was wrong; found through the web quick switcher). Categories seen: 02 IMPORTANT, 03 YOUTUBE, 04 FWJ GAMES, 05 FREE KITS (`free-ai-kits`, `showcases`, `support-me`, `community-kits`, `4-sale`), 06 LEARN & BUILD (`community-games`, `looking-for-work`, `looking-to-hire`, `ai-help`, `prompt-sharing`). `free-ai-kits`: COMPLETE (scrolled from 2026-10-16 to 12-07); `community-kits` (forum): post grid scanned, one post opened; `ai-help`: newest screen only (support chat, skipped); `showcases`, `prompt-sharing` (newest only), `support-me`, `4-sale`, Important, YouTube, FWJ Games, `community-games`, `looking-for-work`, `looking-to-hire`: NOT INSPECTED (the last three are hiring/promotion, low relevance) |
 | millionaires club / CREATOR HUB / `vfx`, `3d-models`, `ui-design`, `animations` | SCANNED (post lists): showcases, WIPs and feedback requests; no finished downloads. `lfdev`, `try-my-game`: SKIPPED by relevance (hiring and game promotion) |
 | Akiya Collective | `claude-setups` (3 prompt-only posts by twixx), `claude-tips`, `claude-chat`, `prompt-share`, `dev-help`, `show-your-build`: COMPLETE (the last three empty). HUSTLE, MY GAMES, CONTENT, COMMUNITY, START HERE: SKIPPED by relevance |
 | Two Brick Studio / `prompts` | COMPLETE for 2026-12-02 to 12-07 and newer; older posts not scrolled. Other channels (`starter-prompt`, `sneak-peeks`, `announcements`, `my-project`): NOT INSPECTED |
@@ -109,6 +109,13 @@ All attachments below were listed only; none downloaded, scanned or run. Sizes a
 | 12-07 | `make-ragdoll.zip` | 276 KB | |
 
 The author repeatedly asks for video likes and server boosts in exchange; no licence terms were stated. Several posts include a plain gofile link instead of a file.
+
+## FWJ Studios `community-kits` forum (2026-12-18)
+
+Posts seen in the grid (author, topic, tag): "Massive obsidian vault" (Gabrioche, 1,954 replies, 7 days old), "Ken kaneki obsidian themed vault", "Free MCP for making roblox models" (Jaxy, 259 replies), "80+ animated voxel animals + FREE Pipeline" (zen, 147 replies), "The Forge styled UI Asset Pack" (zion, Charcoal Gold UI panels, frames, slots), "SFX Library" (Lando), "animation converter", "eclipse animator guide" (give it to Claude to file in the vault), "Claude code researcher" (deleted), and "Roblox Creative Task Orchestrator".
+
+- **Roblox Creative Task Orchestrator** (posted by Zincho, 2026-12-07; updated 12-09; monthly updates promised): a skill for Claude Code and Codex that orchestrates Roblox Studio and Blender, described as 30 skills, guides and 1,633 notes in a GitHub repository (`nchisop`). The poster says the credit belongs to the repository author and that it also learns from videos. Closest comparable to this Dev OS; worth a read-only comparison, not an import. GitHub link not opened.
+- None of these posts were downloaded or scanned. Vault posts fall under the Security Disclaimer finding above.
 
 ## Limits of this survey
 
