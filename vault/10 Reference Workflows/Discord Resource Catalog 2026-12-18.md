@@ -55,16 +55,25 @@ Method: Discord desktop app, channels physically opened, scrolled to the oldest 
 | Server / category / channel | Status |
 |---|---|
 | millionaires club / FOLK REPO / `lihfolk-vault`, `lihfolk-vault-v2`, `folk-stud-gui`, `folk-stud-voxel-models`, `folk-map-generation`, `folk-treadmills`, `folk-pullup-bars`, `folk-fish`, `folk-3d-ui`, `folk-sim-ui` | COMPLETE (short channels, 1 to 3 posts each) |
-| millionaires club / FOLK REPO / `staff-repo` | PARTIAL (long channel; newest part and the start of a long scroll read) |
-| millionaires club / welcome, rules and other Important and Intro channels | PARTIAL (`welcome` read; others not opened) |
-| millionaires club / THE LOBBY, SUPPORT | NOT INSPECTED |
-| millionaires club / CREATOR HUB forums (`vaults-skills`, `vfx`, `3d-models`, `ui-design`, `animations`) | PARTIAL (first screen of each; no post opened); `try-my-game`, `lfdev` NOT INSPECTED |
+| millionaires club / FOLK REPO / `staff-repo` | COMPLETE for 2026-11-16 to 11-28 (oldest message reached, read forward in screens); newest weeks after 11-28 only skimmed |
+| millionaires club / Intro (`mrbeast` scam trap, `rules`, `pick-your-ai-role`, `reaction-roles`) | SKIPPED by relevance: admin only, no resources |
+| millionaires club / Important / `announcements` | SCANNED (polls; 2026-11-16 announcement of "Staff Drops"); `videos`, `giveaways` not opened, low relevance |
+| millionaires club / THE LOBBY, SUPPORT, GAME REVIEWS, Voice | SKIPPED by relevance (chat, tickets, voice); no resource content expected, not opened |
+| millionaires club / CREATOR HUB / `vaults-skills` | PARTIAL: post list read; opened the Security Disclaimer, Everything Vault! and High-CTR thumbnail posts. Others (ultimate zone builder, 1:1 reference skill, 6-models skill) not opened |
+| millionaires club / CREATOR HUB / `vfx`, `3d-models`, `ui-design`, `animations`, `try-my-game`, `lfdev` | PARTIAL / NOT INSPECTED (post lists only for the first four) |
 | Akiya Collective / `announcements` | PARTIAL; `dev-help`, `prompt-share` verified empty; `claude-setups` PARTIAL (titles only); all other channels NOT INSPECTED |
 | Two Brick Studio / `prompts` | PARTIAL (newest part); other channels NOT INSPECTED |
 | Roblox Studio Community / `studio-help` | PARTIAL (first screen); other channels NOT INSPECTED |
 | FWJ Studios | INACCESSIBLE (not a joined server) |
 
 Direct messages were not opened. No attachment was downloaded, scanned or run.
+
+## Findings from the creator hub and staff-repo (2026-12-18)
+
+- Security Disclaimer post (locked, moderators only): importable Obsidian vaults must be scanned (VirusTotal) before import; staff warn that anyone selling skill packs for money should be reported. Treat all vault zips as untrusted.
+- "Everything Vault!" (`vaults-skills`, by itz.carter, 1,447 replies): the author said on 2026-12-16 it is still being finished and not yet released. No download exists as of this scan.
+- "High CTR thumbnail skill": the author closed the thread; the skill was handed out by direct message only. Not available.
+- `staff-repo` shares: 4ghouls Prompter (installed), Replicate Mode (replicate-mode-4ghouls.zip), a CTR thumbnail pack (gofile), `roblox-development-skills.zip` (55 skills), `rbx-video-reference-match.zip`, a chief-of-staff skill (GitHub mattpocock/skills), Xyzin's `Xyzinblender-toolkit.zip`, a Photoshop MCP effects-texture prompt (BitTorrent download instructions; do not follow), free icon packs on itch.io, a Claude Skills Registry site, and a map-making workflow on gofile. None downloaded or scanned.
 
 ## Limits of this survey
 
