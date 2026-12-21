@@ -5,7 +5,12 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+### Fixed
+- `blender/devos_asset.py` counts triangles and sizes after modifiers, as the exporters write them. A 12-triangle cube with a subdivision modifier used to pass and export 49,152 triangles. Assets that export with no triangles are now rejected.
+- `blender/devos_asset.py` rejects scenes whose Unit Scale is not 1, and the FBX export no longer applies it. A 4-stud cube at Unit Scale 0.01 used to pass and export at 0.04 studs. Set Unit Scale to 1 in files that now fail.
+
 ### Changed
+- `CLAUDE.md` has a short work order for tasks that need several skills.
 - `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
 

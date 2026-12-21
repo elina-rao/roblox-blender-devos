@@ -15,6 +15,14 @@ Skills (in `.claude/skills/`): `roleplay-systems`, `building-design`, `luau-engi
 Never read the whole vault or every doc. Search first (`vault-research`), then read single sections.
 Vague or vibe-only ask ("make it feel like X")? Turn it into a brief first with the global `/4ghouls-prompter quick`.
 
+## Work order when a task needs several skills
+
+1. **Inspect** the project as it is now. Name the skills the task needs and what each one delivers.
+2. **Order** the steps so each comes after what it depends on. Default: brief → scale and layout → Blender models → Studio import → server state → UI and effects → play test.
+3. **Do** the steps in that order. Load a skill when its step starts, and check its output before the next step builds on it.
+4. **Verify** each output, then the parts working together. Label results as in rule 3.
+5. **Close** by confirming existing features still work and listing what is unresolved or unchecked.
+
 ## Paths
 
 - This repo: `~/Developer/roblox-blender-devos` (outside iCloud on purpose).

@@ -39,7 +39,7 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `docs/plans/` | Plans for real game slices (first one: player housing) |
 | `docs/architecture/` | System map, decisions, git and release policy |
 | `docs/reports/` | What was built, what was tested, known weaknesses |
-| `blender/` | `devos_asset.py` (checks and exports a model), with a 12-check self-test |
+| `blender/` | `devos_asset.py` (checks and exports a model), with a 28-check self-test |
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
 | `scripts/` | `check.sh` (runs every check), `sync_vault.sh`, `vault_search_eval.py` |
@@ -213,7 +213,7 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Area | Result |
 |---|---|
 | Luau unit tests, StyLua, Selene, luau-lsp, Rojo build | Pass (`scripts/check.sh`) |
-| Blender validator | 12/12 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs |
+| Blender validator | 28/28 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs |
 | Job remote, 2 players in Studio | Per-player cooldown works; bad input is ignored; a client cannot set another player's job |
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |

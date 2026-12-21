@@ -114,5 +114,74 @@ with tempfile.TemporaryDirectory() as tmp:
     dims = [round(d, 2) for d in bpy.context.scene.objects[0].dimensions]
     expect(dims == [4.0, 4.0, 4.0], f"fbx round trip keeps 4-stud size (got {dims})")
 
+def add_subdivision(obj, levels):
+    mod = obj.modifiers.new("Sub", "SUBSURF")
+    mod.subdivision_type = "SIMPLE"
+    mod.levels = levels
+    return mod
+
+
+def export_and_reimport(tmp, *args, fmt="fbx"):
+    """Run main() on the open scene. Returns (exit code, triangles, size) read back from the exported file."""
+    blend = Path(tmp) / f"asset_{fmt}.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+    rc = devos_asset.main(["--out", tmp, "--format", fmt, *args])
+    path = blend.with_suffix(f".{fmt}")
+    if not path.exists():
+        return rc, None, None
+    reset()
+    (bpy.ops.import_scene.fbx if fmt == "fbx" else bpy.ops.import_scene.gltf)(filepath=str(path))
+    bpy.context.view_layer.update()
+    obj = next(o for o in bpy.context.scene.objects if o.type == "MESH")
+    obj.data.calc_loop_triangles()
+    return rc, len(obj.data.loop_triangles), [round(d, 2) for d in obj.dimensions]
+
+
+# 8. modifiers: the validator judges what the exporter writes, not the mesh before modifiers
+reset()
+o = add_cube("SM_Dense")
+add_subdivision(o, 6)
+before = (len(o.data.polygons), len(o.modifiers), len(bpy.data.meshes))
+res = devos_asset.report(bpy.context.scene)
+expect(res["objects"][0]["triangles"] == 49152, f"modifier triangles counted (got {res['objects'][0]['triangles']})")
+expect(any("49152 triangles > budget" in p for p in res["objects"][0]["problems"]), "modifier triangles hit the budget")
+expect(before == (len(o.data.polygons), len(o.modifiers), len(bpy.data.meshes)), "validating leaves the scene unchanged")
+with tempfile.TemporaryDirectory() as tmp:
+    rc, tris, _ = export_and_reimport(tmp)
+    expect(rc == 1 and tris is None, "over-budget modifier asset is not exported")
+reset()
+mod = add_subdivision(add_cube("SM_Hidden"), 6)
+mod.show_viewport = False
+res = devos_asset.report(bpy.context.scene)
+expect(res["objects"][0]["triangles"] == 12, "modifier the exporter skips is not counted")
+for fmt in ("fbx", "glb"):
+    reset()
+    add_cube("SM_Row").modifiers.new("Array", "ARRAY").count = 3
+    res = devos_asset.report(bpy.context.scene)["objects"][0]
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, tris, dims = export_and_reimport(tmp, fmt=fmt)
+    expect(rc == 0 and (tris, dims) == (36, [12.0, 4.0, 4.0]), f"{fmt} array exports 36 triangles, 12 studs (got {tris}, {dims})")
+    expect((res["triangles"], res["dimensions_studs"]) == (tris, dims), f"report matches the {fmt} file (got {res['triangles']}, {res['dimensions_studs']})")
+reset()
+o = add_cube("SM_Gone")
+o.modifiers.new("Mask", "MASK").vertex_group = o.vertex_groups.new(name="Empty").name
+expect(any("no triangles" in p for p in problems_of("SM_Gone")), "asset that exports empty is rejected")
+
+# 9. scene Unit Scale: rejected, and a forced export still keeps 1 unit = 1 stud
+for fmt in ("fbx", "glb"):
+    for args, want in (([], None), (["--force"], [4.0, 4.0, 4.0])):
+        reset()
+        add_cube("SM_Crate", size=4.0)
+        bpy.context.scene.unit_settings.scale_length = 0.01
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, _, dims = export_and_reimport(tmp, *args, fmt=fmt)
+        expect(rc == 1 and dims == want, f"Unit Scale 0.01 {fmt} {args}: fails, file size {want} (got rc {rc}, {dims})")
+reset()
+add_cube("SM_Crate")
+bpy.context.scene.unit_settings.scale_length = 0.01
+expect("Unit Scale" in devos_asset.report(bpy.context.scene).get("error", ""), "Unit Scale problem is explained")
+bpy.context.scene.unit_settings.system = "NONE"
+expect(devos_asset.report(bpy.context.scene)["ok"], "Unit Scale is ignored when the unit system is None")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)
