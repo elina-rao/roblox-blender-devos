@@ -11,6 +11,8 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.
+- The active Obsidian vault is `~/Documents/Roblox-DevOS-Vault`; `vault/` is the published copy (ADR-23). This replaces the ADR-19 entry below.
+- `.gitattributes`: entries added to `vault/CHANGELOG.md` on different branches are both kept when merged.
 - `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
 

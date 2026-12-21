@@ -21,7 +21,7 @@ Also covers: SECOND_STAGE_ARCHITECTURE_REVIEW. Builds on `~/Documents/Roblox-Obs
 | 02 Roblox vault separate from personal vault | Kept | IMPLEMENTED (no merge done) |
 | 03 Code in Git via Rojo, code-only mapping | Kept | **IMPLEMENTED + tested** (`rojo build` passes) |
 | 04 Rokit pins toolchain | Kept | IMPLEMENTED (`roblox-template/rokit.toml`, versions = installed ones) |
-| 05 Script-first Blender pipeline, manual Studio import | Kept | **IMPLEMENTED + tested** in Blender; Studio import NOT TESTED |
+| 05 Script-first Blender pipeline, manual Studio import | Kept | **IMPLEMENTED + tested** in Blender; Studio import tested 2026-12-14, not repeated since the PR 8 fix |
 | 06 `.blend` outside Git | Kept | DOCUMENTED (`*.blend` ignored) |
 | 07 Tiny core, task skills, hooks | Core + skills done. **Hooks deferred**: no enforcement need yet that `scripts/check.sh` doesn't cover; hooks change user settings | PARTIAL |
 | 08 One knowledge path: `vault.py` | Kept | IMPLEMENTED (`vault-research`); search quality not measured |
@@ -34,7 +34,7 @@ Also covers: SECOND_STAGE_ARCHITECTURE_REVIEW. Builds on `~/Documents/Roblox-Obs
 | **15 (new)** Building standard: official 28 cm stud; touch sizes real, space sizes +25–50 % | New | DOCUMENTED, walk test pending |
 | **16 (new)** Markdown task tracking, not GitHub Issues | New: one user, no collaborators, Issues would add a second system | DECIDED (see git policy) |
 | **17 (new)** One Dev OS repo, new rather than reused | No existing repo on the authenticated GitHub account relates to this; upstream `Filhao2019/Roblox-Obsidian-Vault` is someone else's | DECIDED |
-| **18 (2026-12-15)** This repo is the single workspace for the Dev OS mission | `~/Documents/Roblox-DevOS-Vault` is an unzipped copy of the 1.0.0 vault zip with no Git; working there would split the project. User chose the repo. The Documents copy is left untouched | DECIDED (user) |
+| **18 (2026-12-15)** This repo is the single workspace for the Dev OS mission | `~/Documents/Roblox-DevOS-Vault` is an unzipped copy of the 1.0.0 vault zip with no Git; working there would split the project. User chose the repo. The Documents copy is left untouched | DECIDED (user); vault part replaced by ADR-23 |
 | **19 (2026-12-15)** `vault/` is now edited in this repo | Follows from 18. `scripts/sync_vault.sh` no longer has a default source, so a run cannot silently overwrite repo edits from an old path | DECIDED |
 | **20 (2026-12-15)** Discord: full read-only pass; downloads asked in batches | User choice. Findings stay in `local/` (gitignored); public docs get only paraphrased, unattributed patterns. Every download is listed as DISCOVERED and approved by the user per batch (name, source, size) | DECIDED (user) |
 
@@ -46,3 +46,9 @@ Also covers: SECOND_STAGE_ARCHITECTURE_REVIEW. Builds on `~/Documents/Roblox-Obs
 4. **Windows PC.** Kept separate. If it should build games too, clone the game repo there and run `rokit install`; no remote access is set up.
 5. **LihFolk plugin.** Not installed; the new skills do not need it. Install only after its own review.
 6. **First real game.** Needed to run the end-to-end test (blockout → asset → code → playtest).
+
+## Decision of 2026-12-21
+
+| ADR | Why | Status |
+|---|---|---|
+| **23 (2026-12-21)** The active Obsidian vault is `~/Documents/Roblox-DevOS-Vault` | It is the vault the user opens and maintains. `vault/` in this repo stays the published copy. Changes meant for both are applied to each by comparing files, never by a blind sync. Code, `docs/` and pull requests stay in this repo. Replaces the vault part of ADR-18 and the "edited here" part of ADR-19 | DECIDED (user) |

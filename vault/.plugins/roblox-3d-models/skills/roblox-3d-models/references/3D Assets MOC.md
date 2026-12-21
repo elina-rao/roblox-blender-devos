@@ -15,6 +15,7 @@ Map of content for the 3D Assets and Models folder: how top Roblox games look, w
 - [[Art Styles of Top Games]] — game-by-game art direction, proportions, Parts vs MeshParts
 - [[When to Use Which Fidelity]] — decision guide for hero vs background, mobile, collectibles, horror
 - [[Modeling for Roblox]] — Blender to Roblox pipeline, 20k tri limit, import settings, CSG, rigging
+- [[Blender Exporter PR 8 Test Report]] — Dev OS FBX exporter fix: verified in Blender, Studio import pending
 - [[Performance Budgets and Optimization]] — triangles, draw calls, streaming, RenderFidelity, MicroProfiler
 - [[Materials Textures and PBR]] — SurfaceAppearance, MaterialVariant, trim sheets, hand-painted looks
 - [[Lighting and Atmosphere]] — Future/ShadowMap/Voxel, Atmosphere, post effects, sim vs horror lighting

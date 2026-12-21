@@ -25,6 +25,15 @@ The Blender-to-Roblox pipeline: set units, model within limits, export, import w
 5. **Textures:** Path Mode Copy and Embed Textures on. Disable **Add Leaf Bones**. Disable **Bake Animation** unless exporting keyframes.
 6. **Studio import:** Scale Unit = Stud, World Forward = Front, World Up = Top, enable Insert Using Scene Position to keep the Blender placement. "Import Only As Model" is on by default; use "Import as Package" for reused assets.
 
+### Dev OS exporter
+
+The Dev OS repo has a headless validator and exporter, `blender/devos_asset.py`. It treats 1 Blender unit as 1 stud and uses the axis and FBX Unit Scale settings above.
+
+- **On `main`:** two known bugs. Triangles added by modifiers are not counted, and a scene Unit Scale other than 1 rescales the FBX (0.01 makes it 100 times too small).
+- **In PR #8 (open, 2026-12-21):** both are fixed and verified in Blender. The Roblox Studio import test is **pending**.
+
+Until PR #8 is merged, keep Unit Scale at 1 and check triangle counts after modifiers yourself. Evidence and remaining checks: [[Blender Exporter PR 8 Test Report]].
+
 ## Pivot and origin
 
 The Blender guide has no dedicated pivot workflow; use the 3D Cursor and "Set Origin" before export so the model's pivot sits at its logical base (floor center for props, hinge for doors). Check pivot in Studio with the Pivot tool.

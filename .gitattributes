@@ -1,4 +1,6 @@
 * text=auto eol=lf
+# Branches each add entries at the top: keep both sides instead of conflicting
+vault/CHANGELOG.md merge=union
 *.luau linguist-language=Luau
 *.png binary
 *.blend binary

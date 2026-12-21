@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copy an outside Obsidian vault over the repo's vault/. Since 2026-12-15 (ADR-19) vault/ is edited here,
-# so this deletes repo-only changes: run it only on purpose, then review `git diff --stat vault`.
+# Copy an outside Obsidian vault over the repo's vault/. The two vaults differ on purpose (ADR-23),
+# so this deletes repo-only changes and copies in private or unlicensed files: run it only on purpose, then review `git diff --stat vault`.
 # Usage: scripts/sync_vault.sh <path-to-obsidian-vault>
 set -eu
 cd "$(dirname "$0")/.."

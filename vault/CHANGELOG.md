@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added Blender Exporter PR 8 Test Report: the exporter fix in PR #8 (commit `10e38af`) is verified in Blender with three FBX files. The Roblox Studio import test is pending.
+- Modeling for Roblox describes the Dev OS exporter, its two known bugs on `main` and the open fix.
+- System Documentation lists the open Dev OS pull requests as of 2026-12-21.
+- Corrected the Python and Git availability notes, and noted that the `filhao-*` skills are not in the published vault.
+- Linked the report from the 3D Assets MOC, Projects MOC and Technical Documentation Index.
+
 ## v2.5.0 — Brainrot Games and Voxel Models — 2026-11-20
 
 - Added Brainrot Games Roundup, comparing Steal a Brainrot, Grow a Garden, Steal An Egg, Escape Tsunami for Brainrots and Plants vs Brainrots. It covers their loops, rarity × mutation systems, timers and lessons.

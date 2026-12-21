@@ -26,6 +26,7 @@ SORT file.mtime DESC
 | Data | [[Data Saving and Player Profiles]] |
 | Security | [[Security and Anti-Exploit]] · [[Anti-Exploit Start Here]] |
 | Performance | [[Performance Budgets and Optimization]] · [[Performance Audit Checklist]] |
+| Blender export | [[Modeling for Roblox]] · [[Blender Exporter PR 8 Test Report]] |
 | Debugging | [[Debugging Start Here]] · [[SYMPTOMS]] |
 | Vehicles and physics | [[Physics and Vehicles Start Here]] |
 | API lookups | [[Coding References]] |

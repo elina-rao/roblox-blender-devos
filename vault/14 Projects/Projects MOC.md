@@ -22,6 +22,17 @@ WHERE type = "project"
 SORT file.mtime DESC
 ```
 
+## Test reports
+
+```dataview
+TABLE WITHOUT ID file.link AS Report, result AS Result, date AS Date
+FROM "14 Projects"
+WHERE type = "test-report"
+SORT date DESC
+```
+
+- [[Blender Exporter PR 8 Test Report]] — Dev OS exporter fix; Studio import pending
+
 ## Daily logs
 
 ```dataview

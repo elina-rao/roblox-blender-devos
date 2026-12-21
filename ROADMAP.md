@@ -17,7 +17,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 | Item | Status |
 |---|---|
 | Public repo, MIT licence, credits, release v1.0.0 | DONE |
-| Single workspace in this repo (ADR-18, ADR-19) | DONE |
+| Single workspace in this repo (ADR-18, ADR-19; vault priority changed by ADR-23) | DONE |
 | Changelog (Keep a Changelog), roadmap, contributing, security policy, templates | DONE (merged to `main` 2026-12-15 via PR 1) |
 | CI on GitHub (`.github/workflows/check.yml`) | DONE: the `static` job passed on PR 1 (runs 49521303228 and 49522883729, 2026-12-15) |
 | Skill registry | DONE (`docs/SKILL_REGISTRY.md`) |

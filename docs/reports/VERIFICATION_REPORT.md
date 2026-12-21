@@ -33,6 +33,20 @@ Labels: IMPLEMENTED, VERIFIED, DOCUMENTED, NOT TESTED, BLOCKED, DEFERRED, PENDIN
 
 Full run: `scripts/check.sh` → see the final line printed by the last run in the session (ALL CHECKS PASSED).
 
+## Blender exporter fix, PR 8 (2026-12-21)
+
+The checkout was on PR 5's branch, which does not contain the fix, so the exporter was taken directly from PR 8's commit `10e38af`. Files: `~/Developer/devos-studio-import-tests-pr8/` (README, validator reports, `.blend` sources, FBX). Full record: `vault/14 Projects/Blender Exporter PR 8 Test Report.md`.
+
+| Check | Result | Label |
+|---|---|---|
+| Exporter source against commit `10e38af` | Git blob ids match (`868dbc3`) | VERIFIED |
+| Three FBX files against the SHA-256 in their reports | 3/3 match | VERIFIED |
+| Normal cube, re-imported in Blender 5.2.2 | 4 × 4 × 4, 12 triangles | VERIFIED (Blender only) |
+| Unit Scale 0.01 cube, exported with `--force` | 4 × 4 × 4, 12 triangles; the exporter before the fix gives 0.04 | VERIFIED (Blender only) |
+| Cube with 3× Array | 12 × 4 × 4, 36 triangles; the exporter before the fix writes the same size and count but reports 12 triangles | VERIFIED (Blender only) |
+| PR 8 self-test `blender/tests/test_devos_asset.py` | 0 failures, run locally; CI does not run Blender | VERIFIED |
+| Roblox Studio import: MeshPart sizes, polycount, warnings | not run. The 2026-12-14 import used the exporter before the fix | PENDING |
+
 ## Not tested, blocked or pending
 
 | Item | Why | Label | Unblock |

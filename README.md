@@ -206,14 +206,14 @@ If the model passes, it exports an FBX and writes a JSON record with sizes and a
 4. In Roblox Studio, install the Rojo plugin. Then go to Plugins → Manage Plugins → Rojo: allow HTTP to `localhost:34872` only, and allow Script Injection.
 5. Run `scripts/check.sh`. Blender and the type check say SKIPPED if those tools are missing.
 
-The vault is included, so it needs no setup. Since 2026-12-15 the vault is edited in this repo. `scripts/sync_vault.sh <path>` copies an outside Obsidian vault over `vault/` and deletes repo-only changes, so run it only on purpose and review `git diff --stat vault`.
+The vault is included, so it needs no setup. `vault/` is the published copy. `scripts/sync_vault.sh <path>` copies an outside Obsidian vault over `vault/` and deletes repo-only changes, so run it only on purpose and review `git diff --stat vault`.
 
 ## 7. What is tested
 
 | Area | Result |
 |---|---|
 | Luau unit tests, StyLua, Selene, luau-lsp, Rojo build | Pass (`scripts/check.sh`) |
-| Blender validator | 28/28 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs |
+| Blender validator | 28/28 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs on 2026-12-14, before the modifier and Unit Scale fix; the import has not been repeated since |
 | Job remote, 2 players in Studio | Per-player cooldown works; bad input is ignored; a client cannot set another player's job |
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |

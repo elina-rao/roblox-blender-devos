@@ -10,6 +10,12 @@ The resume point for any agent. Read this first, then `git status` and `git log 
 4. Run `git status` and `scripts/check.sh`.
 5. Continue from the first unchecked phase. Do not repeat finished research.
 
+## Update 2026-12-21
+
+- **Vault priority changed (ADR-23, user decision).** `~/Documents/Roblox-DevOS-Vault` is the user's active Obsidian vault and is maintained. `vault/` in this repo is the published copy. This replaces the older lines in this file that call the Documents folder a copy not to work in.
+- **Blender exporter fix (PR 8, commit `10e38af`): open, verified in Blender only.** Next: import the three files in `~/Developer/devos-studio-import-tests-pr8/` into Roblox Studio with that folder's README, and record MeshPart sizes, polycount and warnings. The fix is not confirmed for Studio until then. Evidence: `docs/reports/VERIFICATION_REPORT.md`.
+- **Git on this Mac:** the default `git` stops at the unaccepted Xcode licence. `DEVELOPER_DIR=/Library/Developer/CommandLineTools git ...` works.
+
 ## Where the mission's tracking files live
 
 The mission asked for several tracking files. Existing reports already cover some, so they are reused, not duplicated.

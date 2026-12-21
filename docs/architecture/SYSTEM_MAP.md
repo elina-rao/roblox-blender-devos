@@ -31,7 +31,7 @@ graph TD
 
 | Category | Owner (canonical) | Examples | Notes |
 |---|---|---|---|
-| Reference knowledge | **Obsidian vault** (`~/Documents/Roblox-Obsidian-Vault-2.5.0/...`) | Game profiles, API notes, LihFolk V2 | Read-only for agents. Updated from upstream, not edited by the Dev OS |
+| Reference knowledge | **Active Obsidian vault** (`~/Documents/Roblox-DevOS-Vault`); published copy in `vault/` (ADR-23) | Game profiles, API notes, LihFolk V2 | Changes for both are compared and applied to each; `11 LihFolk V2` is read-only |
 | Personal notes, learning, private project ideas | **Obsidian** (personal vault) | Journals, school, private research | Never in any repo |
 | Dev OS source | **Git: this repo** | Core instructions, skills, standards, workflows, scripts, template, tests | Local Git now; GitHub remote pending approval |
 | Game code, specs, test records, exports | **Git: one repo per game** | `src/`, `docs/`, `art/exports/` | Created from `roblox-template/` |
@@ -39,7 +39,7 @@ graph TD
 | Temporary staging, caches, builds | **Local only** | scratch folders, `.rbxl` builds, `roblox.yml` | Git-ignored |
 | Third-party packs | **External, stays where downloaded** | folk-*, roblox-map-builder, SyphoDev | Licences forbid or limit redistribution |
 
-**Mirrors: none.** Nothing is synced between Obsidian and Git. If a note needs to become a standard, copy it once into `docs/`, credit the source, and from then on the repo copy is canonical. No two-way sync exists or should be added without a tested conflict process.
+**Mirrors: none.** Nothing is synced automatically between Obsidian and Git. `vault/` is a published copy, updated by hand after comparing (ADR-23). If a note needs to become a standard, copy it once into `docs/`, credit the source, and from then on the repo copy is canonical. No two-way sync exists or should be added without a tested conflict process.
 
 Obsidian can still *read* the repo: open `~/Developer/roblox-blender-devos/docs` as its own vault if wanted. That is a view, not a mirror.
 

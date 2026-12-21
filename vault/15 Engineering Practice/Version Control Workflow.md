@@ -21,6 +21,6 @@ Two layers protect a Roblox project: Studio's own history and external source co
 4. Keep a rollback plan before each publish.
 
 > [!planned] Status on this machine
-> Git and Python are not installed on this PC at the time of writing. Install them before using the commands above, and run `python _tools/build_plugins.py` after editing vault notes (see [[System Documentation]]).
+> The Windows PC had no Git or Python when this was written (2026-12-13). The Mac has both (checked 2026-12-21: Python 3.15.2, Git 2.50.1), but its default `git` needs the Xcode licence accepted first. Run `python _tools/build_plugins.py` after editing vault notes (see [[System Documentation]]).
 
 Links: [[Engineering Practice MOC]] · [[00 Home]]
