@@ -20,6 +20,14 @@ Every change:
 - Pure logic goes in modules without Roblox APIs and gets a test in `tests/*.spec.luau` (run with `luau`).
 - Before done: `luau tests/<file>.spec.luau`, `stylua --check src tests`, `selene src`, `rojo build -o /tmp/check.rbxl`.
 
+Reviewing a remote ("can this be exploited?"): list every `OnServerEvent` / `OnServerInvoke`, then for each one check, in order:
+1. Every argument is checked with `Shared.Guard` (type, finite number, range, string length, allowlist) before use; a table argument is checked field by field.
+2. The player is allowed to do it now: permission, distance to the target, cooldown via `Guard.newRateLimiter`.
+3. The server computes results (price, damage, reward); a value the client sends is intent only, never an outcome.
+4. A rejected call returns or logs quietly; it never errors, and never trusts the client to retry correctly.
+5. A `RemoteFunction` client callback is never invoked from the server (a hostile client can stall it).
+Report one line per remote: `name | verdict | missing checks | file:line`. Rank findings by severity. Label the result `reviewed`, not `tested`, unless you ran an exploit-style call against it.
+
 Before planning a Roblox API you are unsure of, ask the Roblox Studio MCP `get_best_practices` or Context7 (`/roblox/creator-docs`); Roblox changes faster than training data.
 Movement, UI, audio and VFX pitfalls (one line each): `~/.claude/skills/4ghouls-prompter/references/pitfalls/roblox.md` (global skill, not copied here).
 Deeper checklists: vault `15 Engineering Practice/` (Security Review, Performance Audit, QA). Review output: findings ranked by severity with file:line.

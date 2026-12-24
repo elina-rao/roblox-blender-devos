@@ -32,6 +32,11 @@ This project stands on other people's work. Thank you to everyone below.
 
 Rojo, StyLua, Selene, luau-lsp and Rokit (open-source projects by their authors); Luau (Roblox); Blender (Blender Foundation, GPL); Obsidian and its community plugins (listed in `vault/.obsidian/community-plugins.json`).
 
+## Adapted material
+
+- `hooks/scripts/luau-rules.tsv` and `hooks/scripts/luau-check.sh`: a Luau pitfall checker. The rules and code were written for this repo; the idea of a per-write Luau checker with a rules table is inspired by the "fwjelaa vault" hook by fwjelaa (FWJ STUDIOS), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). No code was copied.
+- The remote-review procedure in `.claude/skills/luau-engineering/SKILL.md` was written independently; fwjelaa's `fwjelaa-secure-remotes` skill (CC BY 4.0) was read as a comparison.
+
 ## Trademarks
 
 Roblox and Roblox Studio are trademarks of Roblox Corporation. This project is not affiliated with or endorsed by Roblox. The game names in `vault/01 Games` are used only to refer to those games.

@@ -1,0 +1,10 @@
+# Luau pitfall rules. Columns (TAB separated): id, severity, ERE matched per line after comments are stripped, reason and fix.
+# Written for this repo. Rule ideas follow common Roblox deprecations; the checker concept is inspired by fwjelaa vault (CC BY 4.0), see CREDITS.md.
+deprecated-wait	warning	(^|[^.:A-Za-z0-9_])wait[ ]*\(	wait() is throttled and deprecated. Use task.wait(seconds).
+deprecated-spawn	warning	(^|[^.:A-Za-z0-9_])spawn[ ]*\(	spawn() is deprecated and starts late. Use task.spawn(fn, ...) or task.defer(fn, ...).
+deprecated-delay	warning	(^|[^.:A-Za-z0-9_])delay[ ]*\(	delay() is deprecated. Use task.delay(seconds, fn).
+deprecated-tick	warning	(^|[^.:A-Za-z0-9_])tick[ ]*\(	tick() is deprecated. Use os.clock() for timing or workspace:GetServerTimeNow() for shared time.
+instance-new-parent-arg	warning	Instance\.new\([^,()]+,	Instance.new(class, parent) is slow and order-dependent. Create the instance, set properties, then set Parent last.
+lowercase-connect	warning	:(connect|disconnect)[ ]*\(	Lowercase :connect/:disconnect are deprecated. Use :Connect / :Disconnect.
+invoke-client	error	:InvokeClient[ ]*\(	RemoteFunction:InvokeClient can hang the server if a client never answers. Use a RemoteEvent and handle the reply on the server.
+getfenv-setfenv	warning	(^|[^.:A-Za-z0-9_])(getfenv|setfenv)[ ]*\(	getfenv/setfenv disable optimizations and are discouraged. Pass values explicitly.
