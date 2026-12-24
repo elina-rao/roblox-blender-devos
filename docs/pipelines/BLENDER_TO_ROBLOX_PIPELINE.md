@@ -1,19 +1,19 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (7 checks, all pass).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (28 checks, all pass on 2026-12-21; the Studio import was not repeated then).
 
 ## Contract
 
 | Item | Rule | Source |
 |---|---|---|
-| Units | 1 Blender unit = 1 stud. Leave Scene Unit Scale at 1.0 | Roblox docs `art/blender.md` (DOCUMENTED CLAIM); round trip DEMONSTRATED |
+| Units | 1 Blender unit = 1 stud. Scene Unit Scale must be 1.0 (enforced); the FBX export ignores it, so a file made with `--force` is still 1 unit = 1 stud | Roblox docs `art/blender.md` (DOCUMENTED CLAIM); round trip DEMONSTRATED |
 | FBX export | Apply Scaling = FBX Unit Scale, Forward = Z, Up = Y, no leaf bones | Roblox docs `art/blender.md` |
 | Studio import | Scale Unit = Stud, World Forward = Front, World Up = Top, Insert Using Scene Position if placing a kit | Roblox docs `art/blender.md` |
 | Transforms | Scale and rotation applied (1,1,1 / 0,0,0) | enforced by the validator |
 | Names | `SM_` static mesh, `SK_` skinned mesh, `COL_` collision helper, PascalCase parts | enforced |
 | Materials | ≤ 4 per object (aim 1–2); PBR textures as separate files | enforced (count) |
-| Triangles | house budget per object, default 10,000; kit pieces 2,000 | enforced |
+| Triangles | house budget per object, default 10,000; kit pieces 2,000 | enforced, counted after modifiers as exported |
 | UVs | every visible mesh has a UV map | enforced |
 | Origin | bottom-centre of the footprint, on the grid | **not** enforced yet (manual check) |
 
@@ -47,7 +47,8 @@ Per game: `roblox-template/scripts/dev.sh` (copied into each game repo) (runs `r
 
 ## Known limits
 
-- Non-manifold and normal checks run on the base mesh, before modifiers.
+- Origin, non-manifold, normal, UV and material checks run on the base mesh, before modifiers.
+- Collection instances are exported but not counted in the report.
 - Studio import is manual. Open Cloud asset upload is not set up and needs an API key (user approval).
 - Armatures and animation export are untested here; use the `animate-roblox-characters` resource (MIT) when needed.
 - Blender's Python API changes between versions; re-run the self-test after every Blender upgrade.

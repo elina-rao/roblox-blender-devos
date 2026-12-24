@@ -52,7 +52,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 
 | Item | Status |
 |---|---|
-| Blender validator and FBX export, 12 self-tests | DONE |
+| Blender validator and FBX export, 28 self-tests | DONE |
 | Rojo template, Guard module, 16 Luau tests, 2-player Studio test | DONE |
 | Building standard walk-tested in Studio | DONE |
 | Reference-photo workflow on a real building | PLANNED: needs photos from the user |

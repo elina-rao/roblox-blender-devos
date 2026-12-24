@@ -35,10 +35,28 @@ def mesh_objects(scene):
     return [o for o in scene.objects if o.type == "MESH"]
 
 
+def evaluated(obj):
+    """The object with modifiers applied, from the same depsgraph the FBX and glTF exporters use."""
+    return obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+
+
 def tri_count(obj):
-    mesh = obj.data
-    mesh.calc_loop_triangles()
-    return len(mesh.loop_triangles)
+    ev = evaluated(obj)
+    mesh = ev.to_mesh()
+    try:
+        mesh.calc_loop_triangles()
+        return len(mesh.loop_triangles)
+    finally:
+        ev.to_mesh_clear()
+
+
+def unit_scale_problem(scene):
+    """Sizes shown in Blender only equal studs at Unit Scale 1. Blender ignores the value when the system is None."""
+    units = scene.unit_settings
+    if units.system == "NONE" or math.isclose(units.scale_length, 1.0, abs_tol=1e-4):
+        return None
+    return (f"scene Unit Scale is {units.scale_length:.4g}, must be 1 "
+            "(Scene Properties > Units > Unit Scale), then check dimensions_studs")
 
 
 def check_object(obj, max_tris, max_materials):
@@ -53,6 +71,8 @@ def check_object(obj, max_tris, max_materials):
     tris = tri_count(obj)
     if tris > max_tris:
         problems.append(f"{tris} triangles > budget {max_tris}")
+    if not tris:
+        problems.append("no triangles to export after modifiers (Geometry Nodes instances need Realize Instances)")
     used = {s.material.name for s in obj.material_slots if s.material}
     if len(used) > max_materials:
         problems.append(f"{len(used)} materials > budget {max_materials}")
@@ -91,9 +111,11 @@ def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS
     result = {"objects": [], "ok": bool(objs)}
     if not objs:
         result["error"] = "scene has no mesh objects"
+    elif unit_problem := unit_scale_problem(scene):
+        result.update(ok=False, error=unit_problem)
     for obj in objs:
         problems = check_object(obj, max_tris, max_materials)
-        dims = [round(d, 3) for d in obj.dimensions]
+        dims = [round(d, 3) for d in evaluated(obj).dimensions]
         result["objects"].append({
             "name": obj.name,
             "triangles": tri_count(obj),
@@ -114,6 +136,7 @@ def export(out_dir, fmt):
     if fmt == "fbx":
         bpy.ops.export_scene.fbx(
             filepath=str(path),
+            apply_unit_scale=False,  # else the file is scaled by the scene's Unit Scale; glTF never is
             apply_scale_options="FBX_SCALE_UNITS",  # Roblox docs: "recommended way to export .fbx files at the same scale"
             axis_forward="Z",
             axis_up="Y",
