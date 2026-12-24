@@ -25,7 +25,7 @@ Also covers: SECOND_STAGE_ARCHITECTURE_REVIEW. Builds on `~/Documents/Roblox-Obs
 | 06 `.blend` outside Git | Kept | DOCUMENTED (`*.blend` ignored) |
 | 07 Tiny core, task skills, hooks | Core + skills done. **Hooks deferred**: no enforcement need yet that `scripts/check.sh` doesn't cover; hooks change user settings | PARTIAL |
 | 08 One knowledge path: `vault.py` | Kept | IMPLEMENTED (`vault-research`); search quality not measured |
-| 09 Official Studio MCP only, test places only | Kept | DOCUMENTED; Studio MCP is installed (`StudioMCP` process) but no Studio instance connected during this run |
+| 09 Official Studio MCP only, test places only | Kept | IMPLEMENTED: connection verified 2026-12-14 once Studio was opened and signed in by hand (`MAC_DEVELOPMENT_ENVIRONMENT_REPORT.md`, `VERIFICATION_REPORT.md`). Connection checklist: `docs/workflows/STUDIO_MCP_CONNECTION_CHECKLIST.md` (not yet run as a checklist) |
 | 10 Code outside iCloud; vault fully local | Kept, **raised to CRITICAL** | Repo in `~/Developer`. Vault still evicts |
 | 11 Static checks + unit tests + recorded playtests | Kept. Test runner: plain `luau` CLI scripts (no framework needed yet) | IMPLEMENTED for pure modules |
 | 12 Human approval matrix | Kept | In `CLAUDE.md` "Needs the user's approval" |
@@ -37,6 +37,7 @@ Also covers: SECOND_STAGE_ARCHITECTURE_REVIEW. Builds on `~/Documents/Roblox-Obs
 | **18 (2026-12-15)** This repo is the single workspace for the Dev OS mission | `~/Documents/Roblox-DevOS-Vault` is an unzipped copy of the 1.0.0 vault zip with no Git; working there would split the project. User chose the repo. The Documents copy is left untouched | DECIDED (user) |
 | **19 (2026-12-15)** `vault/` is now edited in this repo | Follows from 18. `scripts/sync_vault.sh` no longer has a default source, so a run cannot silently overwrite repo edits from an old path | DECIDED |
 | **20 (2026-12-15)** Discord: full read-only pass; downloads asked in batches | User choice. Findings stay in `local/` (gitignored); public docs get only paraphrased, unattributed patterns. Every download is listed as DISCOVERED and approved by the user per batch (name, source, size) | DECIDED (user) |
+| **21 (2026-12-15)** Automated Discord research is paused | The Discord terms check (`docs/mission/CROSS_COMMUNITY_SYNTHESIS.md` section 8) left the compliance of AI-controlled Discord browsing unresolved: not clearly prohibited, not clearly approved. User choice: stop all automated Discord interaction, through Vesktop or the official client; no switch of client as a workaround. Existing research and source references are kept unchanged. Phase 5 stays incomplete. Other sources and unrelated mission work continue. Resumes only on the user's new authorization. Narrows ADR-20. Enforcement checked 2026-12-15: consistent across the repo and the installed plugin, by instruction only (`docs/reports/VERIFICATION_REPORT.md`) | DECIDED (user) |
 
 ## Open decisions (need the user)
 
