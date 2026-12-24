@@ -22,3 +22,6 @@ local/
 
 # The vault keeps one small original example model
 !vault/_Media/Voxel/*.glb
+
+# Release builds
+dist/

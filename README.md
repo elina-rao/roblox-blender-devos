@@ -42,7 +42,7 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `blender/` | `devos_asset.py` (checks and exports a model), with a 28-check self-test |
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
-| `scripts/` | `check.sh` (runs every check), `sync_vault.sh`, `vault_search_eval.py` |
+| `scripts/` | `check.sh` (runs every check), `sync_vault.sh`, `vault_search_eval.py`, `build_vault_release.sh` |
 | `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins |
 
 `docs/README.md` maps each document to what it's for.
@@ -121,7 +121,7 @@ In Claude Code:
 
 `roblox-devos` gives you the five Dev OS skills, the standards, the template and the vault (about 125 MB). Once installed, it tells Claude at the start of every session to use these skills for any Roblox or Blender task, so you don't have to ask for them.
 
-To update later, run `/plugin marketplace update roblox-blender-devos`, then update `roblox-devos` from `/plugin`. Each release on the [Releases page](https://github.com/elina-rao/roblox-blender-devos/releases) has a new version number and a `vault` zip you can open in Obsidian. You can also install single vault topics from the same marketplace:
+To update later, run `/plugin marketplace update roblox-blender-devos`, then update `roblox-devos` from `/plugin`. Each release on the [Releases page](https://github.com/elina-rao/roblox-blender-devos/releases) has a new version number and a `vault` zip you can open in Obsidian. If you open that zip's vault in Obsidian and make it your own, update it in place with `python3 _tools/update.py plan`, then `apply`. Your notes, edits and settings are kept, and conflicts are left for you to decide ([Updating your vault](docs/workflows/UPDATING_YOUR_VAULT.md)). You can also install single vault topics from the same marketplace:
 
 | Plugin | Topic |
 |---|---|

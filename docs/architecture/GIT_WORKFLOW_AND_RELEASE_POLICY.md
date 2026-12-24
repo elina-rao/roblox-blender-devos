@@ -14,7 +14,7 @@ Recovery: `git log --oneline`, `git restore <file>`, `git revert <commit>`. Neve
 
 ## Releases
 
-No releases yet. When the Dev OS is used by a second machine or person: tag `v0.x.0` after a passing `scripts/check.sh`, and list changes in `CHANGELOG.md`. No packages, no GitHub Releases without approval.
+Released: v1.0.0 (2026-12-14). Each release: tag `vX.Y.Z` after a passing `scripts/check.sh`, list changes in `CHANGELOG.md`, and attach the vault zip and `update.py` built by `scripts/build_vault_release.sh` (steps in `docs/workflows/UPDATING_YOUR_VAULT.md`). No packages, no GitHub Releases without approval.
 
 ## Task tracking
 

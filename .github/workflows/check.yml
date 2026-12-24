@@ -37,3 +37,18 @@ jobs:
       - name: Secret patterns
         run: |
           if git ls-files | grep -v '^scripts/check.sh$' | xargs grep -nIE '(gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,})'; then exit 1; fi
+  updater:
+    # The vault updater runs on users' own machines: test it where they are.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Updater tests
+        run: python -I -m unittest discover -s vault/_tools -p test_update.py -v
