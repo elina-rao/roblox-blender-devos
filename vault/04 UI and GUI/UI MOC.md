@@ -67,4 +67,8 @@ The November 2 breakdown has visual details marked `(unverified)`. The November 
 - [[Roblox AI External Library]] — broader online visual categories.
 
 
+## Icon packs
+
+- [[FOLK Icon Pack]] — about 4,100 menu icons, mixed licences.
+
 Links: [[00 Home]]
