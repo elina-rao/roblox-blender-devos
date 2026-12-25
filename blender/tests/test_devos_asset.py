@@ -599,5 +599,23 @@ for path, want in (("C:\\Users\\someone\\crate.blend", "crate.blend"), ("C:/art/
     got = devos_asset.without_folder(path) if hasattr(devos_asset, "without_folder") else None
     expect(got == want, f"FBX text {path} is written as {want} (got {got})")
 
+# 24. two different images with one file name get mixed up when an FBX is opened again
+for label, second, want in (
+    ("different images with one file name", "b/paint.png", {"fbx": 1, "glb": 0}),
+    ("different file names", "b/wood.png", {"fbx": 0, "glb": 0}),
+    ("one image used twice", "a/paint.png", {"fbx": 0, "glb": 0}),
+):
+    for fmt in ("fbx", "glb"):
+        reset()
+        with tempfile.TemporaryDirectory() as tmp:
+            for folder in ("a", "b"):
+                (Path(tmp) / folder).mkdir()
+            add_texture(add_cube("SM_One"), Path(tmp) / "a/paint.png")
+            add_texture(add_cube("SM_Two"), Path(tmp) / second)
+            bpy.ops.wm.save_as_mainfile(filepath=str(Path(tmp) / "crate.blend"))
+            rc = devos_asset.main(["--out", str(Path(tmp) / "out"), "--format", fmt])
+            written = (Path(tmp) / f"out/crate.{fmt}").exists()
+        expect((rc, written) == (want[fmt], not want[fmt]), f"{fmt} with {label} {'refused' if want[fmt] else 'passes'} (got {rc}, {written})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

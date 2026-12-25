@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (157 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (163 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -13,7 +13,7 @@ Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (157 c
 | Transforms | Scale and rotation applied (1,1,1 / 0,0,0), in any rotation mode, delta transforms included | enforced by the validator, on the object and on what it gets from its parents or constraints. Objects held by a bone are checked on their own transform only |
 | Visibility | Not switched off with the monitor icon, on the object or its collection: Blender then exports it at the origin and without its modifiers. The eye and camera icons do not matter; such objects ship | enforced |
 | Names | `SM_` static mesh, `SK_` skinned mesh, `COL_` collision helper, PascalCase parts | enforced |
-| Materials | ≤ 4 per object (aim 1–2); one image per PBR map. The export puts the images inside the FBX or GLB | enforced (count) |
+| Materials | ≤ 4 per object (aim 1–2); one image per PBR map. The export puts the images inside the FBX or GLB. Give every image file its own name: an FBX with two different `paint.png` files showed one of them on both models when opened in Blender again (not tried in Studio), so that export is refused (the GLB is fine) | enforced (count, and image names for FBX) |
 | Triangles | house budget per object, default 10,000; kit pieces 2,000 | enforced, counted after modifiers as exported |
 | UVs | every visible mesh has a UV map | enforced |
 | Origin | bottom-centre of the footprint, on the grid | enforced only that it lies inside the mesh bounds; the exact spot is a manual check |
@@ -39,7 +39,7 @@ Formats: **FBX** for meshes and rigs (Roblox's main documented path). **glTF/GLB
 
    Exit code 0 means valid and exported. The sidecar (`<asset>.fbx.json` or `<asset>.glb.json`) records triangles, materials, size in studs, SHA-256, Blender version and import settings, with `status: exported-not-imported`.
    **`problems` block the export, `warnings` do not.** Warnings cover: a rig outside the `EXPORT` collection or in an unticked one (it would not be exported), neighbouring faces that point opposite ways, closed loose parts that point inward (expected for the inside of a hollow shape), faces without area, more than one UV map, missing image files, wrong colour space (sRGB for base colour and glow, Non-Color for metallic, roughness and normal), more than 20,000 triangles (matters when `--max-tris` is raised), and glow colour without a texture (lost in Studio).
-   **The strict rules are on purpose.** An empty or unticked `EXPORT` collection stops the export instead of falling back to the whole scene, because a fallback would ship the reference objects you meant to leave out. Curves and text stop it because the FBX leaves them out and the GLB ships them unchecked. The geometry rules catch meshes that show holes or collide wrongly in Studio. What can be intended, such as the inside of a hollow shape, is only a warning. `--force` exports in spite of `problems`, but never with a folder path inside.
+   **The strict rules are on purpose.** An empty or unticked `EXPORT` collection stops the export instead of falling back to the whole scene, because a fallback would ship the reference objects you meant to leave out. Curves and text stop it because the FBX leaves them out and the GLB ships them unchecked. The geometry rules catch meshes that show holes or collide wrongly in Studio. What can be intended, such as the inside of a hollow shape, is only a warning. `--force` exports in spite of `problems`, but never with a folder path inside or with mixed-up textures.
    **Folder paths are kept out of the export.** The export is refused if a home folder or the `.blend` file's folder would still be in it. The usual cause is a texture rendered in Blender, because Blender stores the `.blend` path in the image. Turn off Output Properties > Metadata > File Name and render it again.
    The `sys.dont_write_bytecode` line matters on macOS: it stops Blender writing `.pyc` files into `Blender.app`, which App Management blocks.
 6. **Import into Studio.** File > Import (3D Importer) with the settings above. Check the preview's warnings. **Every import adds assets to the account.** Unticking "Upload to Roblox" (on by default) only keeps the model out of the inventory; meshes and images are uploaded anyway (DEMONSTRATED 2026-12-24: 17 test imports with it off created 28 assets, and no way to delete them was found). So check the file first by opening it again in Blender, import only what you need, and turn on Asset Privacy (Creator Dashboard > Settings > Advanced) before importing private work.

@@ -229,14 +229,31 @@ def images_into(socket):
                 yield from images_into(s)
 
 
+def linked_images(mat):
+    nodes = mat.node_tree.nodes if mat.node_tree else []
+    return {n.image for n in nodes if n.type == "TEX_IMAGE" and n.image and any(o.is_linked for o in n.outputs)}
+
+
+def image_path(image):
+    return Path(bpy.path.abspath(image.filepath, library=image.library))
+
+
+def shared_image_names():
+    """File names that different images have in common. In the FBX they get one name, and Blender's importer then mixes them up."""
+    paths = {}
+    for mat in {s.material for obj in shipped_objects() for s in obj.material_slots if s.material}:
+        for path in (image_path(i).resolve() for i in linked_images(mat) if i.filepath):
+            paths.setdefault(path.name.lower(), set()).add(path)
+    return sorted(name for name, same in paths.items() if len(same) > 1)
+
+
 def material_warnings(mat):
     """Missing image files, wrong colour spaces and glow that Studio drops."""
     # shortcut: nodes inside node groups are not read, add that if grouped materials turn up
     nodes = mat.node_tree.nodes if mat.node_tree else []
-    images = {n.image for n in nodes if n.type == "TEX_IMAGE" and n.image and any(o.is_linked for o in n.outputs)}
     warnings = [f"texture '{i.name}' has no image file (find it, save it or pack it)"
-                for i in sorted(images, key=lambda i: i.name)
-                if not i.packed_file and not Path(bpy.path.abspath(i.filepath, library=i.library)).is_file()]
+                for i in sorted(linked_images(mat), key=lambda i: i.name)
+                if not i.packed_file and not image_path(i).is_file()]
     for bsdf in (n for n in nodes if n.type == "BSDF_PRINCIPLED"):
         for name, is_data in (("Base Color", False), ("Emission Color", False),
                               ("Metallic", True), ("Roughness", True), ("Normal", True)):
@@ -293,10 +310,13 @@ def holds_private_folder(data):
 
 
 def export(out_dir, fmt):
-    """Write the file and return its path. Raises ValueError, and writes nothing, if it would hold a private folder path."""
+    """Write the file and return its path. Raises ValueError, and writes nothing, if it would be wrong or hold a private folder path."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     name = f"{Path(bpy.data.filepath).stem or 'untitled'}.{fmt}"
+    if fmt == "fbx" and (shared := shared_image_names()):
+        raise ValueError(f"not exported: different images share the file name {', '.join(shared)}, and an FBX would mix them up "
+                         "(give each image file its own name, or use --format glb)")
     with tempfile.TemporaryDirectory() as tmp:
         write_file(Path(tmp) / name, fmt)
         data = (Path(tmp) / name).read_bytes()
