@@ -11,6 +11,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` checks and exports only the collection named `EXPORT` when the file has one, as the pipeline doc already said. Reference objects used to ship too. Without that collection the whole scene still ships, and the new report field `scope` says which was used. Files with an `EXPORT` collection that rely on objects outside it need those moved in.
 - `blender/devos_asset.py` rejects curves and text that have faces ("convert to mesh"). The FBX used to leave them out without a word, and the GLB shipped them unchecked.
 - `blender/devos_asset.py --format glb` exports the active scene only and leaves animation out, like the FBX. Every scene in the file used to ship, while the report covered one. Anyone who used the GLB for animation needs another route: neither format carries it now.
+- `blender/devos_asset.py` finds unapplied rotation in every rotation mode, plus delta rotation and delta scale. It used to read only the Euler angles, so a rotated object that came from a GLB (quaternion mode) passed. Apply transforms (Ctrl+A) in files that now fail; that clears delta transforms too.
 
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.

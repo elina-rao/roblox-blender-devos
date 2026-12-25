@@ -75,9 +75,12 @@ def check_object(obj, max_tris, max_materials):
     problems = []
     if not NAME_RE.match(obj.name):
         problems.append(f"name '{obj.name}' must match SM_/SK_/COL_ + PascalCase parts")
-    if any(not math.isclose(s, 1.0, abs_tol=1e-4) for s in obj.scale):
-        problems.append(f"unapplied scale {tuple(round(s, 4) for s in obj.scale)} (Ctrl+A > Scale)")
-    if any(not math.isclose(r, 0.0, abs_tol=1e-4) for r in obj.rotation_euler):
+    scale = [s * d for s, d in zip(obj.scale, obj.delta_scale)]
+    if any(not math.isclose(s, 1.0, abs_tol=1e-4) for s in scale):
+        problems.append(f"unapplied scale {tuple(round(s, 4) for s in scale)} (Ctrl+A > Scale)")
+    # the object's own matrix covers every rotation mode and delta transforms; without rotation only scale is left in it
+    own = obj.matrix_basis
+    if any(not math.isclose(own[i][j], scale[i] if i == j else 0.0, abs_tol=1e-4) for i in range(3) for j in range(3)):
         problems.append("unapplied rotation (Ctrl+A > Rotation)")
     tris = tri_count(obj)
     if tris > max_tris:

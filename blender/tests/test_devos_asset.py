@@ -258,5 +258,27 @@ for fmt in ("fbx", "glb"):
     expect(got == (0, ["SM_Main"]), f"{fmt} holds only the active scene (got {got})")
     expect(not bpy.data.actions, f"{fmt} holds no animation (got {len(bpy.data.actions)})")
 
+# 13. transforms: every rotation mode and delta transforms count, a parent's transform does not
+for label, attrs, want in (
+    ("Euler rotation", {"rotation_euler": (0, 0, 0.5)}, ["rotation"]),
+    ("quaternion rotation", {"rotation_mode": "QUATERNION", "rotation_quaternion": (0.966, 0, 0, 0.259)}, ["rotation"]),
+    ("axis-angle rotation", {"rotation_mode": "AXIS_ANGLE", "rotation_axis_angle": (0.5, 0, 0, 1)}, ["rotation"]),
+    ("delta rotation", {"delta_rotation_euler": (0, 0, 0.5)}, ["rotation"]),
+    ("delta scale", {"delta_scale": (2, 1, 1)}, ["scale"]),
+    ("mirrored scale", {"scale": (-1, 1, 1)}, ["scale"]),
+    ("moved object in quaternion mode", {"rotation_mode": "QUATERNION", "location": (5, 0, 0)}, []),
+):
+    reset()
+    o = add_cube("SM_Turned")
+    for attr, value in attrs.items():
+        setattr(o, attr, value)
+    got = problems_of("SM_Turned")
+    expect([w for w in ("scale", "rotation") for p in got if f"unapplied {w}" in p] == want, f"{label}: {want or 'passes'} (got {got})")
+reset()
+parent, o = add_cube("SM_Parent"), add_cube("SM_Child")
+parent.rotation_euler.z = 0.5
+o.parent = parent
+expect(problems_of("SM_Child") == [] and problems_of("SM_Parent") != [], "rotated parent is flagged, its clean child is not")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)
