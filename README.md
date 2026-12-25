@@ -196,7 +196,7 @@ The script rejects a model if it has:
 - an open collision mesh;
 - normals pointing inward.
 
-If the model passes, it exports an FBX with its textures inside and writes a JSON record with sizes, a checksum and warnings. Warnings do not stop the export; read them before you import. If the file has a collection named `EXPORT`, only that is checked and exported. Folder paths from your computer are kept out of the exported file.
+If the model passes, it exports an FBX with its textures inside and writes a JSON record with sizes, a checksum and warnings. Warnings do not stop the export; read them before you import. If the file has a collection named `EXPORT`, only that is checked and exported. The folder paths that Blender writes are left out, and a file that would still name your home folder is refused.
 
 **Scale:** 1 Blender unit = 1 stud (28 cm). In Studio's 3D Importer, set Scale Unit to Stud. **Every import adds the meshes and images to your Roblox account, even with "Upload to Roblox" unticked**, and we found no way to delete them. Check the file in Blender first, and import only what you need.
 
