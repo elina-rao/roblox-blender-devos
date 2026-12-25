@@ -302,10 +302,10 @@ def without_folder(text):
 
 
 def holds_private_folder(data):
-    """True if the bytes name a home folder on any computer, or the folder of the open .blend file."""
+    """True if the bytes name a home folder or macOS disk, the folder of any .blend file, or the open file's folder."""
     data = re.sub(rb"\\+", b"/", data)
     folder = Path(bpy.data.filepath).parent
-    return bool(re.search(rb"/(Users|home)/[^/\0]", data)
+    return bool(re.search(rb"/(Users|home|Volumes)/[^/\0]|/[^/\0]*\.blend", data)
                 or len(folder.parts) > 1 and folder.as_posix().encode() + b"/" in data)
 
 

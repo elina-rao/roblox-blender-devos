@@ -570,6 +570,9 @@ for fmt in ("fbx", "glb"):
         ("Linux home folder", "/home/someone/art/crate.blend", True),
         ("Windows home folder", "C:\\Users\\someone\\art\\crate.blend", True),
         ("folder of the .blend file", None, True),
+        ("another project on another disk", "/mnt/art/client/old.blend", True),
+        ("another project on a Windows disk", "D:\\art\\client\\old.blend", True),
+        ("macOS disk", "/Volumes/Work/client/paint.png", True),
         ("harmless text", "crate.blend", False),
     ):
         for force in ([], ["--force"]):
