@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (54 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (58 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -12,7 +12,7 @@ Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (54 ch
 | Studio import | Scale Unit = Stud, World Forward = Front, World Up = Top, Insert Using Scene Position if placing a kit | Roblox docs `art/blender.md` |
 | Transforms | Scale and rotation applied (1,1,1 / 0,0,0), in any rotation mode, delta transforms included | enforced by the validator, on the object itself and not its parents |
 | Names | `SM_` static mesh, `SK_` skinned mesh, `COL_` collision helper, PascalCase parts | enforced |
-| Materials | ≤ 4 per object (aim 1–2); PBR textures as separate files | enforced (count) |
+| Materials | ≤ 4 per object (aim 1–2); one image per PBR map. The export puts the images inside the FBX or GLB | enforced (count) |
 | Triangles | house budget per object, default 10,000; kit pieces 2,000 | enforced, counted after modifiers as exported |
 | UVs | every visible mesh has a UV map | enforced |
 | Origin | bottom-centre of the footprint, on the grid | **not** enforced yet (manual check) |
@@ -36,7 +36,7 @@ Formats: **FBX** for meshes and rigs (Roblox's main documented path). **glTF/GLB
 
    Exit code 0 means valid and exported. The sidecar `<asset>.json` records triangles, materials, size in studs, SHA-256, Blender version and import settings, with `status: exported-not-imported`.
    The `sys.dont_write_bytecode` line matters on macOS: it stops Blender writing `.pyc` files into `Blender.app`, which App Management blocks.
-6. **Import into Studio.** File > Import (3D Importer) with the settings above. Check the preview's warnings. **Untick "Upload to Roblox" for tests**: it is on by default and creates an asset on the account.
+6. **Import into Studio.** File > Import (3D Importer) with the settings above. Check the preview's warnings. **Every import adds assets to the account.** Unticking "Upload to Roblox" (on by default) only keeps the model out of the inventory; meshes and images are uploaded anyway (DEMONSTRATED 2026-12-24: 17 test imports with it off created 28 assets, and no way to delete them was found). So check the file first by opening it again in Blender, import only what you need, and turn on Asset Privacy (Creator Dashboard > Settings > Advanced) before importing private work.
 7. **Check in Studio.** Size against a 4-stud part; orientation; pivot; `CollisionFidelity` (Box for walls/floors, Hull for props, PreciseConvexDecomposition only if needed); `RenderFidelity` Automatic.
 8. **Record.** Set the sidecar `status` to `tested` only after steps 6–7 pass. Commit export + sidecar to the game repo.
 9. **Optimise.** Check draw calls and memory in the busiest scene. Reuse meshes (same MeshId) instead of unique copies.

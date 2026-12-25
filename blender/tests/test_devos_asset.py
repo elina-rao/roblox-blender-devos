@@ -280,5 +280,41 @@ parent.rotation_euler.z = 0.5
 o.parent = parent
 expect(problems_of("SM_Child") == [] and problems_of("SM_Parent") != [], "rotated parent is flagged, its clean child is not")
 
+# 14. textures travel inside the file: they survive losing the image on disk, saved or packed
+def add_texture(obj, path, socket="Base Color"):
+    """Give obj a material whose socket reads a new red 8 px image saved at path. Returns the image."""
+    img = bpy.data.images.new(path.stem, 8, 8)
+    img.pixels = [1, 0, 0, 1] * 64
+    img.filepath_raw, img.file_format = str(path), "PNG"
+    img.save()
+    mat = bpy.data.materials.new(path.stem)
+    mat.use_nodes = True
+    node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    node.image = img
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    mat.node_tree.links.new(node.outputs["Color"], bsdf.inputs[socket])
+    obj.data.materials.append(mat)
+    return img
+
+
+for fmt in ("fbx", "glb"):
+    for packed in (False, True):
+        reset()
+        with tempfile.TemporaryDirectory() as tmp:
+            png, out = Path(tmp) / "paint.png", Path(tmp) / "out"
+            img = add_texture(add_cube("SM_Crate"), png)
+            if packed:
+                img.pack()
+                png.unlink()
+            bpy.ops.wm.save_as_mainfile(filepath=str(Path(tmp) / "crate.blend"))
+            rc = devos_asset.main(["--out", str(out), "--format", fmt])
+            png.unlink(missing_ok=True)
+            files = sorted(p.suffix for p in out.iterdir())
+            reset()
+            (bpy.ops.import_scene.fbx if fmt == "fbx" else bpy.ops.import_scene.gltf)(filepath=str(out / f"crate.{fmt}"))
+            got = [[round(c, 2) for c in i.pixels[:4]] for i in bpy.data.images if tuple(i.size) == (8, 8)]
+        label = f"{'packed' if packed else 'saved'} texture is inside the {fmt}"
+        expect(rc == 0 and got == [[1, 0, 0, 1]] and files == sorted([f".{fmt}", ".json"]), f"{label} (got {got}, {files})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

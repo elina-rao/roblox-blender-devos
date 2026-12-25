@@ -12,6 +12,8 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` rejects curves and text that have faces ("convert to mesh"). The FBX used to leave them out without a word, and the GLB shipped them unchecked.
 - `blender/devos_asset.py --format glb` exports the active scene only and leaves animation out, like the FBX. Every scene in the file used to ship, while the report covered one. Anyone who used the GLB for animation needs another route: neither format carries it now.
 - `blender/devos_asset.py` finds unapplied rotation in every rotation mode, plus delta rotation and delta scale. It used to read only the Euler angles, so a rotated object that came from a GLB (quaternion mode) passed. Apply transforms (Ctrl+A) in files that now fail; that clears delta transforms too.
+- `blender/devos_asset.py` puts textures inside the FBX (Path Mode Copy, Embed Textures), as Roblox's export guide says. An FBX used to arrive grey when the image was not at its old path on the same computer. Files with textures get larger.
+- The README, the pipeline doc and register item W15 no longer say that unticking "Upload to Roblox" avoids uploads. A Studio test on 2026-12-24 showed that meshes and images are uploaded anyway.
 
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.

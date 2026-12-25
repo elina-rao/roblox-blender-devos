@@ -165,6 +165,8 @@ def export(out_dir, fmt):
             use_mesh_modifiers=True,
             add_leaf_bones=False,
             bake_anim=False,
+            path_mode="COPY",  # with embed_textures: images go inside the file, as in the GLB
+            embed_textures=True,
         )
     elif fmt == "glb":
         bpy.ops.export_scene.gltf(

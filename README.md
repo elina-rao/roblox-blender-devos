@@ -39,7 +39,7 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `docs/plans/` | Plans for real game slices (first one: player housing) |
 | `docs/architecture/` | System map, decisions, git and release policy |
 | `docs/reports/` | What was built, what was tested, known weaknesses |
-| `blender/` | `devos_asset.py` (checks and exports a model), with a 54-check self-test |
+| `blender/` | `devos_asset.py` (checks and exports a model), with a 58-check self-test |
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
 | `scripts/` | `check.sh` (runs every check), `sync_vault.sh`, `vault_search_eval.py` |
@@ -196,7 +196,7 @@ The script rejects a model if it has:
 
 If the model passes, it exports an FBX and writes a JSON record with sizes and a checksum.
 
-**Scale:** 1 Blender unit = 1 stud (28 cm). In Studio's 3D Importer, set Scale Unit to Stud, and **untick "Upload to Roblox"** when testing.
+**Scale:** 1 Blender unit = 1 stud (28 cm). In Studio's 3D Importer, set Scale Unit to Stud. **Every import adds the meshes and images to your Roblox account, even with "Upload to Roblox" unticked**, and we found no way to delete them. Check the file in Blender first, and import only what you need.
 
 ## 6. Set up on another computer
 
@@ -213,7 +213,7 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Area | Result |
 |---|---|
 | Luau unit tests, StyLua, Selene, luau-lsp, Rojo build | Pass (`scripts/check.sh`) |
-| Blender validator | 54/54 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs |
+| Blender validator | 58/58 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs |
 | Job remote, 2 players in Studio | Per-player cooldown works; bad input is ignored; a client cannot set another player's job |
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |
