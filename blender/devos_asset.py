@@ -105,6 +105,8 @@ def check_object(obj, max_tris, max_materials):
     if obj.type != "MESH":
         return [f"{obj.type.lower()} object '{obj.name}' is not a mesh (Object > Convert > Mesh)"]
     problems = []
+    if not evaluated(obj).is_evaluated:
+        problems.append("switched off (monitor icon, or its collection), so it would lose its position and modifiers (switch it on, or move it out of the export)")
     if not NAME_RE.match(obj.name):
         problems.append(f"name '{obj.name}' must match SM_/SK_/COL_ + PascalCase parts")
     scale = [s * d for s, d in zip(obj.scale, obj.delta_scale)]

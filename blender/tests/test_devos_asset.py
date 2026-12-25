@@ -496,5 +496,30 @@ add_collection("EXPORT", under(holder, rotation_euler=(0, 0, 0.5)))
 got = problems_of("SM_Child")
 expect(len(got) == 1 and "from a parent" in got[0], f"child of a rotated mesh outside EXPORT rejected (got {got})")
 
+# 21. Blender ignores the position and modifiers of objects switched off with the monitor icon; the eye and camera icons are harmless
+def hide_collection(obj, **flags):
+    col = add_collection("Hidden", obj)
+    for key, value in flags.items():
+        setattr(col, key, value)
+
+
+for label, hide, bad in (
+    ("monitor icon", lambda o: setattr(o, "hide_viewport", True), True),
+    ("monitor icon on its collection", lambda o: hide_collection(o, hide_viewport=True), True),
+    ("monitor icon, no modifiers", lambda o: (o.modifiers.clear(), setattr(o, "hide_viewport", True)), True),
+    ("eye icon", lambda o: o.hide_set(True), False),
+    ("camera icon", lambda o: setattr(o, "hide_render", True), False),
+):
+    for fmt in ("fbx", "glb"):
+        reset()
+        o = add_cube("SM_Fence")
+        o.modifiers.new("Array", "ARRAY").count = 3
+        hide(o)
+        got = problems_of("SM_Fence")
+        expect(any("switched off" in p for p in got) == bad and len(got) == bad, f"{label} {'rejected' if bad else 'passes'} (got {got})")
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, tris, _ = export_and_reimport(tmp, fmt=fmt)
+        expect((rc, tris) == ((1, None) if bad else (0, 36)), f"{label}: {fmt} {'not written' if bad else 'keeps the Array'} (got {rc}, {tris})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

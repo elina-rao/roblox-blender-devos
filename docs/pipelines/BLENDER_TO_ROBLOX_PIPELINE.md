@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (98 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (118 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -11,6 +11,7 @@ Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (98 ch
 | FBX export | Apply Scaling = FBX Unit Scale, Forward = Z, Up = Y, no leaf bones | Roblox docs `art/blender.md` |
 | Studio import | Scale Unit = Stud, World Forward = Front, World Up = Top, Insert Using Scene Position if placing a kit | Roblox docs `art/blender.md` |
 | Transforms | Scale and rotation applied (1,1,1 / 0,0,0), in any rotation mode, delta transforms included | enforced by the validator, on the object and on what it gets from its parents or constraints. Objects held by a bone are checked on their own transform only |
+| Visibility | Not switched off with the monitor icon, on the object or its collection: Blender then exports it at the origin and without its modifiers. The eye and camera icons do not matter; such objects ship | enforced |
 | Names | `SM_` static mesh, `SK_` skinned mesh, `COL_` collision helper, PascalCase parts | enforced |
 | Materials | ≤ 4 per object (aim 1–2); one image per PBR map. The export puts the images inside the FBX or GLB | enforced (count) |
 | Triangles | house budget per object, default 10,000; kit pieces 2,000 | enforced, counted after modifiers as exported |
