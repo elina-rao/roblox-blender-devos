@@ -22,7 +22,8 @@ Labels: IMPLEMENTED, VERIFIED, DOCUMENTED, NOT TESTED, BLOCKED, DEFERRED, PENDIN
 | Upstream vault release status | `gh repo view` | v2.5.0 latest, newer commits on main | VERIFIED |
 | Rojo-built template opened in Studio; Guard module runs in the engine | Studio MCP `open_place` + `execute_luau` | ModuleScript/Script/LocalScript in place; Guard correct | VERIFIED |
 | Job remote in Play mode | Studio MCP, client fires remote | invalid ids ignored; "Police" accepted; spam in 5 s cooldown blocked; "EMS" accepted after | VERIFIED (1 client) |
-| Studio 3D import of exported FBX | Studio 3D Importer, no upload | 4.000 × 4.000 × 4.000 studs, rotation 0 | VERIFIED |
+| Studio 3D import of exported FBX | Studio 3D Importer, no upload | 4.000 × 4.000 × 4.000 studs, rotation 0 | VERIFIED 2026-12-14, for the exporter of that date |
+| Studio 3D import of an FBX from the exporter as changed on 2026-12-25 (textures inside, folder paths cut) | Not run: imports add permanent assets to the account | — | **NOT COMPLETED** |
 | 2-player test (Server & Clients, 2 players) | Studio MCP on server + both clients | Player1 Police, Player2 EMS at once (per-player cooldown); spam in own cooldown blocked; each sees the other's job; client-side `SetAttribute` spoof did not reach the server | VERIFIED |
 | Walk test with a moving character | `character_navigation` | walked 8-wide corridor, 4 × 8 door, 10-step stair (0.7 × 1, no-collision steps + invisible ramp) to a 7-stud landing; ended Running on `Landing` | VERIFIED |
 | Avatar height | measured in Play | 5.60 studs (R15) | VERIFIED |

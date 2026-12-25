@@ -22,6 +22,9 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` writes one report per format, `<asset>.fbx.json` and `<asset>.glb.json`. Both formats used `<asset>.json`, so the second export overwrote the first report. Reports with the old name are not updated any more; delete them after the next export.
 - `blender/devos_asset.py` measures `dimensions_studs` on the mesh after modifiers. With Subdivision as the last modifier the report said 4 studs for a mesh exported at 3.36.
 
+### Not verified
+- The FBX that the changed exporter writes has not been imported into Roblox Studio. It was checked in Blender only.
+
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.
 - `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.

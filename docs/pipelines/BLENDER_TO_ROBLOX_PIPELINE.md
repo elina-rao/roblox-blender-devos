@@ -1,7 +1,8 @@
 # Blender → Roblox Pipeline
 
-Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (175 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Status: **Blender side tested. Studio verification of the current exporter: NOT COMPLETED.** The exporter has changed since the last Studio tests: textures now sit inside the FBX and folder paths are cut from it. That FBX has only been opened again in Blender, not imported into Studio.
+Earlier version, tested end to end on 2026-12-14: a 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (175 checks, all pass on 2026-12-25, in Blender only).
 
 ## Contract
 
@@ -58,6 +59,7 @@ Per game: `roblox-template/scripts/dev.sh` (copied into each game repo) (runs `r
 - Texture warnings do not look inside node groups.
 - Collection instances are exported but not counted in the report. If their source collection is unticked or outside `EXPORT`, its objects are not checked at all: tick it or use Object > Apply > Make Instances Real.
 - Folder paths: Blender's FBX exporter writes the full path of the `.blend` file and the images. The script cuts them down to file names, by replacing one function inside Blender's exporter during the export (`add_string_unicode`; checked with Blender 5.2.2). It then searches the finished FBX or GLB for home folders (`/Users/…`, `/home/…`, `C:\Users\…`), macOS disks (`/Volumes/…`), the path of any `.blend` file and the folder of the open one, and writes nothing if it finds one, even with `--force`. Other absolute paths, compressed image metadata and UTF-16 text are not found, and neither are other private words, such as a client's name in a file or material name.
+- **Studio verification of the current FBX output is not completed.** It is on hold, because every import adds assets to the account and no way to delete them was found.
 - Studio import is manual. Open Cloud asset upload is not set up and needs an API key (user approval).
 - Animation is not exported, and armatures are untested here; use the `animate-roblox-characters` resource (MIT) when needed.
 - Blender's Python API changes between versions; re-run the self-test after every Blender upgrade.
