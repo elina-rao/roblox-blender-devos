@@ -430,5 +430,17 @@ with tempfile.TemporaryDirectory() as tmp:
     text = (Path(tmp) / "asset_fbx.fbx.json").read_text()
 expect(rc == 0 and tris == 12 and "point opposite ways" in text, "an asset with warnings exports, and its report lists them")
 
+# 19. a rig left outside EXPORT is lost in the export, so the report says so
+for inside in (False, True):
+    reset()
+    o = add_cube("SK_Rigged")
+    rig = bpy.data.objects.new("Rig", bpy.data.armatures.new("Rig"))
+    bpy.context.scene.collection.objects.link(rig)
+    o.modifiers.new("Armature", "ARMATURE").object = rig
+    add_collection("EXPORT", *([o, rig] if inside else [o]))
+    res = devos_asset.report(bpy.context.scene)
+    got = [w for w in res["objects"][0]["warnings"] if "rig 'Rig' is outside" in w]
+    expect(res["ok"] and len(got) == (0 if inside else 1), f"rig {'inside' if inside else 'outside'} EXPORT (got {got})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

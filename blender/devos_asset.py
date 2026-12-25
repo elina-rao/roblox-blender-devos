@@ -136,6 +136,9 @@ def object_warnings(obj):
     if obj.type != "MESH":
         return []
     warnings = []
+    col, rig = export_collection(), obj.find_armature()
+    if col and rig and rig.name not in col.all_objects:
+        warnings.append(f"rig '{rig.name}' is outside collection {EXPORT_COLLECTION} and will not be exported (move it in)")
     tris = tri_count(obj)
     if tris > ROBLOX_MAX_TRIS:
         warnings.append(f"{tris} triangles > Roblox's limit of {ROBLOX_MAX_TRIS} per mesh (split or simplify it)")
