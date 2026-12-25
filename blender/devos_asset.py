@@ -38,10 +38,15 @@ def export_collection():
     return bpy.data.collections.get((EXPORT_COLLECTION, None))
 
 
-def export_objects(scene):
-    """The meshes to check, plus curves, text and similar with faces: the exporters drop those or ship them unchecked."""
+def shipped_objects():
+    """Everything the exporters write, whatever its type."""
     col = export_collection()
-    return [o for o in (col.all_objects if col else scene.objects)
+    return col.all_objects if col else bpy.context.scene.objects
+
+
+def export_objects():
+    """The meshes to check, plus curves, text and similar with faces: the exporters drop those or ship them unchecked."""
+    return [o for o in shipped_objects()
             if o.type == "MESH" or (o.type in {"CURVE", "SURFACE", "META", "FONT"} and tri_count(o))]
 
 
@@ -79,6 +84,22 @@ def unit_scale_problem(scene):
             "(Scene Properties > Units > Unit Scale), then check dimensions_studs")
 
 
+def is_scale_only(matrix, scale):
+    return all(math.isclose(matrix[i][j], scale[i] if i == j else 0.0, abs_tol=1e-4) for i in range(3) for j in range(3))
+
+
+def inherits_transform(obj):
+    """Scale or rotation from a parent or constraint, unless a bone holds it (its direction turns things) or the parent reports it."""
+    up = obj
+    while up.parent:
+        if up.parent_type == "BONE":
+            return False
+        up = up.parent
+    turned = [not is_scale_only(evaluated(o).matrix_world, (1, 1, 1)) for o in (obj, obj.parent or obj)]
+    reported = obj.parent and obj.parent.type == "MESH" and obj.parent.name in shipped_objects() and turned[1]
+    return turned[0] and not reported
+
+
 def check_object(obj, max_tris, max_materials):
     """Return a list of problem strings for one object (empty = pass)."""
     if obj.type != "MESH":
@@ -87,12 +108,16 @@ def check_object(obj, max_tris, max_materials):
     if not NAME_RE.match(obj.name):
         problems.append(f"name '{obj.name}' must match SM_/SK_/COL_ + PascalCase parts")
     scale = [s * d for s, d in zip(obj.scale, obj.delta_scale)]
-    if any(not math.isclose(s, 1.0, abs_tol=1e-4) for s in scale):
+    scaled = any(not math.isclose(s, 1.0, abs_tol=1e-4) for s in scale)
+    if scaled:
         problems.append(f"unapplied scale {tuple(round(s, 4) for s in scale)} (Ctrl+A > Scale)")
     # the object's own matrix covers every rotation mode and delta transforms; without rotation only scale is left in it
-    own = obj.matrix_basis
-    if any(not math.isclose(own[i][j], scale[i] if i == j else 0.0, abs_tol=1e-4) for i in range(3) for j in range(3)):
+    rotated = not is_scale_only(obj.matrix_basis, scale)
+    if rotated:
         problems.append("unapplied rotation (Ctrl+A > Rotation)")
+    if not scaled and not rotated and inherits_transform(obj):
+        problems.append("scale or rotation from a parent or constraint (Ctrl+A on the parent, "
+                        "or on the object after Alt+P > Clear and Keep Transformation)")
     tris = tri_count(obj)
     if tris > max_tris:
         problems.append(f"{tris} triangles > budget {max_tris}")
@@ -199,7 +224,7 @@ def material_warnings(mat):
 
 
 def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS):
-    objs = export_objects(scene)
+    objs = export_objects()
     col = export_collection()
     scope = f"collection {EXPORT_COLLECTION}" if col else f"whole scene (no collection named {EXPORT_COLLECTION})"
     result = {"scope": scope, "objects": [], "ok": bool(objs)}

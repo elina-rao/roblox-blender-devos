@@ -442,5 +442,44 @@ for inside in (False, True):
     got = [w for w in res["objects"][0]["warnings"] if "rig 'Rig' is outside" in w]
     expect(res["ok"] and len(got) == (0 if inside else 1), f"rig {'inside' if inside else 'outside'} EXPORT (got {got})")
 
+# 20. scale and rotation from a parent count too; moving it is fine, and a bone may turn what it holds
+def under(parent, keep=False, **transform):
+    child = add_cube("SM_Child")
+    for key, value in transform.items():
+        setattr(parent, key, value)
+    if parent.name not in bpy.context.scene.objects:
+        bpy.context.scene.collection.objects.link(parent)
+    bpy.context.view_layer.update()
+    child.parent = parent
+    if keep:
+        child.matrix_parent_inverse = parent.matrix_world.inverted()
+    return child
+
+
+def bone_holder():
+    bpy.ops.object.armature_add()
+    rig = bpy.context.active_object
+    child = under(rig)
+    child.parent_type, child.parent_bone = "BONE", rig.data.bones[0].name
+
+
+for label, build, bad in (
+    ("scaled Empty", lambda e: under(e(), scale=(2, 1, 1)), True),
+    ("rotated Empty", lambda e: under(e(), rotation_euler=(0, 0, 0.5)), True),
+    ("rotated grandparent", lambda e: setattr(under(e()).parent, "parent", under(e(), rotation_euler=(0, 0, 0.5)).parent), True),
+    ("moved Empty", lambda e: under(e(), location=(10, 0, 0)), False),
+    ("rotated Empty, Keep Transform", lambda e: under(e(), keep=True, rotation_euler=(0, 0, 0.5), scale=(2, 2, 2)), False),
+    ("bone", lambda e: bone_holder(), False),
+):
+    reset()
+    build(lambda: bpy.data.objects.new("Holder", None))
+    got = problems_of("SM_Child")
+    expect(len(got) == bad and all("from a parent" in p for p in got), f"child of a {label} {'rejected' if bad else 'passes'} (got {got})")
+reset()
+holder = add_cube("SM_Holder")
+add_collection("EXPORT", under(holder, rotation_euler=(0, 0, 0.5)))
+got = problems_of("SM_Child")
+expect(len(got) == 1 and "from a parent" in got[0], f"child of a rotated mesh outside EXPORT rejected (got {got})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)
