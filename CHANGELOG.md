@@ -8,6 +8,8 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 ### Fixed
 - `blender/devos_asset.py` counts triangles and sizes after modifiers, as the exporters write them. A 12-triangle cube with a subdivision modifier used to pass and export 49,152 triangles. Assets that export with no triangles are now rejected.
 - `blender/devos_asset.py` rejects scenes whose Unit Scale is not 1, and the FBX export no longer applies it. A 4-stud cube at Unit Scale 0.01 used to pass and export at 0.04 studs. Set Unit Scale to 1 in files that now fail.
+- `blender/devos_asset.py` checks and exports only the collection named `EXPORT` when the file has one, as the pipeline doc already said. Reference objects used to ship too. Without that collection the whole scene still ships, and the new report field `scope` says which was used. Files with an `EXPORT` collection that rely on objects outside it need those moved in.
+- `blender/devos_asset.py` rejects curves and text that have faces ("convert to mesh"). The FBX used to leave them out without a word, and the GLB shipped them unchecked.
 
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.

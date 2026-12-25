@@ -29,10 +29,19 @@ import bpy
 NAME_RE = re.compile(r"^(SM|SK|COL)_[A-Za-z0-9]+(_[A-Za-z0-9]+)*$")
 DEFAULT_MAX_TRIS = 10_000  # Roblox MeshPart import limit is higher; this is a house budget per object
 DEFAULT_MAX_MATERIALS = 4
+EXPORT_COLLECTION = "EXPORT"  # if the file has this collection, only its objects are checked and exported
 
 
-def mesh_objects(scene):
-    return [o for o in scene.objects if o.type == "MESH"]
+def export_collection():
+    """The file's own EXPORT collection or None, found the same way as in the FBX and glTF exporters."""
+    return bpy.data.collections.get((EXPORT_COLLECTION, None))
+
+
+def export_objects(scene):
+    """The meshes to check, plus curves, text and similar with faces: the exporters drop those or ship them unchecked."""
+    col = export_collection()
+    return [o for o in (col.all_objects if col else scene.objects)
+            if o.type == "MESH" or (o.type in {"CURVE", "SURFACE", "META", "FONT"} and tri_count(o))]
 
 
 def evaluated(obj):
@@ -60,7 +69,9 @@ def unit_scale_problem(scene):
 
 
 def check_object(obj, max_tris, max_materials):
-    """Return a list of problem strings for one mesh object (empty = pass)."""
+    """Return a list of problem strings for one object (empty = pass)."""
+    if obj.type != "MESH":
+        return [f"{obj.type.lower()} object '{obj.name}' is not a mesh (Object > Convert > Mesh)"]
     problems = []
     if not NAME_RE.match(obj.name):
         problems.append(f"name '{obj.name}' must match SM_/SK_/COL_ + PascalCase parts")
@@ -107,10 +118,15 @@ def geometry_problems(obj):
 
 
 def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS):
-    objs = mesh_objects(scene)
-    result = {"objects": [], "ok": bool(objs)}
+    objs = export_objects(scene)
+    col = export_collection()
+    scope = f"collection {EXPORT_COLLECTION}" if col else f"whole scene (no collection named {EXPORT_COLLECTION})"
+    result = {"scope": scope, "objects": [], "ok": bool(objs)}
     if not objs:
-        result["error"] = "scene has no mesh objects"
+        result["error"] = f"{'collection ' + EXPORT_COLLECTION if col else 'scene'} has no mesh objects"
+    elif col and any(o.name not in bpy.context.view_layer.objects for o in objs):
+        result.update(ok=False, error=f"collection {EXPORT_COLLECTION} has objects outside the active view layer, so "
+                      "their modifiers are ignored (tick the collection in the Outliner of the active scene)")
     elif unit_problem := unit_scale_problem(scene):
         result.update(ok=False, error=unit_problem)
     for obj in objs:
@@ -133,9 +149,11 @@ def export(out_dir, fmt):
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = Path(bpy.data.filepath).stem or "untitled"
     path = out_dir / f"{stem}.{fmt}"
+    collection = EXPORT_COLLECTION if export_collection() else ""  # "" = whole scene
     if fmt == "fbx":
         bpy.ops.export_scene.fbx(
             filepath=str(path),
+            collection=collection,
             apply_unit_scale=False,  # else the file is scaled by the scene's Unit Scale; glTF never is
             apply_scale_options="FBX_SCALE_UNITS",  # Roblox docs: "recommended way to export .fbx files at the same scale"
             axis_forward="Z",
@@ -146,7 +164,7 @@ def export(out_dir, fmt):
             bake_anim=False,
         )
     elif fmt == "glb":
-        bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_apply=True)
+        bpy.ops.export_scene.gltf(filepath=str(path), collection=collection, export_format="GLB", export_apply=True)
     else:
         raise ValueError(f"unknown format {fmt}")
     return path

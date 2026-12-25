@@ -183,5 +183,67 @@ expect("Unit Scale" in devos_asset.report(bpy.context.scene).get("error", ""), "
 bpy.context.scene.unit_settings.system = "NONE"
 expect(devos_asset.report(bpy.context.scene)["ok"], "Unit Scale is ignored when the unit system is None")
 
+# 10. EXPORT collection: only its objects are checked and exported
+def add_collection(name, *objs):
+    col = bpy.data.collections.new(name)
+    bpy.context.scene.collection.children.link(col)
+    for obj in objs:
+        for old in list(obj.users_collection):
+            old.objects.unlink(obj)
+        col.objects.link(obj)
+    return col
+
+
+def exported_names(*args, fmt="fbx"):
+    """Run main() on the open scene. Returns (exit code, names of all objects in the exported file)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        rc = export_and_reimport(tmp, *args, fmt=fmt)[0]
+    return rc, sorted(o.name for s in bpy.data.scenes for o in s.objects)
+
+
+for fmt in ("fbx", "glb"):
+    reset()
+    add_collection("EXPORT", add_cube("SM_Ship"))
+    add_collection("REF", add_cube("Reference.001"))
+    res = devos_asset.report(bpy.context.scene)
+    expect(res["ok"] and res.get("scope") == "collection EXPORT", f"objects outside EXPORT are not checked ({fmt})")
+    got = exported_names(fmt=fmt)
+    expect(got == (0, ["SM_Ship"]), f"{fmt} holds only the EXPORT collection (got {got})")
+    reset()
+    add_cube("SM_One")
+    add_collection("Props", add_cube("SM_Two"))
+    res = devos_asset.report(bpy.context.scene)
+    expect("no collection named EXPORT" in res.get("scope", ""), f"report says the whole scene is exported ({fmt})")
+    got = exported_names(fmt=fmt)
+    expect(got == (0, ["SM_One", "SM_Two"]), f"{fmt} holds the whole scene without an EXPORT collection (got {got})")
+reset()
+add_cube("SM_Outside")
+add_collection("EXPORT")
+expect("EXPORT has no mesh" in devos_asset.report(bpy.context.scene).get("error", ""), "empty EXPORT collection is rejected")
+reset()
+add_collection("EXPORT", add_cube("SM_Ship"))
+bpy.context.view_layer.layer_collection.children["EXPORT"].exclude = True
+bpy.context.view_layer.update()
+expect("view layer" in devos_asset.report(bpy.context.scene).get("error", ""), "EXPORT collection switched off is rejected")
+
+# 11. curves and text: flagged when they have faces, ignored as plain guides
+for kind in ("CURVE", "FONT"):
+    for bevel in (0.5, 0.0):
+        reset()
+        add_cube("SM_Crate")
+        data = bpy.data.curves.new("Extra", kind)
+        if kind == "FONT":
+            data.body = "Shop" if bevel else ""
+        else:
+            data.dimensions = "3D"
+            data.bevel_depth = bevel
+            data.splines.new("POLY").points.add(1)
+            data.splines[0].points[1].co = (0, 0, 9, 1)
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new("Extra", data))
+        res = devos_asset.report(bpy.context.scene)
+        flagged = any("Convert > Mesh" in p for o in res["objects"] for p in o["problems"])
+        expect((flagged, res["ok"]) == ((True, False) if bevel else (False, True)),
+               f"{kind} {'with faces is flagged' if bevel else 'without faces is ignored'}")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

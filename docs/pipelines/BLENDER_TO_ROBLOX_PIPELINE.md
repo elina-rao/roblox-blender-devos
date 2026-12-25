@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (28 checks, all pass on 2026-12-21; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (42 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -21,7 +21,7 @@ Formats: **FBX** for meshes and rigs (Roblox's main documented path). **glTF/GLB
 
 ## Steps
 
-1. **Prepare.** One `.blend` per asset or kit. Collections: `EXPORT` (what ships), `WIP`, `REF`. Keep `.blend` files outside Git (`~/Developer/art-source/<game>/`, backed up).
+1. **Prepare.** One `.blend` per asset or kit. Collections: `EXPORT` (what ships), `WIP`, `REF`. If the file has a collection named `EXPORT`, only that is checked and exported, so put rigs and parents there too. Without one, the whole scene ships and the report's `scope` says so. Convert curves and text to meshes (Object > Convert > Mesh); the validator rejects them. Keep `.blend` files outside Git (`~/Developer/art-source/<game>/`, backed up).
 2. **Model to studs.** Use the building standard's sizes. Snap to the 4-stud grid (Blender snapping increment 1, grid scale 1).
 3. **Clean.** Apply transforms (Ctrl+A), recalculate normals, remove loose geometry, merge by distance.
 4. **UV + materials.** One UV map, texel density consistent across a kit. Bake detail to textures rather than adding geometry.
