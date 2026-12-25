@@ -521,5 +521,27 @@ for label, hide, bad in (
             rc, tris, _ = export_and_reimport(tmp, fmt=fmt)
         expect((rc, tris) == ((1, None) if bad else (0, 36)), f"{label}: {fmt} {'not written' if bad else 'keeps the Array'} (got {rc}, {tris})")
 
+# 22. without an EXPORT collection, objects in an unticked collection stay out of the report and of both formats
+for fmt in ("fbx", "glb"):
+    reset()
+    add_collection("REF", add_cube("SM_Reference"))
+    ship, rig = add_cube("SM_Ship"), bpy.data.objects.new("Rig", bpy.data.armatures.new("Rig"))
+    bpy.data.collections["REF"].objects.link(rig)
+    ship.modifiers.new("Armature", "ARMATURE").object = rig
+    bpy.context.view_layer.layer_collection.children["REF"].exclude = True
+    collections = sorted(c.name for c in bpy.data.collections)
+    res = devos_asset.report(bpy.context.scene)
+    expect([o["name"] for o in res["objects"]] == ["SM_Ship"], f"unticked collection is not in the report ({fmt})")
+    expect(any("rig 'Rig'" in w for w in res["objects"][0]["warnings"]), f"rig in an unticked collection is reported ({fmt})")
+    with tempfile.TemporaryDirectory() as tmp:
+        devos_asset.export(tmp, fmt)
+        expect(sorted(c.name for c in bpy.data.collections) == collections, f"{fmt} export leaves no collection behind")
+    got = exported_names(fmt=fmt)
+    expect(got == (0, ["SM_Ship"]), f"{fmt} leaves out the unticked collection (got {got})")
+reset()
+add_collection("REF", add_cube("SM_Reference"))
+bpy.context.view_layer.layer_collection.children["REF"].exclude = True
+expect("no mesh" in devos_asset.report(bpy.context.scene).get("error", ""), "scene with only an unticked collection is rejected")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

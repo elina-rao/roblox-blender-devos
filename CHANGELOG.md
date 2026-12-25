@@ -14,6 +14,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` finds unapplied rotation in every rotation mode, plus delta rotation and delta scale. It used to read only the Euler angles, so a rotated object that came from a GLB (quaternion mode) passed. Apply transforms (Ctrl+A) in files that now fail; that clears delta transforms too.
 - `blender/devos_asset.py` rejects scale and rotation that an object gets from a parent or constraint. A model under a scaled Empty used to pass. Moving the parent is still fine, and objects held by a bone are checked on their own transform only.
 - `blender/devos_asset.py` rejects objects that are switched off with the monitor icon, on the object or its collection. They used to ship at the origin and without their modifiers. Switch them on, or move them out of what is exported. The eye and camera icons still make no difference.
+- `blender/devos_asset.py` leaves out unticked collections when there is no `EXPORT` collection. The GLB used to include them, and the report approved them for the FBX, which left them out.
 - `blender/devos_asset.py` puts textures inside the FBX (Path Mode Copy, Embed Textures), as Roblox's export guide says. An FBX used to arrive grey when the image was not at its old path on the same computer. Files with textures get larger.
 - The README, the pipeline doc and register item W15 no longer say that unticking "Upload to Roblox" avoids uploads. A Studio test on 2026-12-24 showed that meshes and images are uploaded anyway.
 - The export report stores the name of the `.blend` file, not its full path, so private folder names no longer reach a repository through the report. The FBX file itself still holds that path; Blender's exporter writes it.
@@ -26,7 +27,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
 
 ### Added
-- `blender/devos_asset.py` reports `warnings` per object. They do not block the export: a rig outside the `EXPORT` collection, neighbouring faces that point opposite ways, closed loose parts that point inward, faces without area, more than one UV map, missing image files, wrong colour space, more than 20,000 triangles, and glow colour without a texture. Ideas from HonzaVCX's import kit (see `CREDITS.md`); no code copied.
+- `blender/devos_asset.py` reports `warnings` per object. They do not block the export: a rig that would not be exported, neighbouring faces that point opposite ways, closed loose parts that point inward, faces without area, more than one UV map, missing image files, wrong colour space, more than 20,000 triangles, and glow colour without a texture. Ideas from HonzaVCX's import kit (see `CREDITS.md`); no code copied.
 - Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
 - GitHub Actions workflow `.github/workflows/check.yml` (not yet run on GitHub: see `ROADMAP.md`).

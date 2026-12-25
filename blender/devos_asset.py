@@ -41,7 +41,8 @@ def export_collection():
 def shipped_objects():
     """Everything the exporters write, whatever its type."""
     col = export_collection()
-    return col.all_objects if col else bpy.context.scene.objects
+    bpy.context.view_layer.update()  # else its object list can be out of date
+    return list(col.all_objects if col else bpy.context.view_layer.objects)  # scene.objects has unticked collections too
 
 
 def export_objects():
@@ -96,7 +97,7 @@ def inherits_transform(obj):
             return False
         up = up.parent
     turned = [not is_scale_only(evaluated(o).matrix_world, (1, 1, 1)) for o in (obj, obj.parent or obj)]
-    reported = obj.parent and obj.parent.type == "MESH" and obj.parent.name in shipped_objects() and turned[1]
+    reported = obj.parent and obj.parent.type == "MESH" and obj.parent in shipped_objects() and turned[1]
     return turned[0] and not reported
 
 
@@ -182,9 +183,10 @@ def object_warnings(obj):
     if obj.type != "MESH":
         return []
     warnings = []
-    col, rig = export_collection(), obj.find_armature()
-    if col and rig and rig.name not in col.all_objects:
-        warnings.append(f"rig '{rig.name}' is outside collection {EXPORT_COLLECTION} and will not be exported (move it in)")
+    rig = obj.find_armature()
+    if rig and rig not in shipped_objects():
+        where = f"outside collection {EXPORT_COLLECTION}" if export_collection() else "in an unticked collection"
+        warnings.append(f"rig '{rig.name}' is {where} and will not be exported (move it in)")
     tris = tri_count(obj)
     if tris > ROBLOX_MAX_TRIS:
         warnings.append(f"{tris} triangles > Roblox's limit of {ROBLOX_MAX_TRIS} per mesh (split or simplify it)")
@@ -296,14 +298,19 @@ def export(out_dir, fmt):
             embed_textures=True,
         )
     elif fmt == "glb":
-        bpy.ops.export_scene.gltf(
-            filepath=str(path),
-            collection=collection,
-            use_active_scene=True,  # else every scene in the file ships, and the report covers one
-            export_format="GLB",
-            export_apply=True,
-            export_animations=False,
-        )
+        ticked = bpy.data.collections.new(bpy.context.scene.name)  # the glTF exporter also takes unticked collections
+        for obj in shipped_objects():
+            ticked.objects.link(obj)
+        try:
+            bpy.ops.export_scene.gltf(
+                filepath=str(path),
+                collection=ticked.name,
+                export_format="GLB",
+                export_apply=True,
+                export_animations=False,
+            )
+        finally:
+            bpy.data.collections.remove(ticked)
     else:
         raise ValueError(f"unknown format {fmt}")
     return path
