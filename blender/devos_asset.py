@@ -164,7 +164,14 @@ def export(out_dir, fmt):
             bake_anim=False,
         )
     elif fmt == "glb":
-        bpy.ops.export_scene.gltf(filepath=str(path), collection=collection, export_format="GLB", export_apply=True)
+        bpy.ops.export_scene.gltf(
+            filepath=str(path),
+            collection=collection,
+            use_active_scene=True,  # else every scene in the file ships, and the report covers one
+            export_format="GLB",
+            export_apply=True,
+            export_animations=False,
+        )
     else:
         raise ValueError(f"unknown format {fmt}")
     return path

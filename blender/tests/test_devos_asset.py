@@ -245,5 +245,18 @@ for kind in ("CURVE", "FONT"):
         expect((flagged, res["ok"]) == ((True, False) if bevel else (False, True)),
                f"{kind} {'with faces is flagged' if bevel else 'without faces is ignored'}")
 
+# 12. both formats hold the active scene only, without animation
+for fmt in ("fbx", "glb"):
+    reset()
+    o = add_cube("SM_Main")
+    o.keyframe_insert("location", frame=1)
+    o.location.x = 4
+    o.keyframe_insert("location", frame=20)
+    other = bpy.data.scenes.new("Other")
+    other.collection.objects.link(bpy.data.objects.new("Bad.001", o.data))
+    got = exported_names(fmt=fmt)
+    expect(got == (0, ["SM_Main"]), f"{fmt} holds only the active scene (got {got})")
+    expect(not bpy.data.actions, f"{fmt} holds no animation (got {len(bpy.data.actions)})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)
