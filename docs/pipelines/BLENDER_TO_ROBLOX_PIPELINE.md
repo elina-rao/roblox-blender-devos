@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (95 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (98 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -35,7 +35,7 @@ Formats: **FBX** for meshes and rigs (Roblox's main documented path). **glTF/GLB
    ```
 
    Exit code 0 means valid and exported. The sidecar (`<asset>.fbx.json` or `<asset>.glb.json`) records triangles, materials, size in studs, SHA-256, Blender version and import settings, with `status: exported-not-imported`.
-   **`problems` block the export, `warnings` do not.** Warnings cover: a rig outside the `EXPORT` collection (it would not be exported), neighbouring faces that point opposite ways, faces without area, more than one UV map, missing image files, wrong colour space (sRGB for base colour and glow, Non-Color for metallic, roughness and normal), more than 20,000 triangles (matters when `--max-tris` is raised), and glow colour without a texture (lost in Studio).
+   **`problems` block the export, `warnings` do not.** Warnings cover: a rig outside the `EXPORT` collection (it would not be exported), neighbouring faces that point opposite ways, closed loose parts that point inward (expected for the inside of a hollow shape), faces without area, more than one UV map, missing image files, wrong colour space (sRGB for base colour and glow, Non-Color for metallic, roughness and normal), more than 20,000 triangles (matters when `--max-tris` is raised), and glow colour without a texture (lost in Studio).
    The `sys.dont_write_bytecode` line matters on macOS: it stops Blender writing `.pyc` files into `Blender.app`, which App Management blocks.
 6. **Import into Studio.** File > Import (3D Importer) with the settings above. Check the preview's warnings. **Every import adds assets to the account.** Unticking "Upload to Roblox" (on by default) only keeps the model out of the inventory; meshes and images are uploaded anyway (DEMONSTRATED 2026-12-24: 17 test imports with it off created 28 assets, and no way to delete them was found). So check the file first by opening it again in Blender, import only what you need, and turn on Asset Privacy (Creator Dashboard > Settings > Advanced) before importing private work.
 7. **Check in Studio.** Size against a 4-stud part; orientation; pivot; `CollisionFidelity` (Box for walls/floors, Hull for props, PreciseConvexDecomposition only if needed); `RenderFidelity` Automatic.
@@ -49,7 +49,7 @@ Per game: `roblox-template/scripts/dev.sh` (copied into each game repo) (runs `r
 ## Known limits
 
 - Origin, non-manifold, inward-normal, missing-UV and material checks run on the base mesh, before modifiers. Size, triangles and the geometry warnings use the mesh after modifiers.
-- The flipped-face warning compares faces that share an edge. A separate loose part that is inside out is not found.
+- The flipped-face warning compares faces that share an edge. The inward-part warning needs a closed part: an open loose part that faces the wrong way is not found.
 - Texture warnings do not look inside node groups.
 - Collection instances are exported but not counted in the report.
 - Every FBX holds the full path of its `.blend` file, and textured ones the image paths too, because Blender's exporter writes them. Do not publish FBX files made in a private folder. The report and the GLB hold no paths.

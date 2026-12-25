@@ -156,6 +156,25 @@ def geometry_problems(obj):
     return problems
 
 
+def inward_parts(bm):
+    """Closed loose parts whose faces point inward. Open parts have no inside, so they are not counted."""
+    count, todo = 0, set(bm.faces)
+    while todo:
+        stack, volume, closed = [todo.pop()], 0.0, True
+        origin = stack[0].verts[0].co.copy()  # near the part: keeps the sum exact far from the object's origin
+        while stack:
+            face = stack.pop()
+            first, *rest = (v.co - origin for v in face.verts)
+            volume += sum(first.dot(b.cross(c)) for b, c in zip(rest, rest[1:]))
+            for edge in face.edges:
+                closed = closed and edge.is_contiguous  # exactly two faces, wound the same way
+                new = todo.intersection(edge.link_faces)
+                todo -= new
+                stack.extend(new)
+        count += closed and volume < -1e-6
+    return count
+
+
 def object_warnings(obj):
     """Things that often look wrong in Studio but can be intended. They never block the export."""
     if obj.type != "MESH":
@@ -173,6 +192,7 @@ def object_warnings(obj):
     try:
         bm.from_mesh(mesh)
         flipped = sum(1 for e in bm.edges if len(e.link_faces) == 2 and not e.is_contiguous)
+        inward = inward_parts(bm)
         flat = sum(1 for f in bm.faces if f.calc_area() < 1e-6)
         uv_maps = len(mesh.uv_layers)
     finally:
@@ -180,6 +200,8 @@ def object_warnings(obj):
         ev.to_mesh_clear()
     if flipped:
         warnings.append(f"neighbouring faces point opposite ways along {flipped} edges (Mesh > Normals > Recalculate Outside)")
+    if inward:
+        warnings.append(f"{inward} loose parts point inward (Mesh > Normals > Recalculate Outside; fine for the inside of a hollow shape)")
     if flat:
         warnings.append(f"{flat} faces with no area (Mesh > Clean Up > Degenerate Dissolve)")
     if uv_maps > 1:

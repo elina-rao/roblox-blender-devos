@@ -372,6 +372,18 @@ def flip_face(obj):
     obj.data.update()  # else the evaluated copy keeps the old face
 
 
+def with_part(size, location, inward):
+    def build(obj):
+        bpy.ops.mesh.primitive_cube_add(size=size, location=location)
+        part = bpy.context.active_object
+        if inward:
+            part.data.flip_normals()
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.join()
+    return build
+
+
 def textured(socket="Base Color", space="sRGB", lose_file=False, pack=False, through=None):
     def build(obj):
         img = add_texture(obj, Path(tmp) / "paint.png", socket)
@@ -400,6 +412,9 @@ def glowing(strength, texture=False):
 for label, build, want in (
     ("clean cube", lambda o: None, None),
     ("one flipped face", flip_face, "point opposite ways"),
+    ("loose part", with_part(2, (5, 0, 0), False), None),
+    ("loose part inside out", with_part(2, (5, 0, 0), True), "1 loose parts point inward"),
+    ("hollow inside", with_part(2, (0, 0, 0), True), "fine for the inside of a hollow shape"),
     ("face without area", no_area, "no area"),
     ("second UV map", lambda o: o.data.uv_layers.new(), "2 UV maps"),
     ("lost image file", textured(lose_file=True), "no image file"),
