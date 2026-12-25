@@ -316,5 +316,16 @@ for fmt in ("fbx", "glb"):
         label = f"{'packed' if packed else 'saved'} texture is inside the {fmt}"
         expect(rc == 0 and got == [[1, 0, 0, 1]] and files == sorted([f".{fmt}", ".json"]), f"{label} (got {got}, {files})")
 
+# 15. the report names the source file without its folder
+for fmt in ("fbx", "glb"):
+    reset()
+    add_cube("SM_Crate")
+    with tempfile.TemporaryDirectory() as tmp:
+        bpy.ops.wm.save_as_mainfile(filepath=str(Path(tmp) / "crate.blend"))
+        devos_asset.main(["--out", tmp, "--format", fmt])
+        text = next(Path(tmp).glob("*.json")).read_text()
+    expect(json.loads(text)["export"]["source"] == "crate.blend", f"{fmt} report names the source file")
+    expect(Path(tmp).name not in text, f"{fmt} report holds no folder path")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

@@ -199,7 +199,7 @@ def main(argv):
             "format": args.format,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "blender": bpy.app.version_string,
-            "source": bpy.data.filepath,
+            "source": Path(bpy.data.filepath).name,  # no folder: reports are committed to game repos
             "import_settings": {"Scale Unit": "Stud", "World Forward": "Front", "World Up": "Top"},
             "status": "exported-not-imported",  # set to "tested" only after a Studio import check
         }

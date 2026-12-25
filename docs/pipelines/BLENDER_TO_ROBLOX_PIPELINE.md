@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (58 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (62 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -49,6 +49,7 @@ Per game: `roblox-template/scripts/dev.sh` (copied into each game repo) (runs `r
 
 - Origin, non-manifold, normal, UV and material checks run on the base mesh, before modifiers.
 - Collection instances are exported but not counted in the report.
+- Every FBX holds the full path of its `.blend` file, and textured ones the image paths too, because Blender's exporter writes them. Do not publish FBX files made in a private folder. The report and the GLB hold no paths.
 - Studio import is manual. Open Cloud asset upload is not set up and needs an API key (user approval).
 - Animation is not exported, and armatures are untested here; use the `animate-roblox-characters` resource (MIT) when needed.
 - Blender's Python API changes between versions; re-run the self-test after every Blender upgrade.
