@@ -21,10 +21,13 @@ import json
 import math
 import re
 import sys
+import tempfile
 from pathlib import Path
+from unittest import mock
 
 import bmesh
 import bpy
+from io_scene_fbx.encode_bin import FBXElem  # Blender's own FBX exporter
 
 NAME_RE = re.compile(r"^(SM|SK|COL)_[A-Za-z0-9]+(_[A-Za-z0-9]+)*$")
 DEFAULT_MAX_TRIS = 10_000  # house budget per object
@@ -276,27 +279,53 @@ def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS
     return result
 
 
+def without_folder(text):
+    """An absolute path (macOS, Linux or Windows) as its file name only. Other text stays as it is."""
+    return re.sub(r"(?s)^(/|[A-Za-z]:[\\/]|\\\\).*[\\/]", "", text)
+
+
+def holds_private_folder(data):
+    """True if the bytes name a home folder on any computer, or the folder of the open .blend file."""
+    data = re.sub(rb"\\+", b"/", data)
+    folder = Path(bpy.data.filepath).parent
+    return bool(re.search(rb"/(Users|home)/[^/\0]", data)
+                or len(folder.parts) > 1 and folder.as_posix().encode() + b"/" in data)
+
+
 def export(out_dir, fmt):
+    """Write the file and return its path. Raises ValueError, and writes nothing, if it would hold a private folder path."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = Path(bpy.data.filepath).stem or "untitled"
-    path = out_dir / f"{stem}.{fmt}"
+    name = f"{Path(bpy.data.filepath).stem or 'untitled'}.{fmt}"
+    with tempfile.TemporaryDirectory() as tmp:
+        write_file(Path(tmp) / name, fmt)
+        data = (Path(tmp) / name).read_bytes()
+    if holds_private_folder(data):
+        raise ValueError("not exported: the file would hold a folder path from a computer, in an image's metadata or in a name. "
+                         "Blender puts it in renders: turn off Output Properties > Metadata > File Name and render the texture again")
+    (out_dir / name).write_bytes(data)
+    return out_dir / name
+
+
+def write_file(path, fmt):
     collection = EXPORT_COLLECTION if export_collection() else ""  # "" = whole scene
     if fmt == "fbx":
-        bpy.ops.export_scene.fbx(
-            filepath=str(path),
-            collection=collection,
-            apply_unit_scale=False,  # else the file is scaled by the scene's Unit Scale; glTF never is
-            apply_scale_options="FBX_SCALE_UNITS",  # Roblox docs: "recommended way to export .fbx files at the same scale"
-            axis_forward="Z",
-            axis_up="Y",
-            object_types={"MESH", "ARMATURE", "EMPTY"},
-            use_mesh_modifiers=True,
-            add_leaf_bones=False,
-            bake_anim=False,
-            path_mode="COPY",  # with embed_textures: images go inside the file, as in the GLB
-            embed_textures=True,
-        )
+        add_text = FBXElem.add_string_unicode  # every path goes through this; no path mode leaves the folders out
+        with mock.patch.object(FBXElem, "add_string_unicode", lambda elem, text: add_text(elem, without_folder(text))):
+            bpy.ops.export_scene.fbx(
+                filepath=str(path),
+                collection=collection,
+                apply_unit_scale=False,  # else the file is scaled by the scene's Unit Scale; glTF never is
+                apply_scale_options="FBX_SCALE_UNITS",  # Roblox docs: "recommended way to export .fbx files at the same scale"
+                axis_forward="Z",
+                axis_up="Y",
+                object_types={"MESH", "ARMATURE", "EMPTY"},
+                use_mesh_modifiers=True,
+                add_leaf_bones=False,
+                bake_anim=False,
+                path_mode="COPY",  # with embed_textures: images go inside the file, as in the GLB
+                embed_textures=True,
+            )
     elif fmt == "glb":
         ticked = bpy.data.collections.new(bpy.context.scene.name)  # the glTF exporter also takes unticked collections
         for obj in shipped_objects():
@@ -313,7 +342,6 @@ def export(out_dir, fmt):
             bpy.data.collections.remove(ticked)
     else:
         raise ValueError(f"unknown format {fmt}")
-    return path
 
 
 def main(argv):
@@ -326,8 +354,15 @@ def main(argv):
     args = p.parse_args(argv)
 
     result = report(bpy.context.scene, args.max_tris, args.max_materials)
-    if args.out and (result["ok"] or args.force):
-        path = export(args.out, args.format)
+    path = None
+    if holds_private_folder(json.dumps(result, ensure_ascii=False).encode()):
+        result.update(ok=False, error="a name in this report holds a folder path (rename that object, material or image)")
+    elif args.out and (result["ok"] or args.force):
+        try:
+            path = export(args.out, args.format)
+        except ValueError as err:
+            result.update(ok=False, error=str(err))
+    if path:
         result["export"] = {
             "file": path.name,
             "format": args.format,

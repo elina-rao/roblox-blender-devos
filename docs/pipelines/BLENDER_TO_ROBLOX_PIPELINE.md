@@ -1,7 +1,7 @@
 # Blender → Roblox Pipeline
 
 Status: **tested end to end** on 2026-12-14. A 4-stud cube was exported headless (Blender 5.2.2 LTS), imported with Studio's 3D Importer (Scale Unit = Stud, factor 1, Upload to Roblox **off**), and measured in Studio at 4.000 × 4.000 × 4.000 studs with rotation 0, 0, 0.
-Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (127 checks, all pass on 2026-12-25; the Studio import was not repeated then).
+Tool: `blender/devos_asset.py`. Test: `blender/tests/test_devos_asset.py` (157 checks, all pass on 2026-12-25; the Studio import was not repeated then).
 
 ## Contract
 
@@ -37,6 +37,7 @@ Formats: **FBX** for meshes and rigs (Roblox's main documented path). **glTF/GLB
 
    Exit code 0 means valid and exported. The sidecar (`<asset>.fbx.json` or `<asset>.glb.json`) records triangles, materials, size in studs, SHA-256, Blender version and import settings, with `status: exported-not-imported`.
    **`problems` block the export, `warnings` do not.** Warnings cover: a rig outside the `EXPORT` collection or in an unticked one (it would not be exported), neighbouring faces that point opposite ways, closed loose parts that point inward (expected for the inside of a hollow shape), faces without area, more than one UV map, missing image files, wrong colour space (sRGB for base colour and glow, Non-Color for metallic, roughness and normal), more than 20,000 triangles (matters when `--max-tris` is raised), and glow colour without a texture (lost in Studio).
+   **Folder paths are kept out of the export.** The export is refused if a home folder or the `.blend` file's folder would still be in it. The usual cause is a texture rendered in Blender, because Blender stores the `.blend` path in the image. Turn off Output Properties > Metadata > File Name and render it again.
    The `sys.dont_write_bytecode` line matters on macOS: it stops Blender writing `.pyc` files into `Blender.app`, which App Management blocks.
 6. **Import into Studio.** File > Import (3D Importer) with the settings above. Check the preview's warnings. **Every import adds assets to the account.** Unticking "Upload to Roblox" (on by default) only keeps the model out of the inventory; meshes and images are uploaded anyway (DEMONSTRATED 2026-12-24: 17 test imports with it off created 28 assets, and no way to delete them was found). So check the file first by opening it again in Blender, import only what you need, and turn on Asset Privacy (Creator Dashboard > Settings > Advanced) before importing private work.
 7. **Check in Studio.** Size against a 4-stud part; orientation; pivot; `CollisionFidelity` (Box for walls/floors, Hull for props, PreciseConvexDecomposition only if needed); `RenderFidelity` Automatic.
@@ -53,7 +54,7 @@ Per game: `roblox-template/scripts/dev.sh` (copied into each game repo) (runs `r
 - The flipped-face warning compares faces that share an edge. The inward-part warning needs a closed part: an open loose part that faces the wrong way is not found.
 - Texture warnings do not look inside node groups.
 - Collection instances are exported but not counted in the report. If their source collection is unticked or outside `EXPORT`, its objects are not checked at all: tick it or use Object > Apply > Make Instances Real.
-- Every FBX holds the full path of its `.blend` file, and textured ones the image paths too, because Blender's exporter writes them. Do not publish FBX files made in a private folder. The report and the GLB hold no paths.
+- Folder paths: Blender's FBX exporter writes the full path of the `.blend` file and the images. The script cuts them down to file names, by replacing one function inside Blender's exporter during the export (`add_string_unicode`; checked with Blender 5.2.2). It then searches the finished FBX or GLB for home folders (`/Users/…`, `/home/…`, `C:\Users\…`) and the `.blend` file's folder, and writes nothing if it finds one, even with `--force`. Compressed image metadata is not searched, and neither are other private words, such as a client's name in a file or material name.
 - Studio import is manual. Open Cloud asset upload is not set up and needs an API key (user approval).
 - Animation is not exported, and armatures are untested here; use the `animate-roblox-characters` resource (MIT) when needed.
 - Blender's Python API changes between versions; re-run the self-test after every Blender upgrade.

@@ -6,8 +6,10 @@ Exits non-zero on failure (Blender needs --python-exit-code 1).
 
 import hashlib
 import json
+import struct
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 import bpy
@@ -542,6 +544,60 @@ reset()
 add_collection("REF", add_cube("SM_Reference"))
 bpy.context.view_layer.layer_collection.children["REF"].exclude = True
 expect("no mesh" in devos_asset.report(bpy.context.scene).get("error", ""), "scene with only an unticked collection is rejected")
+
+# 23. no folder of this computer in an exported file or its report
+def add_metadata(png, text):
+    """Write a text chunk into a PNG, the way Blender stores the .blend path in every render."""
+    data = png.read_bytes()
+    chunk = b"tEXt" + b"File\0" + text.encode()
+    png.write_bytes(data[:33] + struct.pack(">I", len(chunk) - 4) + chunk + struct.pack(">I", zlib.crc32(chunk)) + data[33:])
+
+
+for fmt in ("fbx", "glb"):
+    reset()
+    with tempfile.TemporaryDirectory() as tmp:
+        project, out = Path(tmp) / "project", Path(tmp) / "out"
+        project.mkdir()
+        add_texture(add_cube("SM_Crate"), Path(tmp) / "paint.png")  # outside the project folder
+        bpy.ops.wm.save_as_mainfile(filepath=str(project / "crate.blend"))
+        rc = devos_asset.main(["--out", str(out), "--format", fmt])
+        data = {p.name: p.read_bytes() for p in out.iterdir()}
+        found = [name for name, raw in data.items() for folder in (tmp, tempfile.gettempdir()) if folder.encode() in raw]
+    expect(rc == 0 and len(data) == 2 and not found, f"{fmt} and its report hold no folder path (got {rc}, {found})")
+
+    for label, text, bad in (
+        ("macOS home folder", "/Users/someone/art/crate.blend", True),
+        ("Linux home folder", "/home/someone/art/crate.blend", True),
+        ("Windows home folder", "C:\\Users\\someone\\art\\crate.blend", True),
+        ("folder of the .blend file", None, True),
+        ("harmless text", "crate.blend", False),
+    ):
+        for force in ([], ["--force"]):
+            reset()
+            with tempfile.TemporaryDirectory() as tmp:
+                png, out = Path(tmp) / "paint.png", Path(tmp) / "out"
+                out.mkdir()
+                old = out / f"crate.{fmt}"
+                old.write_bytes(b"earlier export")
+                add_texture(add_cube("SM_Crate"), png)
+                add_metadata(png, text or str(Path(tmp) / "crate.blend"))
+                bpy.ops.wm.save_as_mainfile(filepath=str(Path(tmp) / "crate.blend"))
+                rc = devos_asset.main(["--out", str(out), "--format", fmt, *force])
+                kept = [p.name for p in out.iterdir()] == [old.name] and old.read_bytes() == b"earlier export"
+            expect((rc, kept) == ((1, True) if bad else (0, False)),
+                   f"{fmt} {' '.join(force)} image metadata with {label} {'refused, nothing written' if bad else 'passes'} (got {rc}, {kept})")
+
+    reset()
+    add_cube("SM_Crate").data.materials.append(bpy.data.materials.new("C:\\Users\\someone\\wood.png"))
+    with tempfile.TemporaryDirectory() as tmp:
+        rc = devos_asset.main(["--out", tmp, "--format", fmt, "--force"])
+        expect(rc == 1 and not list(Path(tmp).iterdir()), f"{fmt} material named after a folder path is refused (got {rc})")
+
+for path, want in (("C:\\Users\\someone\\crate.blend", "crate.blend"), ("C:/art/crate.blend", "crate.blend"),
+                   ("\\\\server\\share\\crate.blend", "crate.blend"), ("/Users/someone/crate.blend", "crate.blend"),
+                   ("crate.fbm/paint.png", "crate.fbm/paint.png"), ("01/01/1970 00:00", "01/01/1970 00:00")):
+    got = devos_asset.without_folder(path) if hasattr(devos_asset, "without_folder") else None
+    expect(got == want, f"FBX text {path} is written as {want} (got {got})")
 
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

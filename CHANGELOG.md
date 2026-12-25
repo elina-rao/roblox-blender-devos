@@ -17,7 +17,8 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` leaves out unticked collections when there is no `EXPORT` collection. The GLB used to include them, and the report approved them for the FBX, which left them out.
 - `blender/devos_asset.py` puts textures inside the FBX (Path Mode Copy, Embed Textures), as Roblox's export guide says. An FBX used to arrive grey when the image was not at its old path on the same computer. Files with textures get larger.
 - The README, the pipeline doc and register item W15 no longer say that unticking "Upload to Roblox" avoids uploads. A Studio test on 2026-12-24 showed that meshes and images are uploaded anyway.
-- The export report stores the name of the `.blend` file, not its full path, so private folder names no longer reach a repository through the report. The FBX file itself still holds that path; Blender's exporter writes it.
+- The export report stores the name of the `.blend` file, not its full path, so private folder names no longer reach a repository through the report.
+- `blender/devos_asset.py` keeps folder paths out of the exported files. Every FBX held the full path of its `.blend` file and images. An FBX or GLB whose images or names still hold a home folder or the `.blend` file's folder is refused, even with `--force`; Blender puts that path in every render. FBX files made earlier still hold the paths: export them again before sharing.
 - `blender/devos_asset.py` writes one report per format, `<asset>.fbx.json` and `<asset>.glb.json`. Both formats used `<asset>.json`, so the second export overwrote the first report. Reports with the old name are not updated any more; delete them after the next export.
 - `blender/devos_asset.py` measures `dimensions_studs` on the mesh after modifiers. With Subdivision as the last modifier the report said 4 studs for a mesh exported at 3.36.
 
