@@ -15,6 +15,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` puts textures inside the FBX (Path Mode Copy, Embed Textures), as Roblox's export guide says. An FBX used to arrive grey when the image was not at its old path on the same computer. Files with textures get larger.
 - The README, the pipeline doc and register item W15 no longer say that unticking "Upload to Roblox" avoids uploads. A Studio test on 2026-12-24 showed that meshes and images are uploaded anyway.
 - The export report stores the name of the `.blend` file, not its full path, so private folder names no longer reach a repository through the report. The FBX file itself still holds that path; Blender's exporter writes it.
+- `blender/devos_asset.py` writes one report per format, `<asset>.fbx.json` and `<asset>.glb.json`. Both formats used `<asset>.json`, so the second export overwrote the first report. Reports with the old name are not updated any more; delete them after the next export.
 
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.

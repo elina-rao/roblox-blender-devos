@@ -4,6 +4,7 @@ Run: scripts/check.sh (or the Blender command in devos_asset.py with this file i
 Exits non-zero on failure (Blender needs --python-exit-code 1).
 """
 
+import hashlib
 import json
 import sys
 import tempfile
@@ -107,7 +108,7 @@ with tempfile.TemporaryDirectory() as tmp:
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(tmp) / "crate.blend"))
     rc = devos_asset.main(["--out", tmp, "--format", "fbx"])
     fbx = Path(tmp) / "crate.fbx"
-    sidecar = json.loads((Path(tmp) / "crate.json").read_text())
+    sidecar = json.loads((Path(tmp) / "crate.fbx.json").read_text())
     expect(rc == 0 and fbx.exists() and sidecar["export"]["sha256"], "fbx + sidecar written")
     reset()
     bpy.ops.import_scene.fbx(filepath=str(fbx))
@@ -326,6 +327,20 @@ for fmt in ("fbx", "glb"):
         text = next(Path(tmp).glob("*.json")).read_text()
     expect(json.loads(text)["export"]["source"] == "crate.blend", f"{fmt} report names the source file")
     expect(Path(tmp).name not in text, f"{fmt} report holds no folder path")
+
+# 16. one report per format, each for its own file
+reset()
+add_cube("SM_Crate")
+with tempfile.TemporaryDirectory() as tmp:
+    bpy.ops.wm.save_as_mainfile(filepath=str(Path(tmp) / "crate.blend"))
+    for fmt in ("fbx", "glb"):
+        devos_asset.main(["--out", tmp, "--format", fmt])
+    names = sorted(p.name for p in Path(tmp).glob("*.json"))
+    expect(names == ["crate.fbx.json", "crate.glb.json"], f"each format has its own report (got {names})")
+    for name in names:
+        exported = json.loads((Path(tmp) / name).read_text())["export"]
+        sha = hashlib.sha256((Path(tmp) / exported["file"]).read_bytes()).hexdigest()
+        expect((exported["file"] + ".json", exported["sha256"]) == (name, sha), f"{name} describes its own file")
 
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

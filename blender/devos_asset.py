@@ -203,7 +203,7 @@ def main(argv):
             "import_settings": {"Scale Unit": "Stud", "World Forward": "Front", "World Up": "Top"},
             "status": "exported-not-imported",  # set to "tested" only after a Studio import check
         }
-        path.with_suffix(".json").write_text(json.dumps(result, indent=2))
+        path.with_name(path.name + ".json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
     return 0 if result["ok"] else 1
 
