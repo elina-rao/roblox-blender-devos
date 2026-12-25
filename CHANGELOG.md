@@ -16,6 +16,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - The README, the pipeline doc and register item W15 no longer say that unticking "Upload to Roblox" avoids uploads. A Studio test on 2026-12-24 showed that meshes and images are uploaded anyway.
 - The export report stores the name of the `.blend` file, not its full path, so private folder names no longer reach a repository through the report. The FBX file itself still holds that path; Blender's exporter writes it.
 - `blender/devos_asset.py` writes one report per format, `<asset>.fbx.json` and `<asset>.glb.json`. Both formats used `<asset>.json`, so the second export overwrote the first report. Reports with the old name are not updated any more; delete them after the next export.
+- `blender/devos_asset.py` measures `dimensions_studs` on the mesh after modifiers. With Subdivision as the last modifier the report said 4 studs for a mesh exported at 3.36.
 
 ### Changed
 - `CLAUDE.md` has a short work order for tasks that need several skills.
@@ -23,6 +24,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
 
 ### Added
+- `blender/devos_asset.py` reports `warnings` per object. They do not block the export: neighbouring faces that point opposite ways, faces without area, more than one UV map, missing image files, wrong colour space, more than 20,000 triangles, and glow colour without a texture. Ideas from HonzaVCX's import kit (see `CREDITS.md`); no code copied.
 - Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
 - `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
 - GitHub Actions workflow `.github/workflows/check.yml` (not yet run on GitHub: see `ROADMAP.md`).

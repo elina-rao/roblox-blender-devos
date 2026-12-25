@@ -342,5 +342,93 @@ with tempfile.TemporaryDirectory() as tmp:
         sha = hashlib.sha256((Path(tmp) / exported["file"]).read_bytes()).hexdigest()
         expect((exported["file"] + ".json", exported["sha256"]) == (name, sha), f"{name} describes its own file")
 
+# 17. size is read from the mesh after modifiers, and still includes a parent's scale
+for fmt in ("fbx", "glb"):
+    reset()
+    add_subdivision(add_cube("SM_Round"), 1).subdivision_type = "CATMULL_CLARK"
+    size = [round(d, 2) for d in devos_asset.report(bpy.context.scene)["objects"][0]["dimensions_studs"]]
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, _, dims = export_and_reimport(tmp, fmt=fmt)
+    expect(rc == 0 and size == dims, f"subdivided size matches the {fmt} (got {size}, file {dims})")
+reset()
+o = add_cube("SM_Child")
+o.parent = bpy.data.objects.new("Holder", None)
+o.parent.scale = (2, 1, 1)
+bpy.context.scene.collection.objects.link(o.parent)
+bpy.context.view_layer.update()
+size = devos_asset.report(bpy.context.scene)["objects"][0]["dimensions_studs"]
+expect(size == [8.0, 4.0, 4.0], f"size includes the parent's scale (got {size})")
+
+
+# 18. warnings: each one appears for its fault, stays away from the clean twin, and never blocks
+def no_area(obj):
+    obj.data.clear_geometry()
+    obj.data.from_pydata([(0, 0, 0), (4, 0, 0), (0, 4, 0), (8, 0, 0), (12, 0, 0)], [], [(0, 1, 2), (1, 3, 4)])
+    obj.data.uv_layers.new()
+
+
+def flip_face(obj):
+    obj.data.polygons[0].flip()
+    obj.data.update()  # else the evaluated copy keeps the old face
+
+
+def textured(socket="Base Color", space="sRGB", lose_file=False, pack=False, through=None):
+    def build(obj):
+        img = add_texture(obj, Path(tmp) / "paint.png", socket)
+        img.colorspace_settings.name = space
+        if through:
+            tree = obj.data.materials[0].node_tree
+            link = next(l for l in tree.links if l.to_socket.name == socket)
+            tex, target, node = link.from_socket, link.to_socket, tree.nodes.new(through)
+            tree.links.new(tex, node.inputs["Color"])
+            tree.links.new(node.outputs[0], target)
+        if pack:
+            img.pack()
+        if lose_file:
+            (Path(tmp) / "paint.png").unlink()
+    return build
+
+
+def glowing(strength, texture=False):
+    def build(obj):
+        add_texture(obj, Path(tmp) / "glow.png", "Emission Color" if texture else "Base Color")
+        bsdf = next(n for n in obj.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Emission Strength"].default_value = strength
+    return build
+
+
+for label, build, want in (
+    ("clean cube", lambda o: None, None),
+    ("one flipped face", flip_face, "point opposite ways"),
+    ("face without area", no_area, "no area"),
+    ("second UV map", lambda o: o.data.uv_layers.new(), "2 UV maps"),
+    ("lost image file", textured(lose_file=True), "no image file"),
+    ("packed image without a file", textured(pack=True, lose_file=True), None),
+    ("sRGB colour texture", textured(), None),
+    ("Non-Color colour texture", textured(space="Non-Color"), "feeds Base Color"),
+    ("sRGB roughness texture", textured("Roughness"), "feeds Roughness"),
+    ("Non-Color roughness texture", textured("Roughness", "Non-Color"), None),
+    ("sRGB normal map", textured("Normal", through="ShaderNodeNormalMap"), "feeds Normal"),
+    ("Non-Color normal map", textured("Normal", "Non-Color", through="ShaderNodeNormalMap"), None),
+    ("glow colour", glowing(5), "glow colour"),
+    ("glow colour at strength 0", glowing(0), None),
+    ("glow texture", glowing(5, texture=True), None),
+    ("49,152 triangles", lambda o: add_subdivision(o, 6), "Roblox's limit"),
+    ("12,288 triangles", lambda o: add_subdivision(o, 5), None),
+):
+    reset()
+    with tempfile.TemporaryDirectory() as tmp:
+        build(add_cube("SM_Thing"))
+        res = devos_asset.report(bpy.context.scene, max_tris=100_000)
+    got = res["objects"][0].get("warnings")
+    ok = got == [] if want is None else bool(got) and len(got) == 1 and want in got[0]
+    expect(ok and res["ok"], f"warning for {label}: {want or 'none'} (got {got}, ok {res['ok']})")
+reset()
+flip_face(add_cube("SM_Thing"))
+with tempfile.TemporaryDirectory() as tmp:
+    rc, tris, _ = export_and_reimport(tmp)
+    text = (Path(tmp) / "asset_fbx.fbx.json").read_text()
+expect(rc == 0 and tris == 12 and "point opposite ways" in text, "an asset with warnings exports, and its report lists them")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

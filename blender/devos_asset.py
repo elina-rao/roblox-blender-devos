@@ -27,7 +27,8 @@ import bmesh
 import bpy
 
 NAME_RE = re.compile(r"^(SM|SK|COL)_[A-Za-z0-9]+(_[A-Za-z0-9]+)*$")
-DEFAULT_MAX_TRIS = 10_000  # Roblox MeshPart import limit is higher; this is a house budget per object
+DEFAULT_MAX_TRIS = 10_000  # house budget per object
+ROBLOX_MAX_TRIS = 20_000  # Roblox docs, "Mesh specifications": limit per mesh
 DEFAULT_MAX_MATERIALS = 4
 EXPORT_COLLECTION = "EXPORT"  # if the file has this collection, only its objects are checked and exported
 
@@ -57,6 +58,16 @@ def tri_count(obj):
         return len(mesh.loop_triangles)
     finally:
         ev.to_mesh_clear()
+
+
+def size_studs(obj):
+    """Size after modifiers. obj.dimensions can be wrong here: with Subdivision last it gave 4 studs for a 3.36-stud mesh."""
+    ev = evaluated(obj)
+    scale = ev.matrix_world.to_scale()
+    verts = [v.co.copy() for v in ev.to_mesh().vertices]
+    ev.to_mesh_clear()
+    return [round((max(v[i] for v in verts) - min(v[i] for v in verts)) * abs(scale[i]), 3) if verts else 0.0
+            for i in range(3)]
 
 
 def unit_scale_problem(scene):
@@ -120,6 +131,70 @@ def geometry_problems(obj):
     return problems
 
 
+def object_warnings(obj):
+    """Things that often look wrong in Studio but can be intended. They never block the export."""
+    if obj.type != "MESH":
+        return []
+    warnings = []
+    tris = tri_count(obj)
+    if tris > ROBLOX_MAX_TRIS:
+        warnings.append(f"{tris} triangles > Roblox's limit of {ROBLOX_MAX_TRIS} per mesh (split or simplify it)")
+    ev = evaluated(obj)
+    mesh = ev.to_mesh()
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(mesh)
+        flipped = sum(1 for e in bm.edges if len(e.link_faces) == 2 and not e.is_contiguous)
+        flat = sum(1 for f in bm.faces if f.calc_area() < 1e-6)
+        uv_maps = len(mesh.uv_layers)
+    finally:
+        bm.free()
+        ev.to_mesh_clear()
+    if flipped:
+        warnings.append(f"neighbouring faces point opposite ways along {flipped} edges (Mesh > Normals > Recalculate Outside)")
+    if flat:
+        warnings.append(f"{flat} faces with no area (Mesh > Clean Up > Degenerate Dissolve)")
+    if uv_maps > 1:
+        warnings.append(f"{uv_maps} UV maps, Roblox uses one (remove the others)")
+    for mat in sorted({s.material for s in obj.material_slots if s.material}, key=lambda m: m.name):
+        warnings += [f"material '{mat.name}': {w}" for w in material_warnings(mat)]
+    return warnings
+
+
+def images_into(socket):
+    """Images wired to a shader input, directly or through a Normal Map, Separate Color or Reroute node."""
+    for link in socket.links:
+        node = link.from_node
+        if node.type == "TEX_IMAGE" and node.image:
+            yield node.image
+        elif node.type in {"NORMAL_MAP", "SEPARATE_COLOR", "REROUTE"}:
+            for s in node.inputs:
+                yield from images_into(s)
+
+
+def material_warnings(mat):
+    """Missing image files, wrong colour spaces and glow that Studio drops."""
+    # shortcut: nodes inside node groups are not read, add that if grouped materials turn up
+    nodes = mat.node_tree.nodes if mat.node_tree else []
+    images = {n.image for n in nodes if n.type == "TEX_IMAGE" and n.image and any(o.is_linked for o in n.outputs)}
+    warnings = [f"texture '{i.name}' has no image file (find it, save it or pack it)"
+                for i in sorted(images, key=lambda i: i.name)
+                if not i.packed_file and not Path(bpy.path.abspath(i.filepath, library=i.library)).is_file()]
+    for bsdf in (n for n in nodes if n.type == "BSDF_PRINCIPLED"):
+        for name, is_data in (("Base Color", False), ("Emission Color", False),
+                              ("Metallic", True), ("Roughness", True), ("Normal", True)):
+            for image in images_into(bsdf.inputs[name]):
+                space = image.colorspace_settings
+                if space.is_data != is_data:
+                    warnings.append(f"texture '{image.name}' is {space.name} but feeds {name} "
+                                    f"(set its Color Space to {'Non-Color' if is_data else 'sRGB'})")
+        glow, strength = bsdf.inputs["Emission Color"], bsdf.inputs["Emission Strength"]
+        glows = (strength.is_linked or strength.default_value > 0) and (glow.is_linked or any(glow.default_value[:3]))
+        if glows and not any(images_into(glow)):
+            warnings.append("glow colour without a glow texture is lost in Studio (use an emission texture)")
+    return warnings
+
+
 def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS):
     objs = export_objects(scene)
     col = export_collection()
@@ -134,13 +209,13 @@ def report(scene, max_tris=DEFAULT_MAX_TRIS, max_materials=DEFAULT_MAX_MATERIALS
         result.update(ok=False, error=unit_problem)
     for obj in objs:
         problems = check_object(obj, max_tris, max_materials)
-        dims = [round(d, 3) for d in evaluated(obj).dimensions]
         result["objects"].append({
             "name": obj.name,
             "triangles": tri_count(obj),
             "materials": sorted({s.material.name for s in obj.material_slots if s.material}),
-            "dimensions_studs": dims,
+            "dimensions_studs": size_studs(obj),
             "problems": problems,
+            "warnings": object_warnings(obj),
         })
         if problems:
             result["ok"] = False
