@@ -1,0 +1,8 @@
+{
+  "name": "KitTest",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Kit": { "$path": "src/shared/Kit" } },
+    "ServerScriptService": { "KitTest": { "$path": "tests/studio/KitTest.server.luau" } }
+  }
+}
