@@ -31,14 +31,14 @@ Run `scripts/check.sh` before every commit. Push one new branch and open one PR 
 - [x] Code: 15 modules in `roblox-template/src/shared/Kit/`. Pure ones in `tests/Kit.spec.luau`; 23 Studio checks in `tests/studio/KitTest.server.luau` (build `kit-test.project.json`, press Play, about 25 s). All passed 2026-12-28, Studio 0.751.
 - [x] `check.sh` runs its steps at the same time (about 6 s) and still fails when one step fails (tested).
 - [x] 4 (most) Engine guides in `vault/18 Engine Guides/`; 5 rescue notes in `vault/12 Roleplay Systems/`; FiveM in `vault/19 FiveM/`.
-- [ ] 2 Coverage map note (`vault/00 Dashboards/`), with a status per area
+- [x] 2 Coverage map (`vault/00 Dashboards/Roblox Coverage Map.md`, 81 areas, all with a note) and five gap guides
 - [x] 4 (rest) ten stub notes in `vault/08 Coding/`, three in `vault/07 VFX/`; `scripts/check_note_code.py` runs their code
 - [x] 6 Blender 5 changes note, FiveM 2026 note, Norwegian police fact corrected
-- [ ] 6 (rest) Update checker for official docs
+- [x] 6 (rest) `scripts/check_updates.py` with snapshot in `docs/research/`; change detection tested
 - [x] 7 Comparison of public packs, in `vault/10 Reference Workflows/`
-- [ ] 5 Installed skills map (157 personal skills plus plugins; read names and descriptions only)
+- [x] 5 `Installed Skills Map.md` (157 skills) and `Vault Inventory.md`
 - [ ] 8 Token measurement before and after; weakness list
-- [ ] Register new notes in `vault/AGENTS.md`, `vault/00 Home.md`; run `python3 vault/_tools/build_plugins.py` and `test_vault.py`
+- [x] New notes registered; plugins built; vault tests pass
 - [ ] 9 README; 10 name advice; `CHANGELOG.md` for this work
 - [ ] Secret and privacy scan, push `feat/everything-vault`, open PR, copy new notes to the Documents vault (add only)
 

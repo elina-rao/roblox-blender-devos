@@ -31,6 +31,8 @@ After changing notes, run `python _tools/build_plugins.py` so the Claude Code pl
 | `13 Environment Building/` | Reference-to-Roblox workflow, studs scale, archetypes, passes |
 | `14 Projects/` | The user's own projects, tasks, reports, daily logs |
 | `15 Engineering Practice/` | Luau standards, QA, security and performance checklists, version control |
+| `18 Engine Guides/` | What the Roblox engine can do now; newer than the imported notes where they disagree |
+| `19 FiveM/` | FiveM versions, rules, safe events, ideas to reuse in Roblox |
 | `_Data/` | Raw machine-readable snapshots (JSON) |
 | `_Templates/` | Note templates |
 
@@ -86,6 +88,8 @@ VFX (`07 VFX/`): VFX MOC · VFX of Top Games · VFX Fundamentals · Combat and A
 
 Coding (`08 Coding/`): Coding MOC · Project Architecture and Frameworks · Data Saving and Player Profiles · Networking and Remotes · Security and Anti-Exploit · Code Performance and Optimization · Combat Systems · Pet Egg and Gacha Systems · Steal and Base Systems · Fishing Systems · Tower Defense Systems · Round-Based and Horror Systems · Trading Systems · Open Source Libraries · Coding References
 
+Engine guides (`18 Engine Guides/`): see [[Engine Guides MOC]]. FiveM (`19 FiveM/`): see [[FiveM MOC]].
+
 Vendored (`11 LihFolk V2/`): third-party CC BY 4.0 notes kept unchanged. Do not edit them or apply this vault's writing rules to them; never read its `INDEX.md` in full.
 
 ## Filhao Dev OS (added 2026-12-13)
@@ -97,4 +101,8 @@ Vendored (`11 LihFolk V2/`): third-party CC BY 4.0 notes kept unchanged. Do not 
 - New notes in `00`, `12`-`15` are outside the plugin globs; if you add notes to folders `01`-`11`, run `python _tools/build_plugins.py` (needs Python).
 - Notes in `12` and `13` are original guidance and untested; verify before shipping.
 
-Registry (new folders): Roleplay Systems MOC - Police Systems - EMS and Fire Systems - MDT and Dispatch - Vehicles and Garages for RP - Jobs Businesses and Housing - Criminal Systems - Character and Identity Systems - Permissions and Administration for RP - Norwegian RP Considerations - Environment Building MOC - Reference-to-Roblox Workflow - Studs Scale and Proportions - Environment Archetypes - Material and Lighting Pass - Collision Interaction and Performance Pass - Final Reference Comparison - Engineering Practice MOC - Luau Engineering Standards - QA and Testing Practice - Security Review Checklist - Performance Audit Checklist - Version Control Workflow - Projects MOC - Development Dashboard - Getting Started - Asset Library - Reference Library - Learning Dashboard - Workflow Index - Technical Documentation Index - System Documentation
+Registry (new folders): Roleplay Systems MOC - Police Systems - EMS and Fire Systems - MDT and Dispatch - Vehicles and Garages for RP - Jobs Businesses and Housing - Criminal Systems - Character and Identity Systems - Permissions and Administration for RP - Norwegian RP Considerations - Environment Building MOC - Reference-to-Roblox Workflow - Studs Scale and Proportions - Environment Archetypes - Material and Lighting Pass - Collision Interaction and Performance Pass - Final Reference Comparison - Engineering Practice MOC - Luau Engineering Standards - QA and Testing Practice - Security Review Checklist - Performance Audit Checklist - Version Control Workflow - Projects MOC - Development Dashboard - Getting Started - Asset Library - Reference Library - Learning Dashboard - Workflow Index - Technical Documentation Index - System Documentation - Roblox Coverage Map - Installed Skills Map - Vault Inventory - Norwegian Weather Sea and Seasons - Sea Rescue Service - Search and Rescue at Sea - Emergency Calls and Radio in Norway
+
+## Check for official changes
+
+Run `python3 -I scripts/check_updates.py` from the repository before relying on engine facts older than a month.
