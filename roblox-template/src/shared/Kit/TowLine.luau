@@ -66,6 +66,11 @@ function TowLine.step(self: Line): Result
 	if self.broken then
 		return "broken"
 	end
+	-- a boat that was despawned takes its attachment with it
+	if not self.from:IsDescendantOf(workspace) or not self.to:IsDescendantOf(workspace) then
+		TowLine.destroy(self)
+		return "broken"
+	end
 	local gap = self.to.WorldPosition - self.from.WorldPosition
 	local stretch = gap.Magnitude - self.length
 	if stretch <= 0 then

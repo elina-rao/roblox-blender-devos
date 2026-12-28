@@ -69,6 +69,10 @@ for _ = 1, 100 do
 end
 assert(board.open == 60, "spam is capped")
 
+local roles = Dispatch.new()
+roles:setUnit("p1", "police", 0, 0)
+assert(roles:setUnit("p1", "ambulance", 0, 0).service == "ambulance", "a unit can change service")
+
 -- Casualty
 local cold = Casualty.new(0)
 local sea = { inWater = true, waterTemperature = 6, suit = false }
@@ -78,6 +82,11 @@ while Casualty.isConscious(cold) do
 	seconds += 1
 end
 assert(seconds > 120 and seconds < 400, `unconscious after {seconds} s`)
+local drowned = Casualty.new(0)
+while drowned.pulse do
+	Casualty.tick(drowned, 1, sea)
+end
+assert(not drowned.stable, "a patient without a pulse is not stable")
 local suited = Casualty.new(0)
 for _ = 1, seconds do
 	Casualty.tick(suited, 1, { inWater = true, waterTemperature = 6, suit = true })

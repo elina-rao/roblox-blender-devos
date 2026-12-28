@@ -26,7 +26,7 @@ OLD_API = {
 
 def fetch(name: str) -> str:
     # curl, because python.org installs on macOS have no certificates until set up by hand
-    done = subprocess.run(["curl", "-sSfL", "--max-time", "30", BASE + name], capture_output=True, text=True)
+    done = subprocess.run(["curl", "-sSfL", "--max-time", "30", BASE + name], capture_output=True, encoding="utf-8", errors="replace")
     if done.returncode:
         sys.exit(f"Could not read {BASE + name}: {done.stderr.strip()}")
     return done.stdout
@@ -46,7 +46,7 @@ def old_api_notes() -> list:
     for note in sorted((ROOT / "vault").rglob("*.md")):
         if {".plugins", "11 LihFolk V2"} & set(note.parts):
             continue
-        code = "\n".join(re.findall(r"^```lua[u]?\n(.*?)^```", note.read_text(), re.M | re.S))
+        code = "\n".join(re.findall(r"^```lua[u]?\n(.*?)^```", note.read_text(encoding="utf-8"), re.M | re.S))
         code = re.sub(r"--.*", "", code)
         found += [f"{note.relative_to(ROOT)}: {why}" for why, pattern in OLD_API.items() if re.search(pattern, code)]
     return found
@@ -54,7 +54,7 @@ def old_api_notes() -> list:
 
 def main() -> None:
     now = current()
-    old = json.loads(SNAPSHOT.read_text()) if SNAPSHOT.exists() else None
+    old = json.loads(SNAPSHOT.read_text(encoding="utf-8")) if SNAPSHOT.exists() else None
     if old:
         print(f"Changes since {old['checked']}:")
         for title, items in [
@@ -73,7 +73,7 @@ def main() -> None:
     for line in notes:
         print("  " + line)
     if "--save" in sys.argv:
-        SNAPSHOT.write_text(json.dumps(now, indent=1) + "\n")
+        SNAPSHOT.write_text(json.dumps(now, indent=1) + "\n", encoding="utf-8")
         print(f"\nSaved {SNAPSHOT.relative_to(ROOT)}")
 
 

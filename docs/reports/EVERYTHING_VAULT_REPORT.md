@@ -20,6 +20,7 @@ The instructions loaded every session (`CLAUDE.md` and the skills) did not chang
 - Search matches words. Everyday questions still miss: the right note is first only 6 times in 16.
 - The update checker does not see edits inside a page, and does not check Blender or FiveM.
 - Not tested: FBX import in Studio after the exporter changes, voice radio with two people, SLIM in a published place, dragging a lever by hand.
+- After a final code review, `TowLine` (despawned boat), `VoiceRadio` (late joiner) and `Lever` (180 degree limit) were changed. They pass type check and build, but were not run in Studio again.
 - No FiveM code was run on a server. The FiveM section is small.
 - The rescue systems were not played by several people.
 - `install.py` was not tested on Windows.

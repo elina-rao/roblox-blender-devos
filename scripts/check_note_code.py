@@ -12,15 +12,15 @@ with tempfile.TemporaryDirectory() as tmp:
     for note in sorted(vault.rglob("*.md")):
         if {".plugins", "11 LihFolk V2"} & set(note.parts):
             continue
-        for code in re.findall(r"^```luau\n(.*?)^```", note.read_text(), re.M | re.S):
+        for code in re.findall(r"^```luau\n(.*?)^```", note.read_text(encoding="utf-8"), re.M | re.S):
             mode = re.search(r"^-- check: (run|compile)$", code, re.M)
             if not mode:
                 continue
             blocks += 1
             source = pathlib.Path(tmp) / f"block{blocks}.luau"
-            source.write_text(code)
+            source.write_text(code, encoding="utf-8")
             tool = ["luau"] if mode[1] == "run" else ["luau-compile", "--null"]
-            result = subprocess.run([*tool, str(source)], capture_output=True, text=True, timeout=30)
+            result = subprocess.run([*tool, str(source)], capture_output=True, encoding="utf-8", errors="replace", timeout=30)
             if result.returncode:
                 failed += 1
                 print(f"{note.relative_to(vault)}:\n{result.stdout}{result.stderr}")

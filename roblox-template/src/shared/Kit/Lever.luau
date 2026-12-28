@@ -4,6 +4,8 @@ local Lever = {}
 
 -- part must be anchored and turn around its own X axis. onChange gets 0 to 1 on the server.
 function Lever.new(part: BasePart, degrees: number, onChange: (Player, number) -> ()): DragDetector
+	-- the angle is read from the CFrame, which wraps past a half turn
+	assert(degrees > 0 and degrees <= 180, "Lever degrees must be 1 to 180")
 	local detector = Instance.new("DragDetector")
 	detector.DragStyle = Enum.DragDetectorDragStyle.RotateAxis
 	detector.ResponseStyle = Enum.DragDetectorResponseStyle.Geometric

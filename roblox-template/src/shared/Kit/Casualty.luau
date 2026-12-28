@@ -69,6 +69,7 @@ function Casualty.tick(p: Patient, dt: number, env: Environment)
 	if p.blood < 45 and p.pulse and p.bleeding >= 2 then
 		p.airway = false
 	end
+	p.stable = p.pulse and p.airway and p.bleeding == 0
 end
 
 -- Returns true when the action helped. seconds is server-measured time, never a number from the client.

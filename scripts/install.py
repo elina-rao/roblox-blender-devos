@@ -1,46 +1,81 @@
 #!/usr/bin/env python3
-"""Install the Dev OS skills without /plugin: copy them into your Claude Code skills folder.
+"""Install the Dev OS skills without /plugin: write them into your Claude Code skills folder.
 
     python3 scripts/install.py                  # into ~/.claude/skills
     python3 scripts/install.py --target DIR     # somewhere else
     python3 scripts/install.py --remove         # take them out again
 
 Keep this folder where it is afterwards: the skills read the vault from here. Run again after moving or updating it.
-A skill of yours with the same name is never touched.
+Only SKILL.md files that this script wrote are replaced or removed. A skill of yours with the same name is left alone,
+and if you edited an installed SKILL.md it is renamed to SKILL.md.backup first. Other files are never touched.
 """
+import argparse
+import hashlib
 import pathlib
-import shutil
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MARK = "<!-- installed by roblox-blender-devos scripts/install.py -->"
+MARK = "<!-- installed by roblox-blender-devos scripts/install.py"
+STAMP = re.compile(re.escape(MARK) + r" ([0-9a-f]{16}) -->")
 
 
-def main(args: list) -> int:
-    target = pathlib.Path(args[args.index("--target") + 1] if "--target" in args else pathlib.Path.home() / ".claude/skills")
+def digest(text: str) -> str:
+    return hashlib.sha256(STAMP.sub(MARK + " -->", text).encode()).hexdigest()[:16]
+
+
+def build(source: pathlib.Path) -> str:
+    head, frontmatter, body = source.read_text(encoding="utf-8").split("---", 2)
+    note = f"\n{MARK} -->\n**Dev OS root for this installation: `{ROOT}`.** Read every relative path below from that folder.\n"
+    text = head + "---" + frontmatter + "---" + note + body
+    return text.replace(MARK + " -->", f"{MARK} {digest(text)} -->", 1)
+
+
+def backup(file: pathlib.Path) -> None:
+    number, spare = 1, file.with_name(file.name + ".backup")
+    while spare.exists():
+        number += 1
+        spare = file.with_name(f"{file.name}.backup{number}")
+    file.rename(spare)
+    print(f"         your edited copy is kept as {spare}")
+
+
+def main(argv: list) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
+    parser.add_argument("--target", type=pathlib.Path, default=pathlib.Path.home() / ".claude/skills")
+    parser.add_argument("--remove", action="store_true")
+    args = parser.parse_args(argv)
     skipped = 0
-    for source in sorted((ROOT / ".claude/skills").iterdir()):
-        skill = source / "SKILL.md"
-        if not skill.is_file():
-            continue
-        dest = target / source.name
-        ours = dest.is_dir() and not dest.is_symlink() and (dest / "SKILL.md").is_file() and MARK in (dest / "SKILL.md").read_text(encoding="utf-8")
-        if (dest.exists() or dest.is_symlink()) and not ours:
-            print(f"skipped  {source.name}: a skill with that name is already there")
+    for source in sorted((ROOT / ".claude/skills").glob("*/SKILL.md")):
+        name = source.parent.name
+        folder = args.target / name
+        file = folder / "SKILL.md"
+        old = file.read_text(encoding="utf-8", errors="replace") if file.is_file() else None
+        stamp = STAMP.search(old or "")
+        if folder.is_symlink() or file.is_symlink() or (folder.exists() and not stamp):
+            print(f"skipped  {name}: something of yours is already there")
             skipped += 1
             continue
-        if ours:
-            shutil.rmtree(dest)
-        if "--remove" in args:
-            print(f"removed  {source.name}" if ours else f"absent   {source.name}")
+        if args.remove:
+            if not stamp:
+                print(f"absent   {name}")
+                continue
+            print(f"removed  {name}")
+            if stamp[1] != digest(old):
+                backup(file)
+            else:
+                file.unlink()
+            if not any(folder.iterdir()):
+                folder.rmdir()
             continue
-        shutil.copytree(source, dest)
-        head, frontmatter, body = skill.read_text(encoding="utf-8").split("---", 2)
-        note = f"\n{MARK}\n**Dev OS root for this installation: `{ROOT}`.** Read every relative path below from that folder.\n"
-        (dest / "SKILL.md").write_text(head + "---" + frontmatter + "---" + note + body, encoding="utf-8")
-        print(f"installed  {source.name}")
-    if "--remove" not in args:
-        print(f"\nSkills are in {target}. Start a new Claude Code session to use them.")
+        text = build(source)
+        if stamp and old != text and stamp[1] != digest(old):
+            backup(file)
+        folder.mkdir(parents=True, exist_ok=True)
+        file.write_text(text, encoding="utf-8")
+        print(f"installed  {name}")
+    if not args.remove:
+        print(f"\nSkills are in {args.target}. Start a new Claude Code session to use them.")
     return 1 if skipped else 0
 
 

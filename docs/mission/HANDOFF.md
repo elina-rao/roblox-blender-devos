@@ -37,9 +37,9 @@ Run `scripts/check.sh` before every commit. Push one new branch and open one PR 
 - [x] 6 (rest) `scripts/check_updates.py` with snapshot in `docs/research/`; change detection tested
 - [x] 7 Comparison of public packs, in `vault/10 Reference Workflows/`
 - [x] 5 `Installed Skills Map.md` (157 skills) and `Vault Inventory.md`
-- [ ] 8 Token measurement before and after; weakness list
+- [x] 8 Token measurement and weakness list in `docs/reports/EVERYTHING_VAULT_REPORT.md`
 - [x] New notes registered; plugins built; vault tests pass
-- [ ] 9 README; 10 name advice; `CHANGELOG.md` for this work
+- [x] 9 README; 10 name advice (in the report); `CHANGELOG.md`; final Opus review, all findings fixed
 - [ ] Secret and privacy scan, push `feat/everything-vault`, open PR, copy new notes to the Documents vault (add only)
 
 ## Unmerged work elsewhere (left alone)

@@ -36,4 +36,6 @@ jobs:
           [ -z "$missing" ] || { echo "$missing"; exit 1; }
       - name: Secret patterns
         run: |
-          if git ls-files | grep -v '^scripts/check.sh$' | xargs grep -nIE '(gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,})'; then exit 1; fi
+          status=0
+          git grep -nIE -e '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,})' -- . ':!scripts/check.sh' ':!.github/workflows/check.yml' || status=$?
+          [ "$status" -eq 1 ]

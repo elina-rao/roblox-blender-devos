@@ -36,6 +36,13 @@ function VoiceRadio.join(self: Radio, player: Player, channel: string)
 	wire(sound, output)
 	sound.Parent = player
 	self.member[player], self.box[player] = channel, sound
+	-- someone may be talking already
+	for speaker, wires in self.wires do
+		local microphone = speaker:FindFirstChildOfClass("AudioDeviceInput")
+		if speaker ~= player and self.member[speaker] == channel and microphone then
+			table.insert(wires, wire(microphone, sound))
+		end
+	end
 end
 
 function VoiceRadio.stopTalking(self: Radio, player: Player)

@@ -184,16 +184,16 @@ Do not install anything else and do not change other files.
 
 3. Start a new Claude Code session and ask: "use vault-research to look up session locking".
 
-This copies the skills into `~/.claude/skills` and writes the folder's location into them. It never replaces a skill of yours with the same name. Keep the folder where it is. After `git pull` or a move, run the script again. To remove the skills: `python3 scripts/install.py --remove`.
+This writes the skills into `~/.claude/skills` with the folder's location in them. It never replaces a skill of yours with the same name. If you edited an installed skill, your copy is kept as `SKILL.md.backup`. Keep the folder where it is. After `git pull` or a move, run the script again. To remove the skills: `python3 scripts/install.py --remove`.
 
 You do not get the session-start hint or the topic plugins this way. Claude.ai chat cannot use these skills, because they need files and a terminal.
 
 ### Option B: clone the repo
 
 ```bash
-git clone <this repo> ~/Developer/roblox-blender-devos
+git clone https://github.com/elina-rao/roblox-blender-devos.git ~/Developer/roblox-blender-devos
 cd ~/Developer/roblox-blender-devos
-scripts/check.sh      # should end with ALL CHECKS PASSED
+scripts/check.sh      # optional: needs the tools in section 6
 claude                # Claude Code reads CLAUDE.md
 ```
 
@@ -272,7 +272,7 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |
 | Vault | 1,606 notes, 0 check errors, 30 media files match their checksums (2026-12-28) |
-| Gameplay modules in `Kit/` | Unit tests pass; 23 checks passed in Studio 0.751 (2026-12-28) |
+| Gameplay modules in `Kit/` | Unit tests pass; 23 checks passed in Studio 0.751 (2026-12-28). Later fixes to `TowLine`, `VoiceRadio` and `Lever` were not run in Studio |
 | Code in the newest vault notes | Pure logic runs with the `luau` tool; engine code is only compiled |
 | Manual install | Tested on macOS from a clone and from a zip into an empty folder. Not tested on Windows |
 

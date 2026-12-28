@@ -16,6 +16,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 ### Changed
 - Vault search leaves out the two index files. On 16 test questions the right note is in the top three 12 times instead of 11, and a lookup reads about a third as many words as before this release.
 - `scripts/check.sh` runs its steps at the same time.
+- The secret scan now reads files with spaces or quotes in their names. It skipped most of the vault before.
 
 ### Fixed
 - `blender/devos_asset.py` counts triangles and sizes after modifiers, as the exporters write them. A 12-triangle cube with a subdivision modifier used to pass and export 49,152 triangles. Assets that export with no triangles are now rejected.

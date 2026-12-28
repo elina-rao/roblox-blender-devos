@@ -19,15 +19,24 @@ Police, fire, ambulance and sea channels. Remember that many players have no voi
 
 ```lua
 local radio = VoiceRadio.new()
+local joins, presses = Guard.newRateLimiter(1), Guard.newRateLimiter(0.3)
 joinChannel.OnServerEvent:Connect(function(player, channel)
-	if Guard.isOneOf(channel, allowedChannels(player)) then radio:join(player, channel) end
+	if joins:allow(player, os.clock()) and Guard.isOneOf(channel, allowedChannels(player)) then
+		radio:join(player, channel)
+	end
 end)
 talk.OnServerEvent:Connect(function(player, on)
-	if on == true then radio:startTalking(player) else radio:stopTalking(player) end
+	if on ~= true then
+		radio:stopTalking(player) -- never limit this, or a microphone can stay open
+	elseif presses:allow(player, os.clock()) then
+		radio:startTalking(player)
+	end
 end)
 ```
 
 Module: `roblox-template/src/shared/Kit/VoiceRadio.luau`.
+
+Call `radio:leave(player)` when a player loses the job, and `forget` the limiters on `PlayerRemoving`.
 
 ## Feel
 - A short click at start and end sells it more than any filter.

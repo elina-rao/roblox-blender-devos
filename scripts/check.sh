@@ -19,6 +19,12 @@ cd roblox-template && run luau tests/Guard.spec.luau && run luau tests/Kit.spec.
 return $fail
 }
 
+check_install() {
+step "Manual installer"
+run python3 -B scripts/test_install.py
+return $fail
+}
+
 check_note_code() {
 step "Luau code in vault notes"
 run python3 -I scripts/check_note_code.py
@@ -82,13 +88,17 @@ return $fail
 
 check_secrets() {
 step "Secret patterns in tracked and staged files"
-hits=$(git ls-files -co --exclude-standard | grep -v '^scripts/check.sh$' \
-	| xargs grep -nIE '(gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,}|[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27})' 2>/dev/null)
-if [ -n "$hits" ]; then echo "FAILED: possible secrets:"; echo "$hits"; fail=1; else echo "ok"; fi
+# git grep handles spaces and quotes in file names; 1 means nothing found, anything else is a problem
+git grep --untracked -nIE -e '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,}|[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27})' -- . ':!scripts/check.sh' ':!.github/workflows/check.yml'
+case $? in
+1) echo "ok" ;;
+0) echo "FAILED: possible secrets (above)"; fail=1 ;;
+*) echo "FAILED: the scan did not run"; fail=1 ;;
+esac
 return $fail
 }
 
-CHECKS="luau_tests note_code format lint types rojo_build blender paths secrets"
+CHECKS="luau_tests install note_code format lint types rojo_build blender paths secrets"
 for c in $CHECKS; do
 	( "check_$c" ) >"$work/$c.log" 2>&1 &
 	echo $! >"$work/$c.pid"

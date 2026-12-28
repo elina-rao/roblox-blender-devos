@@ -92,7 +92,7 @@ end
 function Dispatch.setUnit(self: Dispatch, id: string, service: string, x: number, z: number): Unit
 	local unit = self.units[id]
 	if unit then
-		unit.x, unit.z = x, z
+		unit.service, unit.x, unit.z = service, x, z
 		return unit
 	end
 	local fresh: Unit = { id = id, service = service, status = "available", x = x, z = z }
