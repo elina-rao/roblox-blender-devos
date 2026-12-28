@@ -19,6 +19,12 @@ cd roblox-template && run luau tests/Guard.spec.luau && run luau tests/Kit.spec.
 return $fail
 }
 
+check_note_code() {
+step "Luau code in vault notes"
+run python3 -I scripts/check_note_code.py
+return $fail
+}
+
 check_format() {
 step "StyLua format"
 cd roblox-template && run "$TOOLS/stylua" --check src tests
@@ -82,7 +88,7 @@ if [ -n "$hits" ]; then echo "FAILED: possible secrets:"; echo "$hits"; fail=1; 
 return $fail
 }
 
-CHECKS="luau_tests format lint types rojo_build blender paths secrets"
+CHECKS="luau_tests note_code format lint types rojo_build blender paths secrets"
 for c in $CHECKS; do
 	( "check_$c" ) >"$work/$c.log" 2>&1 &
 	echo $! >"$work/$c.pid"

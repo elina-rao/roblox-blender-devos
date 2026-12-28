@@ -32,7 +32,7 @@ Run `scripts/check.sh` before every commit. Push one new branch and open one PR 
 - [x] `check.sh` runs its steps at the same time (about 6 s) and still fails when one step fails (tested).
 - [x] 4 (most) Engine guides in `vault/18 Engine Guides/`; 5 rescue notes in `vault/12 Roleplay Systems/`; FiveM in `vault/19 FiveM/`.
 - [ ] 2 Coverage map note (`vault/00 Dashboards/`), with a status per area
-- [ ] 4 (rest) ten stub notes in `vault/08 Coding/`, three in `vault/07 VFX/`
+- [x] 4 (rest) ten stub notes in `vault/08 Coding/`, three in `vault/07 VFX/`; `scripts/check_note_code.py` runs their code
 - [x] 6 Blender 5 changes note, FiveM 2026 note, Norwegian police fact corrected
 - [ ] 6 (rest) Update checker for official docs
 - [x] 7 Comparison of public packs, in `vault/10 Reference Workflows/`

@@ -1,6 +1,6 @@
 # horror-ui note index
 
-- [Round-Based and Horror Systems](<Round-Based and Horror Systems.md>) [stub] — **Stub — not researched yet.** Scope: Lobby/intermission/round loops, role assignment, procedural rooms, AI chasers.
+- [Round-Based and Horror Systems](<Round-Based and Horror Systems.md>) [untested] — A server loop moves the match through intermission, round and results. Roles are picked on the server and told only to who should know.
 - [Horror Environment and Prop Board 2](<Horror Environment and Prop Board 2.md>) [researched] — 149 in-game screenshots from 7 games, collected from each game's Fandom wiki. Rooms, corridors, maps and props from Roblox horror games: how lighting, fog, clutter and repetition sell dread on a Roblo
 - [Horror Environment and Prop Board](<Horror Environment and Prop Board.md>) [researched] — 149 in-game screenshots from 7 games, collected from each game's Fandom wiki. Rooms, corridors, maps and props from Roblox horror games: how lighting, fog, clutter and repetition sell dread on a Roblo
 - [Horror Roblox UI Board 2](<Horror Roblox UI Board 2.md>) [researched] — 209 in-game screenshots from 8 games, collected from each game's Fandom wiki. Low-contrast, diegetic and minimal HUDs: stamina and health bars, generator and objective prompts, lobbies, shops and deat
