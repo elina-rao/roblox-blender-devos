@@ -40,7 +40,7 @@ Run `scripts/check.sh` before every commit. Push one new branch and open one PR 
 - [x] 8 Token measurement and weakness list in `docs/reports/EVERYTHING_VAULT_REPORT.md`
 - [x] New notes registered; plugins built; vault tests pass
 - [x] 9 README; 10 name advice (in the report); `CHANGELOG.md`; final Opus review, all findings fixed
-- [ ] Secret and privacy scan, push `feat/everything-vault`, open PR, copy new notes to the Documents vault (add only)
+- [x] Secret and privacy scan, branch pushed, PR #9 open (not merged); 40 new and 17 unchanged notes copied to the Documents vault. `00 Home.md`, `AGENTS.md` and `Reference Workflows MOC.md` there differ and were left alone
 
 ## Unmerged work elsewhere (left alone)
 PR #4 synthesis, PR #5 vault updater, PR #6 Discord resource catalogue, PR #7 studio-build skill. The branch docs/pr8-exporter-verification has 1 pushed commit and no PR.
