@@ -5,6 +5,18 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+### Added
+- Coverage map of 81 Roblox feature areas, five guides for the gaps, and the thirteen empty coding and VFX notes written out, with their pure logic run by `scripts/check.sh`.
+- `roblox-template/src/shared/Kit/`: 15 modules for boats, sea, towing, helicopters, dispatch, casualties, fire and more, with unit tests and Studio checks.
+- Engine guides, rescue and FiveM notes, a Blender 5 changes note and a comparison of public packs.
+- `scripts/check_updates.py`: shows what is new in the official Roblox docs.
+- `scripts/install.py` and README steps for people who cannot use `/plugin`.
+- Installed skills map and vault inventory.
+
+### Changed
+- Vault search leaves out the two index files. On 16 test questions the right note is in the top three 12 times instead of 11, and a lookup reads about a third as many words as before this release.
+- `scripts/check.sh` runs its steps at the same time.
+
 ### Fixed
 - `blender/devos_asset.py` counts triangles and sizes after modifiers, as the exporters write them. A 12-triangle cube with a subdivision modifier used to pass and export 49,152 triangles. Assets that export with no triangles are now rejected.
 - `blender/devos_asset.py` rejects scenes whose Unit Scale is not 1, and the FBX export no longer applies it. A 4-stud cube at Unit Scale 0.01 used to pass and export at 0.04 studs. Set Unit Scale to 1 in files that now fail.

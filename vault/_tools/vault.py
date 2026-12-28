@@ -52,7 +52,8 @@ def search(root, query, limit=3):
     query_words = set(words(query))
     if not query_words:
         return []
-    docs = notes(root)
+    # The INDEX files list every note, so they match everything and bury the real answer.
+    docs = [d for d in notes(root) if d['title'] not in ('INDEX', 'INDEX_SLIM')]
     frequencies = Counter()
     indexed = []
     for doc in docs:

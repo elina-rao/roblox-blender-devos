@@ -1,4 +1,4 @@
-"""Measure vault search quality: 10 paraphrased questions, each with the note it should find.
+"""Measure vault search quality: 16 paraphrased questions, each with the note it should find.
 
 Run: python3 -I scripts/vault_search_eval.py [vault-root]
 Prints hit@1 and hit@3. Questions avoid the target note's exact title on purpose.
@@ -23,6 +23,12 @@ CASES = [
     ("police computer for calls and records", "MDT and Dispatch"),
     ("hide interiors the player is not in to save performance", "Client Zone Culling for Interiors and Cities"),
     ("game runs badly on cheap phones", "Mobile and Low-End Optimization"),
+    ("edit studio scripts in my own editor with git", "Script Sync and Rojo Syncback"),
+    ("slow moving part freezes physics asleep", "Physics Sleep and Adaptive Timestepping"),
+    ("verify signature of roblox webhook", "Open Cloud Apps and Webhooks"),
+    ("may I use a real brand or famous character in my game", "Licensed IP Copyright and Takedowns"),
+    ("boat floating on waves and towing another boat", "Boats Towing and Helicopters"),
+    ("coast guard rescue job roles", "Sea Rescue Service"),
 ]
 
 hit1 = hit3 = 0
