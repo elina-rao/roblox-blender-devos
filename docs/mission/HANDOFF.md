@@ -33,8 +33,10 @@ Run `scripts/check.sh` before every commit. Push one new branch and open one PR 
 - [x] 4 (most) Engine guides in `vault/18 Engine Guides/`; 5 rescue notes in `vault/12 Roleplay Systems/`; FiveM in `vault/19 FiveM/`.
 - [ ] 2 Coverage map note (`vault/00 Dashboards/`), with a status per area
 - [ ] 4 (rest) ten stub notes in `vault/08 Coding/`, three in `vault/07 VFX/`
-- [ ] 6 Update checker for official docs; Blender 5 changes note
-- [ ] 5 Installed skills map; 7 comparison of public packs (research is done, note not written)
+- [x] 6 Blender 5 changes note, FiveM 2026 note, Norwegian police fact corrected
+- [ ] 6 (rest) Update checker for official docs
+- [x] 7 Comparison of public packs, in `vault/10 Reference Workflows/`
+- [ ] 5 Installed skills map (157 personal skills plus plugins; read names and descriptions only)
 - [ ] 8 Token measurement before and after; weakness list
 - [ ] Register new notes in `vault/AGENTS.md`, `vault/00 Home.md`; run `python3 vault/_tools/build_plugins.py` and `test_vault.py`
 - [ ] 9 README; 10 name advice; `CHANGELOG.md` for this work
@@ -45,3 +47,16 @@ PR #4 synthesis, PR #5 vault updater, PR #6 Discord resource catalogue, PR #7 st
 
 ## Needs the owner
 FBX import test in Studio (uploads), voice radio listening test with two people, SLIM test in a published place, dragging the lever by hand.
+
+## Private working files (git-ignored `local/` in this worktree)
+- `a.txt` to `e.txt` + `install.py`: sources of the new notes. Editing a note directly is fine; running `install.py` again overwrites them.
+- `pages.txt`: 1,056 Creator Docs pages. `cov.py` + `terms.json`: counts API names in the vault. `bp.json`: official best practices.
+- `baseline.txt`: check output before this work.
+
+## Facts for the remaining work
+- Vault size before: 1,566 notes; `INDEX_SLIM.md` 31.8k words, `INDEX.md` 52.8k words (both inside `vault/11 LihFolk V2`). Search quality: `python3 -I scripts/vault_search_eval.py`; add cases for the new notes.
+- Stub notes should become short and useful: core rules, code, mistakes, test, and a link to the matching LihFolk note. Find it with `python3 vault/_tools/vault.py search "..."`.
+- Coverage areas: use the list in the task above, plus what `pages.txt` shows. COVERED needs a note with how-to and code; name the note.
+- Update checker idea: fetch `https://create.roblox.com/docs/llms.txt`, `https://create.roblox.com/docs/best-practices.json` and `https://create.roblox.com/docs/en-us/updates/<date>.md`, compare with a saved snapshot, and print new pages, new features and notes that use a deprecated API. Standard library only. Say how to run it in the README. PR #5 already updates the vault itself.
+- The Documents vault has generated duplicates (" 2.md", " 3.md") in `.plugins/` from iCloud. Report them, do not delete.
+- Studio testing: use a separate window with a file in the scratch folder. Never touch the owner's open place "Place2".
