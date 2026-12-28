@@ -26,6 +26,9 @@ local wetRock = Paint.newSlot(Enum.Material.Rock, Color3.fromRGB(70, 80, 85))
 Paint.repaint(Vector3.new(-200, 0, -200), Vector3.new(0, 24, 0), Enum.Material.Rock, wetRock)
 ```
 
+## The API
+`Terrain:SetMaterialSlot(slot, baseMaterial, variantName, tint)` sets a slot, `GetMaterialSlot(slot)` reads it and `ResetMaterialSlot(slot)` clears it. `newSlot` above wraps the first two.
+
 ## Common mistakes
 - Deleting a slot that is in use. That terrain turns bright purple until you repaint it.
 - Writing a slot that was never set. It errors.

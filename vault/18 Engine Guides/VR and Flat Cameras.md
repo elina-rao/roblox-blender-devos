@@ -37,6 +37,9 @@ camera.CFrame = CFrame.lookAt(centre + Vector3.yAxis * 500, centre, -Vector3.zAx
 
 It is a **Studio beta** (since 30 October 2026). Published games cannot use it yet, so keep a normal top-down camera as the real solution.
 
+## Fitting the screen
+`Camera.OrthographicMode` chooses which side `OrthographicSize` fixes (`Vertical`, `Horizontal`, `Diagonal`, `MaxAxis`), and `Camera.ViewStretch` stretches the other axis. Use `MaxAxis` for a map that must fit phones in both orientations. Part of the same beta; **not run here**.
+
 ## Common mistakes
 - Zooming an orthographic camera by moving it. Change `OrthographicSize`.
 - Placing it so close that the near plane cuts the roof off.

@@ -34,5 +34,10 @@ What the Roblox engine can do now and the older notes miss. Each guide says when
 | [[Wind Weather and Vehicle Constraints]] | researched | One wind value should move everything: grass, clouds, smoke, flags, waves and boats. |
 | [[Generated Models in the Game]] | researched | `GenerationService:GenerateModelAsync` makes a textured model from a text prompt, in Studio or while players play. |
 | [[Blender 5 Changes for Roblox Work]] | researched | What changed in Blender 5 that breaks scripts or changes an export to Roblox. |
+| [[Script Sync and Rojo Syncback]] | researched | Get Studio code onto disk, safely. |
+| [[Physics Sleep and Adaptive Timestepping]] | researched | Why slow things freeze, and how to make physics cheaper. |
+| [[Makeup Avatar Backgrounds and Avatar Setup]] | researched | Specs and steps for three avatar tools. |
+| [[Licensed IP Copyright and Takedowns]] | researched | What you may use, and how to license it. |
+| [[Open Cloud Apps and Webhooks]] | researched | API keys, OAuth and signed webhooks. |
 
 Links: [[00 Home]]

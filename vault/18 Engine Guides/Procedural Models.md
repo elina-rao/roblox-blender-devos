@@ -34,6 +34,9 @@ return Fence
 
 A full example, a floating dock with planks, pontoons and fenders, is in `roblox-template/src/shared/Kit/DockGenerator.luau`.
 
+## Generate now
+`model:ForceGeneration()` runs a pending rebuild immediately and returns a boolean. Use it in tools and tests; in a game let the engine schedule it. **Not run here.**
+
 ## Common mistakes
 - No lower limit on a gap or count. A gap of 0 freezes Studio.
 - Random numbers without a fixed seed, so the model changes on every edit.
