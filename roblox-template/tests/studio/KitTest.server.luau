@@ -231,6 +231,76 @@ groups.rest = function()
 	check("sign text refuses junk", Sign.submit(player, 5, 24) == nil, "number refused")
 end
 
+groups.more = function()
+	-- Radio: wiring only. Nobody can hear a test, so sound quality needs two people with voice chat.
+	local player = Players:GetPlayers()[1] or Players.PlayerAdded:Wait()
+	local radio = (require(Kit.VoiceRadio) :: any).new()
+	radio:join(player, "sea-1")
+	local box = radio.box[player]
+	local output = box:FindFirstChildOfClass("AudioDeviceOutput")
+	check(
+		"radio output is private",
+		output.Player == player and output:FindFirstChildOfClass("Wire").Connected,
+		"wired"
+	)
+	check("radio alone reaches nobody", radio:startTalking(player) == 0, "0 listeners")
+	radio:leave(player)
+	check("radio cleans up", box.Parent == nil and radio.member[player] == nil, "gone")
+
+	-- Pathfinding link: an NPC crosses a gap that walking cannot
+	local function slab(x: number): (Part, Attachment)
+		local p = block(Vector3.new(30, 2, 30), Vector3.new(x, 40, -600))
+		p.Anchored = true
+		local a = Instance.new("Attachment")
+		a.Position = Vector3.new(if x < 0 then 12 else -12, 1, 0)
+		a.Parent = p
+		return p, a
+	end
+	local _, a = slab(-40)
+	local _, b = slab(40)
+	local link = Instance.new("PathfindingLink")
+	link.Attachment0, link.Attachment1, link.Label, link.IsBidirectional = a, b, "Ferry", true
+	link.Parent = workspace
+	task.wait(1.5) -- the navigation mesh needs a moment
+	local path = game:GetService("PathfindingService"):CreatePath({ Costs = { Ferry = 2 } })
+	path:ComputeAsync(Vector3.new(-50, 42, -600), Vector3.new(50, 42, -600))
+	local used = false
+	for _, w in path:GetWaypoints() do
+		used = used or w.Label == "Ferry"
+	end
+	check("path uses the ferry link", path.Status == Enum.PathStatus.Success and used, path.Status.Name)
+
+	-- Style sheet: one token drives many labels
+	local tokens, sheet = Instance.new("StyleSheet"), Instance.new("StyleSheet")
+	tokens:SetAttribute("Accent", Color3.fromRGB(255, 140, 0))
+	local derive = Instance.new("StyleDerive")
+	derive.StyleSheet, derive.Parent = tokens, sheet
+	local rule = Instance.new("StyleRule")
+	rule.Selector = "TextLabel.Alert"
+	rule:SetProperty("TextColor3", "$Accent")
+	rule.Parent = sheet
+	check(
+		"style rule accepts a token",
+		rule:GetProperty("TextColor3") == "$Accent" and rule.SelectorError == "",
+		rule.Selector
+	)
+
+	-- R15 joints after the avatar joint upgrade
+	local character = player.Character or player.CharacterAdded:Wait()
+	task.wait(1)
+	local kinds = {}
+	for _, d in character:GetDescendants() do
+		if d:IsA("AnimationConstraint") or d:IsA("Motor6D") then
+			kinds[d.ClassName] = (kinds[d.ClassName] or 0) + 1
+		end
+	end
+	check(
+		"joints found by class",
+		next(kinds) ~= nil,
+		`AnimationConstraint {kinds.AnimationConstraint or 0}, Motor6D {kinds.Motor6D or 0}`
+	)
+end
+
 local waiting = 0
 for name, group in groups do
 	waiting += 1

@@ -1,0 +1,47 @@
+# HANDOFF: everything vault
+
+Resume here after a restart. Branch `feat/everything-vault`, worktree `~/Developer/roblox-blender-devos-everything`, cut from `fix/exporter-improvements` (18 commits not on GitHub before this).
+
+## Task
+Make this the best all-in-one vault for Roblox Studio, Blender and FiveM, for any game. Main project now: a Norwegian rescue game on Roblox.
+
+## Requirements (spec)
+1. Finish the exporter branch; list unmerged branches; complete `CHANGELOG.md`.
+2. Coverage map of every Roblox feature area from Creator Docs: COVERED / WEAK / MISSING, then fix WEAK and MISSING. Each area: when, how, code or steps, mistakes, how to test.
+3. Rescue and roleplay: police, fire, ambulance, dispatch/MDT, sea rescue. Own names and designs only.
+4. Check official Roblox, Blender and FiveM updates; date them; add an easy way to refresh later.
+5. Inventory the vault and all installed skills; own notes with links, no copied packs.
+6. Reuse past Discord research. No Discord automation. End with a short list of servers and channels.
+7. Compare public vaults and skill packs: ADOPT / ADAPT / WATCH / SKIP.
+8. Test in Studio and Blender; label the untested; list weaknesses; measure tokens before and after.
+9. Rewrite README with install steps that work without `/plugin`, plus a paste-in prompt.
+10. Recommend name and structure. Do not rename.
+
+## Rules
+Run `scripts/check.sh` before every commit. Push one new branch and open one PR (approved). Never merge, force push, delete branches or files outside the repo, install tools or send messages. No private names, no copied packs, no code run from downloads.
+
+## Decisions
+- Work continues on top of the exporter branch, so its commits ship in the same PR. The four open PRs (#4 to #7) are left alone and are not merged in here.
+- PR #5 already has a vault updater, so this work adds a freshness check for the official docs instead of a second updater.
+- Imported notes in `vault/11 LihFolk V2` stay unchanged. New notes sit beside them and say what is newer.
+
+## Progress
+- [x] Baseline: `scripts/check.sh` passed 2026-12-28 on `a097c8b`; vault 1,566 notes, 0 errors.
+- [x] 1 Exporter branch: self-test passes; `CHANGELOG.md` covers its commits. Not done: importing the new FBX in Studio (Studio uploads assets on import, needs a yes).
+- [x] Code: 15 modules in `roblox-template/src/shared/Kit/`. Pure ones in `tests/Kit.spec.luau`; 23 Studio checks in `tests/studio/KitTest.server.luau` (build `kit-test.project.json`, press Play, about 25 s). All passed 2026-12-28, Studio 0.751.
+- [x] `check.sh` runs its steps at the same time (about 6 s) and still fails when one step fails (tested).
+- [x] 4 (most) Engine guides in `vault/18 Engine Guides/`; 5 rescue notes in `vault/12 Roleplay Systems/`; FiveM in `vault/19 FiveM/`.
+- [ ] 2 Coverage map note (`vault/00 Dashboards/`), with a status per area
+- [ ] 4 (rest) ten stub notes in `vault/08 Coding/`, three in `vault/07 VFX/`
+- [ ] 6 Update checker for official docs; Blender 5 changes note
+- [ ] 5 Installed skills map; 7 comparison of public packs (research is done, note not written)
+- [ ] 8 Token measurement before and after; weakness list
+- [ ] Register new notes in `vault/AGENTS.md`, `vault/00 Home.md`; run `python3 vault/_tools/build_plugins.py` and `test_vault.py`
+- [ ] 9 README; 10 name advice; `CHANGELOG.md` for this work
+- [ ] Secret and privacy scan, push `feat/everything-vault`, open PR, copy new notes to the Documents vault (add only)
+
+## Unmerged work elsewhere (left alone)
+PR #4 synthesis, PR #5 vault updater, PR #6 Discord resource catalogue, PR #7 studio-build skill. The branch docs/pr8-exporter-verification has 1 pushed commit and no PR.
+
+## Needs the owner
+FBX import test in Studio (uploads), voice radio listening test with two people, SLIM test in a published place, dragging the lever by hand.

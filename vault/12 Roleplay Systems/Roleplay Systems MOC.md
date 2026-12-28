@@ -8,7 +8,7 @@ cssclasses: [filhao-moc]
 
 # Roleplay Systems MOC
 
-Design and engineering guidance for serious Roblox roleplay (RP) games: emergency services, city life and administration. These notes are **original design guidance** that connects the vault's existing engineering notes to RP use. None of the designs here have been built or tested in Studio yet (`status: untested`); treat them as a starting brief, not as proven results.
+Design and engineering guidance for serious Roblox roleplay (RP) games: emergency services, city life and administration. These notes are **original design guidance** that connects the vault's existing engineering notes to RP use. The dispatch, patient, fire, search and boat modules are tested (see each note); the rest is a starting brief, not a proven result.
 
 > [!planned] How to use this map
 > Pick the system, read its note, follow the linked engineering notes for the safe implementation, then record the build in a project note from the *RP System* template.
@@ -20,6 +20,9 @@ Design and engineering guidance for serious Roblox roleplay (RP) games: emergenc
 | Police: duty, arrests, evidence, wanted levels | [[Police Systems]] |
 | EMS and fire: triage, revive, incidents | [[EMS and Fire Systems]] |
 | MDT and dispatch: calls, units, records | [[MDT and Dispatch]] |
+| Sea rescue: service, fleet, missions | [[Sea Rescue Service]] |
+| Searching for people at sea | [[Search and Rescue at Sea]] |
+| Emergency numbers, who leads, radio words | [[Emergency Calls and Radio in Norway]] |
 
 ## City life
 
@@ -36,6 +39,7 @@ Design and engineering guidance for serious Roblox roleplay (RP) games: emergenc
 |---|---|
 | Ranks, permissions, admin tools, audit logs | [[Permissions and Administration for RP]] |
 | Norwegian RP: language, services, vehicles, law | [[Norwegian RP Considerations]] |
+| Wind names, sea, light, weather plan | [[Norwegian Weather Sea and Seasons]] |
 
 ## Engineering notes RP depends on
 

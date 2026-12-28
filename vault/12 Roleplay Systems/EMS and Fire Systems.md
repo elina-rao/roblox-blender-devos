@@ -1,13 +1,13 @@
 ---
 title: EMS and Fire Systems
-date: 2026-12-13
+date: 2026-12-28
 tags: [roleplay, ems, fire, design]
-status: untested
+status: verified
 ---
 
 # EMS and Fire Systems
 
-Original design guidance for medical and fire services. Untested; not built in Studio.
+Original design guidance for medical and fire services. The patient and fire logic is tested code; the rest is not built.
 
 ## EMS (ambulance and paramedics)
 
@@ -22,6 +22,36 @@ Original design guidance for medical and fire services. Untested; not built in S
 - **Fire simulation:** use a small number of fire zones with a health value that hoses reduce, not per-part physics. Effects cost performance; budget them with [[VFX Performance Budgets and Culling]].
 - **Rescue:** trapped-NPC or trapped-player states with a carry/escort action, same state-machine pattern as police cuffing ([[Police Systems]]).
 - **Equipment:** truck, hose, extinguisher, ladder as tools through [[Tools and Inventory Systems]].
+
+## Working code
+
+`Casualty.luau` and `Fire.luau` in `roblox-template/src/shared/Kit/`. Both run on the server.
+
+```lua
+local patient = Casualty.new(2) -- bleeding 0 to 3
+Casualty.tick(patient, dt, { inWater = false, waterTemperature = 8, suit = false })
+sendToMedic(Casualty.symptoms(patient)) -- "heavy bleeding", never the numbers
+Casualty.treat(patient, "bandage", secondsHeldOnServer)
+```
+
+A medic must find the right order: open the airway, stop the bleeding, 20 seconds of CPR, then the shock. This is game balance, not medical advice.
+
+```lua
+local grid = Fire.new(12, 8, 60) -- one cell is about one room corner
+Fire.ignite(grid, 3, 4)
+Fire.tick(grid, 0.25, { x = 0.5, y = 0 }) -- four times a second, with wind
+Fire.water(grid, 3, 4, litres)
+```
+
+Draw a flame only where a cell burns, and size it by `heat`. Rooms need water for a while: one splash cools but does not put it out.
+
+**Tested 2026-12-28** (`luau tests/Kit.spec.luau`): bleeding, cooling, wrong and right treatment order, spread with wind, water, a fire that burns out. Balance needs play tests.
+
+## Common mistakes
+
+- Trusting the client for how long a treatment was held.
+- Fire that spreads faster than the first engine can arrive.
+- A red cross on white. It is protected by law; use your own symbol.
 
 ## Shared engineering
 
