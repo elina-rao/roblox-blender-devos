@@ -159,6 +159,8 @@ def test(app: str, tmp: pathlib.Path) -> None:
         (game / ".codex").mkdir()
         (game / ".codex/config.toml").write_text(f"[shell_environment_policy]\nset = {{ DEVOS_MY_NOTES = {json.dumps(notes.as_posix())} }}\n", encoding="utf-8")
         args = ["exec", "--skip-git-repo-check", "--ephemeral", "--dangerously-bypass-hook-trust", "-s", "read-only", "hi"]
+        if os.name == "nt" and os.environ.get("CI"):  # throwaway machine without Codex's Windows sandbox: nobody is there to approve the command
+            args[args.index("-s"):args.index("-s") + 2] = ["--dangerously-bypass-approvals-and-sandbox"]
     python = "python3" if os.name != "nt" else "python"
     model.command = f'{python} -I "{tool.as_posix()}" search "session lock" -k 2'
     out = run(*args).stdout
