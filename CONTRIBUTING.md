@@ -11,7 +11,7 @@ This is an independent project with one maintainer. Issues and pull requests are
 
 1. Fork and create a branch.
 2. Make one logical change.
-3. Run `scripts/check.sh`. Steps that need Blender or luau-lsp print SKIPPED if the tool is missing; say so in your pull request.
+3. Run `scripts/check.sh` (macOS, Linux or Git Bash). Steps that need Blender or luau-lsp print SKIPPED if the tool is missing; say so in your pull request.
 4. Update the docs that mention what you changed, and add a line under `[Unreleased]` in `CHANGELOG.md`.
 5. Open a pull request using the template.
 

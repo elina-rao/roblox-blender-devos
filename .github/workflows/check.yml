@@ -39,8 +39,67 @@ jobs:
           status=0
           git grep -nIE -e '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,})' -- . ':!scripts/check.sh' ':!.github/workflows/check.yml' || status=$?
           [ "$status" -eq 1 ]
+  apps:
+    # The README's install, update and own-notes steps in the real programs. No login and no model: see the script.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the test updates from the tag v1.0.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm install -g @anthropic-ai/claude-code @openai/codex
+      - name: Claude Code
+        if: always()
+        run: python -I scripts/test_portability.py claude
+      - name: Codex
+        if: always()
+        run: python -I scripts/test_portability.py codex
+      - name: Session-start hint in PowerShell (Claude Code without Git Bash)
+        if: always() && runner.os == 'Windows'
+        shell: powershell
+        run: if (-not ((cat "$PWD/hooks/session-start.md") -match 'Roblox Dev OS')) { exit 1 }
+  template:
+    # The game template's own tools, installed the way the README says.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rokit 1.2.0
+        shell: bash
+        run: |
+          curl -fsSLo rokit.zip https://github.com/rojo-rbx/rokit/releases/download/v1.2.0/rokit-1.2.0-windows-x86_64.zip
+          echo "f9ba1704014ff67d51e8005f605955c7c26d2429a5312a9419dc477fc310e96d  rokit.zip" | sha256sum -c
+          7z x -y -bso0 -orokit-bin rokit.zip && rokit-bin/rokit.exe self-install
+          cygpath -w "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+      - name: rokit install, format, lint, build
+        shell: pwsh
+        working-directory: roblox-template
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          # Without a token GitHub sometimes refuses the downloads (403). The checks are skipped because they expect a personal token.
+          rokit authenticate github --token $env:GITHUB_TOKEN --skip-parse --skip-verify
+          rokit install --no-trust-check
+          stylua --check src tests
+          selene src
+          rojo build -o "$env:RUNNER_TEMP/check.rbxl"
+      - name: Luau tests
+        shell: bash
+        run: |
+          curl -fsSLo luau.zip https://github.com/luau-lang/luau/releases/download/0.751/luau-windows.zip
+          echo "07381c4c45006cbf4e26082729163ad89a7dea41430430c5dbb1322ab99e1752  luau.zip" | sha256sum -c
+          7z x -y -bso0 -oluau-bin luau.zip
+          (cd roblox-template && ../luau-bin/luau.exe tests/Guard.spec.luau && ../luau-bin/luau.exe tests/Kit.spec.luau)
+          cd docs/examples/fivem-treat && cat world.luau server.lua checks.luau > treat.luau && ../../../luau-bin/luau.exe treat.luau
   updater:
-    # The vault updater runs on users' own machines: test it where they are.
+    # The vault tools and the installer run on users' own machines: test them where they are.
     strategy:
       fail-fast: false
       matrix:
@@ -52,5 +111,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Updater tests
-        run: python -I -m unittest discover -s vault/_tools -p test_update.py -v
+      - name: Vault tool and updater tests
+        run: python -I -m unittest discover -s vault/_tools -p 'test_*.py' -v
+      - name: Vault check
+        run: python -I vault/_tools/vault.py check
+      - name: Installer tests
+        run: python -B scripts/test_install.py

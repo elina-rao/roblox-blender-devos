@@ -1,15 +1,23 @@
 # roblox-coding note index
 
+- [Automatic Checks and Publishing](<Automatic Checks and Publishing.md>) [untested] — Let a computer run the checks on every change, and upload the place with one command.
+- [Behavior Trees for NPCs](<Behavior Trees for NPCs.md>) [untested] — A behavior tree decides what an NPC does now. The most important thing is at the top, and it can interrupt whatever is running below it.
 - [Code Performance and Optimization](<Code Performance and Optimization.md>) [untested] — Measure, fix the biggest cost, measure again. Most lag is rendering, physics or replication, not Luau.
-- [Coding MOC](<Coding MOC.md>) [researched] — Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Ten notes remain stubs; none of this
+- [Coding MOC](<Coding MOC.md>) [researched] — Code architecture and genre systems. `verified` means the code was run where the note says so, `untested` that it has not run in a live place, `researched` that it was written from sources. More examp
 - [Coding References](<Coding References.md>) [researched] — Start with the owning Roblox documentation and distinguish API research from working code. The sources below were opened during this batch on 2026-11-02. This is a curated reading route, not a library
 - [Combat Systems](<Combat Systems.md>) [untested] — The client shows the attack at once; the server decides if it hit. Timing, range and state are server facts.
 - [Data Saving and Player Profiles](<Data Saving and Player Profiles.md>) [researched] — Persistent profiles need explicit ownership, failure handling and recovery. This note summarizes official documentation checked on 2026-11-02 and proposes acceptance tests; no profile module was insta
 - [Fishing Systems](<Fishing Systems.md>) [untested] — Cast, wait, bite, reel. The server rolls the fish and the timings; the client only shows them and sends input.
+- [Luau Types in Practice](<Luau Types in Practice.md>) [verified] — Types find mistakes before the game runs. Start every file with `--!strict` and describe your data once, at the edge.
 - [Networking and Remotes](<Networking and Remotes.md>) [researched] — Design each remote as a small, documented request across a trust boundary. The transport choice does not establish permission to change game state. Reviewed against official documentation on 2026-11-0
 - [Open Source Libraries](<Open Source Libraries.md>) [untested] — Libraries worth knowing, with their licences. Licences were read from the GitHub API on 28 October 2026 (from the imported licence note); check the repository again before you ship.
+- [Packing State into Buffers](<Packing State into Buffers.md>) [verified] — A buffer is a block of raw bytes. Use one when the same small numbers go out many times a second: NPC positions, vehicles, map blips.
+- [Parallel Luau With Actors](<Parallel Luau With Actors.md>) [verified] — Actors let scripts run on several processor cores at once. It helps for heavy maths and many raycasts. For light work it is slower than one plain script.
 - [Pet Egg and Gacha Systems](<Pet Egg and Gacha Systems.md>) [untested] — The server rolls from a weighted table, takes the price and gives the item in one step. Paid random items have policy rules.
+- [Procedural Floor Plans](<Procedural Floor Plans.md>) [verified] — Splits a floor into rooms with doors from a seed. The same seed always gives the same floor.
 - [Project Architecture and Frameworks](<Project Architecture and Frameworks.md>) [untested] — One obvious home for every script, one server entry point and one client entry point. You do not need a framework to get that.
+- [React-Lua and Fusion](<React-Lua and Fusion.md>) [verified] — Two libraries where you describe the UI from the data, and they keep the screen up to date. Both work. Neither is needed for a small game.
+- [Reading the MicroProfiler](<Reading the MicroProfiler.md>) [researched] — The MicroProfiler shows what every frame spent its time on. Use it before you change anything for speed.
 - [Round-Based and Horror Systems](<Round-Based and Horror Systems.md>) [untested] — A server loop moves the match through intermission, round and results. Roles are picked on the server and told only to who should know.
 - [Security and Anti-Exploit](<Security and Anti-Exploit.md>) [researched] — Treat client messages as requests for server-owned decisions. Validate before mutating shared state or relaying an effect. This note is researched guidance reviewed 2026-11-02; it is not a tested anti
 - [Steal and Base Systems](<Steal and Base Systems.md>) [untested] — Plots, items that earn money, and carrying another player's item home. Ownership changes only on the server, in one place.

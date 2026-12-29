@@ -5,6 +5,29 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+### Added
+- `blender/reference_match.py` measures an object in a photo and compares your Blender model with it from the same viewpoint. Example with a real photo: `docs/examples/phone-box/`.
+- `python3 _tools/update.py plugins` gets the 10 Obsidian plugins and the theme from their official releases. Tested in Obsidian 1.15.1 on macOS.
+- Codex steps for updating the plugin and for searching your own notes; `scripts/install.py --codex`; `AGENTS.md` for Codex.
+- `scripts/test_portability.py`: runs the README's install, update and own-notes steps in the real Claude Code and Codex programs, without a login. It runs on Windows and Linux for every pull request.
+- Eight coding notes with run code where it says so: types, buffers, Parallel Luau, behavior trees, floor plans, React-Lua and Fusion, the MicroProfiler, and automatic checks and publishing.
+- Kit modules `Pack`, `Behavior` and `Rooms`; a Parallel Luau speed test; the same shop button in React-Lua and Fusion (`roblox-template/examples/ui/`).
+- `roblox-template/scripts/publish_place.py`: uploads a place with Open Cloud. Tested against a local stand-in, not against Roblox.
+- README: what to do when the plugin download takes longer than Claude Code's two minutes.
+- A small FiveM resource with one safe server event and a test that runs without a server (`docs/examples/fivem-treat/`).
+- The last nine game profiles are written, with sources and fresh numbers: Tower Defense Simulator, Forsaken, Dandy's World, Break and Steal an Egg, DONT SPLASH, Throw Food For Animals, 99 Nights in the Forest, Blade Ball and Jujutsu Shenanigans.
+- FiveM guide to saving, loops and menus, with a money bug that a common query causes.
+- Sixteen more public projects compared: licence, use and reason.
+- The skills map says where to start when several skills do the same job, and lists the 55 `rbx-*` checkers.
+
+### Fixed
+- Seven notes called DONT SPLASH a runner. It is a co-op horror game about noise.
+- The session-start hint did not work in Codex on Windows, which has no `cat`.
+- Three skill descriptions were not valid YAML. Claude Code and Codex accepted them, stricter tools would not.
+- The coding map showed ten written notes as empty stubs.
+- The vault's setup page named skills that are not in the download.
+- Skills and README no longer assume macOS or Claude Code.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

@@ -13,7 +13,7 @@ Primary focus: roleplay. Also: buildings and interiors, Blender, Luau engineerin
 
 Skills (in `.claude/skills/`): `roleplay-systems`, `building-design`, `luau-engineering`, `blender-roblox`, `vault-research`; research: `community-research`, `resource-inspection`, `knowledge-synthesis`.
 Never read the whole vault or every doc. Search first (`vault-research`), then read single sections.
-Vague or vibe-only ask ("make it feel like X")? Turn it into a brief first with the global `/4ghouls-prompter quick`.
+Vague or vibe-only ask ("make it feel like X")? Turn it into a short brief first: goal, must-haves, limits, how to check it (`/4ghouls-prompter quick` if you have that skill).
 
 ## Work order when a task needs several skills
 

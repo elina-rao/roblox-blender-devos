@@ -5,3 +5,5 @@
 roblox.yml
 roblox.yml.lock
 .DS_Store
+# Wally downloads (run `wally install`)
+Packages/

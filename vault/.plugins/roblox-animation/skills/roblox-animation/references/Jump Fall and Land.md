@@ -7,7 +7,7 @@ status: researched
 
 # Jump Fall and Land
 
-Vertical movement is where weight reads best. A jump needs anticipation, launch and apex; a fall is a loop; a landing is a short squash that recovers into idle or run. Obby-style games like [[Dont Splash]] and runners depend on responsive jump feel, so keep clips short.
+Vertical movement is where weight reads best. A jump needs anticipation, launch and apex; a fall is a loop; a landing is a short squash that recovers into idle or run. Obbies, runners and platform games like [[Dont Splash]] depend on responsive jump feel, so keep clips short.
 
 ## Jump
 - Anticipation: 2-4 frame crouch (squash). For responsiveness, many games skip long anticipation and start the clip at the launch pose.

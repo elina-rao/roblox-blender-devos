@@ -7,7 +7,10 @@ status: untested
 
 # Final Reference Comparison
 
-Stage 14 of [[Reference-to-Roblox Workflow]]: judge the finished build against the reference. Untested method.
+Stage 14 of [[Reference-to-Roblox Workflow]]: judge the finished build against the reference. The scoring table below is an untested method. The outline check has been run on one photo of a phone box, in Blender only.
+
+> [!tip] Blender model? Compare before you export
+> `blender/reference_match.py` in the Dev OS repository finds the photo's camera, renders your model from the same viewpoint and shows what is missing (red) or too much (blue). Example with numbers: <https://github.com/elina-rao/roblox-blender-devos/tree/main/docs/examples/phone-box>.
 
 ## Procedure
 

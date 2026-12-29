@@ -24,7 +24,13 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
     assert "second" in edited.with_name("SKILL.md.backup2").read_text(encoding="utf-8") and extra.exists()
     assert not (target / "luau-engineering").exists()
     assert (target / "vault-research/SKILL.md").read_text() == "mine"
-for bad in (["--help"], ["--dry-run"], ["--target"], ["--targ", "x"]):
+with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+    real, pathlib.Path.home = pathlib.Path.home, classmethod(lambda cls: cls(tmp))
+    assert install.main(["--codex"]) == 0 and install.main([]) == 0
+    pathlib.Path.home = real
+    for folder in (".agents/skills", ".claude/skills"):
+        assert "**Dev OS root for this installation:" in (pathlib.Path(tmp) / folder / "vault-research/SKILL.md").read_text(encoding="utf-8")
+for bad in (["--codex", "--target", "x"], ["--help"], ["--dry-run"], ["--target"], ["--targ", "x"]):
     try:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             install.main(bad)

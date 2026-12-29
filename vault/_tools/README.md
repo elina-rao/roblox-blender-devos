@@ -13,7 +13,7 @@ python _tools/vault.py check
 python -m unittest discover -s _tools -p test_vault.py
 ```
 
-`update.py` updates a vault installed from a release zip to a newer release and keeps your own notes, edits and Obsidian settings: `python3 _tools/update.py check`, then `plan`, then `apply` (backup first; `rollback` undoes it). It is the only tool here that uses the network: GitHub's release list and the release zip, checked against its SHA-256. Guide: `docs/workflows/UPDATING_YOUR_VAULT.md` in the Dev OS repository. Tests: `python -m unittest discover -s _tools -p test_update.py`.
+`update.py` updates a vault installed from a release zip to a newer release and keeps your own notes, edits and Obsidian settings: `python3 _tools/update.py check`, then `plan`, then `apply` (backup first; `rollback` undoes it). `python3 _tools/update.py plugins` gets the Obsidian plugins and theme from their authors' GitHub releases. It is the only tool here that uses the network: GitHub's release lists, the release zip (checked against its SHA-256) and those plugin files (checked when the release has a checksum). Guide: `docs/workflows/UPDATING_YOUR_VAULT.md` in the Dev OS repository. Tests: `python -m unittest discover -s _tools -p test_update.py`.
 
 Search weights titles, headings, tags and body terms and returns short summaries, paths, headings and the existing status. A highly ranked stub is still a stub. Ranking is a simple lexical heuristic; no retrieval benchmark or token savings are claimed. Supply alternate terms when a query has no match. Section reading uses an exact title or vault-relative path and exact heading; ambiguous titles are rejected.
 

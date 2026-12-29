@@ -67,7 +67,7 @@ Signature: huge and titanic pet reveals, 42 pets with unique aura effects in one
 Signature: bobber splash, tension line, rare-fish reveal glows. Likely: same family as [[Fisch]] (unverified).
 
 ### 15. [[Dont Splash]]
-Signature: water splash and fail feedback in a runner; short and punchy. Likely: splash burst emitter with droplet particles and a short ripple ring (unverified).
+Signature: the water splash. In this co-op horror game a splash is a noise that calls the monster, so it must read clearly. Likely: splash burst emitter with droplet particles and a short ripple ring (unverified).
 
 ### 16. [[Jujutsu Shenanigans]]
 Signature: Gojo-style Lapse Blue and Reversal Red, Black Flash hits, Sukuna/Yuji-vessel combos with Divergent Fist. Guides say a successful Black Flash shows a large effect with the move's name, while a miss can fly back and knock you away; blue and red orbs are the hallmark. Likely: Neon sphere meshes with pulsing size, sub-emitters for sparks, black-and-red lightning Beams and Trails for Black Flash, plus a brief screen darken and hit-stop. Details in [[Combat and Ability VFX]].

@@ -40,37 +40,36 @@ How the Filhao Roblox Development OS is put together. Written 2026-12-13 after t
 |---|---|
 | Theme | Minimal, dark base, Filhao palette from the snippet |
 | CSS snippet | `filhao-dev-os` (enable per note with `cssclasses`: `filhao-home`, `filhao-moc`, `filhao-dashboard`) |
-| Community plugins | Dataview, Templater, QuickAdd, Style Settings, Homepage, Omnisearch, Tasks, Kanban |
+| Community plugins | Dataview, Templater, QuickAdd, Style Settings, Homepage, Omnisearch, Tasks, Kanban, 3D Graph, Graph Insight |
 | Homepage | `00 Home` |
 | Templates | core Templates = `_Templates`; Templater = `_Templates/Dev OS` |
 | Daily notes | `14 Projects/Daily Logs`, template `Daily Dev Log` |
 | Hotkeys | Alt+T insert template · Alt+Ctrl+N new from template · Alt+Ctrl+H homepage · Alt+Ctrl+O Omnisearch |
 | Graph | LihFolk and templates hidden by filter, colour per area |
 
-*Manual:* turn off **Restricted mode** (Settings → Community plugins → Turn on community plugins) and restart Obsidian once so the plugins load. In Style Settings, review the Minimal options if you want a different accent.
+*Get the plugins:* close Obsidian and run `python3 _tools/update.py plugins` in the vault folder (on Windows, `py` instead of `python3`). It downloads the plugins and the theme from their authors' official GitHub releases, and never replaces one you have. Then open the vault and choose **Trust author and enable plugins**.
+
+*By hand:* turn off **Restricted mode** (Settings → Community plugins → Turn on community plugins) and restart Obsidian once so the plugins load. In Style Settings, review the Minimal options if you want a different accent.
 
 **Property conventions** (used by dashboards): `type` (project, task, bug, asset, luau-system, rp-system, building-reference, test-report, research, architecture-spec), `state`, `asset_status` (planned, generated, tested), `project`. Knowledge notes keep `status` (researched, untested, verified, stub) as defined in [[AGENTS]].
 
-## Claude Code skills (in `.claude/skills/`)
+## Agent skills
+
+The skills for Claude Code and Codex are not inside this vault. They come with the `roblox-devos` plugin; its README has the install steps: <https://github.com/elina-rao/roblox-blender-devos>.
 
 | Skill | Use for |
 |---|---|
-| `filhao-architecture-builder` | designing buildings and structures from a brief |
-| `filhao-reference-to-roblox` | the 14-stage photo-to-Roblox workflow |
-| `filhao-rp-developer` | RP systems (police, EMS, MDT, jobs, housing) |
-| `filhao-luau-engineer` | structure and implementation of Luau systems |
-| `filhao-security-auditor` | exploit and security review |
-| `filhao-ui-designer` | Roblox UI and UX |
-| `filhao-environment-designer` | 3D environments, materials, lighting, terrain |
-| `filhao-performance-auditor` | measured performance review |
-| `filhao-qa-tester` | test plans, bug reports, release gates |
-
-They delegate implementation details to the LihFolk plugin skills (for example `lihfolk:roblox-secure-remotes`) rather than duplicating them.
+| `vault-research` | searching these notes, and your own |
+| `building-design` | buildings and interiors, also from photos and floor plans |
+| `roleplay-systems` | RP systems (police, EMS, MDT, jobs, housing) |
+| `luau-engineering` | structure, security and performance of Luau code |
+| `blender-roblox` | models: build, check, export |
+| `community-research`, `resource-inspection`, `knowledge-synthesis` | research, and checking downloads |
 
 ## Maintenance
 
-- After adding notes under folders covered by plugin globs, regenerate with `python _tools/build_plugins.py` (requires Python; not installed on this PC when this was written). New folders 00 and 12-15 are outside the globs.
-- Back up before bulk changes. The setup backup is in `Documents\Filhao-Backups\`.
-- LihFolk licence: free to use in games; do not re-upload, resell or repackage the vault, plugin or assets.
+- After adding notes under folders covered by plugin globs, regenerate with `python _tools/build_plugins.py`. New folders 00 and 12-15 are outside the globs.
+- Back up before bulk changes.
+- LihFolk licence: the notes here are CC BY 4.0 (`11 LihFolk V2/LICENSE.md`); give credit when you share them. The author's README asks people not to re-upload the notes into another vault. The separate asset pack may not be redistributed.
 
 Links: [[00 Home]] · [[Getting Started]]

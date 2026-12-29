@@ -110,7 +110,7 @@ Dress To Impress: theme, 360 seconds to build an outfit, catwalk, star ratings, 
 Wave -> place/upgrade towers -> earn cash -> survive -> reward -> unlock towers -> harder mode
 ```
 
-### Runner/obby ([[Dont Splash]])
+### Runner/obby
 
 Short attempts with instant restart, escalating difficulty, cosmetic or speed rewards.
 

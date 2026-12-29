@@ -1,6 +1,6 @@
 # Roblox × Blender Development OS
 
-A toolkit for building **realistic Roblox roleplay games** with an AI coding agent such as [Claude Code](https://claude.com/claude-code). It includes:
+A toolkit for building **realistic Roblox roleplay games** with an AI coding agent: [Claude Code](https://claude.com/claude-code) or Codex, on macOS or Windows. It includes:
 
 - **Instructions and skills** that tell the agent how to work: server-authoritative code, real-world scale, and every claim marked with how sure it is.
 - **Standards** for buildings and interiors (door, ceiling, stair and corridor sizes in studs), tested in Studio.
@@ -18,7 +18,7 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 2. [The vault](#2-the-vault)
 3. [Quick start](#3-quick-start)
    - [Keep it up to date](#keep-it-up-to-date)
-   - [Keep your own work safe](#keep-your-own-work-safe), and let Claude read your own notes
+   - [Keep your own work safe](#keep-your-own-work-safe), and let the agent read your own notes
 4. [Start a game](#4-start-a-game)
 5. [Blender → Roblox](#5-blender--roblox)
 6. [Set up on another computer](#6-set-up-on-another-computer)
@@ -32,8 +32,8 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 
 | Path | What it is |
 |---|---|
-| `CLAUDE.md` | The agent's core instructions (~40 lines): how big a task is, which skill to load, the rules, what needs the user's approval |
-| `.claude/skills/` | Five skills that load only when needed: `vault-research`, `roleplay-systems`, `building-design`, `luau-engineering`, `blender-roblox` |
+| `CLAUDE.md` (`AGENTS.md` points Codex to it) | The agent's core instructions (~40 lines): how big a task is, which skill to load, the rules, what needs the user's approval |
+| `.claude/skills/` | Eight skills that load only when needed: `vault-research`, `roleplay-systems`, `building-design`, `luau-engineering`, `blender-roblox`, and for research `community-research`, `resource-inspection`, `knowledge-synthesis` |
 | `docs/standards/` | Building and interior design standard: scale, dimension table, stair rule, grids, room programs for 11 building types |
 | `docs/workflows/` | Planning a building step by step; turning photos or plans into a buildable plan |
 | `docs/pipelines/` | Blender export and Studio import, plus the one-time Rojo setup |
@@ -110,7 +110,15 @@ Start with `00 Dashboards/Roblox Coverage Map.md` to see which note covers an ar
 
 ### Open it in Obsidian
 
-Choose *Open folder as vault* → `vault/`. The dashboards use these community plugins, which Obsidian offers to install: Dataview, Homepage, QuickAdd, Omnisearch, Style Settings, Tasks, Templater, Kanban, 3D Graph, Graph Insight. Plugin and theme code is not included in this repo; the vault was made with the Minimal theme.
+Choose *Open folder as vault* → `vault/`. The vault uses 10 community plugins and the Minimal theme. Their code is not in the download. To get them, close Obsidian and run this in the vault folder (on Windows, `py` instead of `python3`):
+
+```bash
+python3 _tools/update.py plugins
+```
+
+It shows the list, asks first, and downloads each one from its author's official GitHub release. It never replaces a plugin you already have. Then open the vault in Obsidian and choose **Trust author and enable plugins**. The dashboards and templates need Dataview, Templater and Tasks; the others add shortcuts and views (Homepage, QuickAdd, Omnisearch, Style Settings, Kanban, 3D Graph, Graph Insight). Obsidian updates them later under Settings → Community plugins.
+
+This command is new after release 1.1.0. If your `update.py` does not know it, install the plugins in Obsidian under Settings → Community plugins → Browse.
 
 ## 3. Quick start
 
@@ -123,7 +131,7 @@ In Claude Code:
 /plugin install roblox-devos@roblox-blender-devos
 ```
 
-`roblox-devos` gives you the five Dev OS skills, the standards, the template and the vault (about 125 MB). Once installed, it tells Claude at the start of every session to use these skills for any Roblox or Blender task, so you don't have to ask for them.
+`roblox-devos` gives you the eight Dev OS skills, the standards, the template and the vault (about 125 MB). Once installed, it tells Claude at the start of every session to use these skills for any Roblox or Blender task, so you don't have to ask for them.
 
 To get new versions, see [Keep it up to date](#keep-it-up-to-date). You can also install single vault topics from the same marketplace:
 
@@ -140,18 +148,18 @@ For example: `/plugin install roblox-coding@roblox-blender-devos`. The topic plu
 
 ### Option A2: install in Codex (OpenAI, works with a ChatGPT plan)
 
-Codex reads the same plugin files, so no extra setup is needed:
+Codex reads the same plugin files. In your terminal:
 
 ```
 codex plugin marketplace add elina-rao/roblox-blender-devos
 codex plugin add roblox-devos@roblox-blender-devos
 ```
 
-All five skills load in Codex. The session-start hint is a plugin hook: Codex asks you to review and trust it once, the first time you start Codex after installing. Topic plugins install the same way, for example `codex plugin add roblox-coding@roblox-blender-devos`.
+All eight skills load in Codex. The session-start hint is a plugin hook: Codex asks you to review and trust it once, the first time you start Codex after installing. Topic plugins install the same way, for example `codex plugin add roblox-coding@roblox-blender-devos`. For new versions, see [Keep it up to date](#keep-it-up-to-date).
 
 ChatGPT on the web or in the app cannot install this kind of plugin, because the skills need the vault files and a terminal. Use Codex, which signs in with the same ChatGPT account.
 
-### Option C: `/plugin` or "add marketplace" does not work
+### Option C: installing the plugin does not work
 
 Use this when your app has no `/plugin` command, or adding the marketplace fails.
 
@@ -181,12 +189,13 @@ Do not install anything else and do not change other files.
 2. In that folder, run (on Windows use `py` instead of `python3`):
 
    ```bash
-   python3 scripts/install.py
+   python3 scripts/install.py            # for Claude Code
+   python3 scripts/install.py --codex    # for Codex
    ```
 
-3. Start a new Claude Code session and ask: "use vault-research to look up session locking".
+3. Start a new session and ask: "use vault-research to look up session locking".
 
-This writes the skills into `~/.claude/skills` with the folder's location in them. It never replaces a skill of yours with the same name. If you edited an installed skill, your copy is kept as `SKILL.md.backup`. Keep the folder where it is. After `git pull` or a move, run the script again. To remove the skills: `python3 scripts/install.py --remove`.
+This writes the skills into `~/.claude/skills` (Codex: `~/.agents/skills`) with the folder's location in them. It never replaces a skill of yours with the same name. If you edited an installed skill, your copy is kept as `SKILL.md.backup`. Keep the folder where it is. After `git pull` or a move, run the script again. To remove the skills: add `--remove` to the same command.
 
 You do not get the session-start hint or the topic plugins this way. Claude.ai chat cannot use these skills, because they need files and a terminal.
 
@@ -196,7 +205,7 @@ You do not get the session-start hint or the topic plugins this way. Claude.ai c
 git clone https://github.com/elina-rao/roblox-blender-devos.git ~/Developer/roblox-blender-devos
 cd ~/Developer/roblox-blender-devos
 scripts/check.sh      # optional: needs the tools in section 6
-claude                # Claude Code reads CLAUDE.md
+claude                # reads CLAUDE.md; or start `codex`, which reads AGENTS.md
 ```
 
 Then ask for what you want, for example "plan a police station" or "make an EMS clock-in". The agent loads the right skill and searches the vault first.
@@ -208,9 +217,10 @@ There are two copies you can have. They update in different ways, and you can us
 | You have | Who may edit it | How it updates |
 |---|---|---|
 | The Claude Code plugin | Nobody: every update replaces it | By itself, once you turn auto-update on |
+| The Codex plugin | Nobody: every update replaces it | You run two commands |
 | The vault zip, opened in Obsidian | You | You run the updater. It keeps your notes and edits |
 
-### Plugin: turn on auto-update
+### Claude Code plugin: turn on auto-update
 
 Auto-update is off by default for this kind of marketplace. Turn it on once:
 
@@ -224,6 +234,25 @@ New versions then arrive after you start a session, and load the next time you s
 claude plugin marketplace update roblox-blender-devos
 claude plugin update roblox-devos@roblox-blender-devos
 ```
+
+The download is about 100 MB, and Claude Code stops it after two minutes. If it says that the clone timed out, give it ten:
+
+```bash
+CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=600000 claude plugin marketplace update roblox-blender-devos
+```
+
+In Windows PowerShell, run `$env:CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=600000` first, then the update command.
+
+### Codex plugin: update by hand
+
+Run these in your terminal, then start a new Codex session:
+
+```bash
+codex plugin marketplace upgrade roblox-blender-devos
+codex plugin add roblox-devos@roblox-blender-devos
+```
+
+If the update changed the session-start hint, Codex asks you to trust it again.
 
 ### Vault zip: run the updater
 
@@ -245,22 +274,31 @@ More detail: [Updating your vault](docs/workflows/UPDATING_YOUR_VAULT.md).
 
 ## Keep your own work safe
 
-- **Never edit files inside the installed plugin** (`~/.claude/plugins/`). An update replaces them.
-- **Each game gets its own folder**, for example `~/Developer/my-game`. Start Claude there.
+- **Never edit files inside the installed plugin** (`~/.claude/plugins/` or `~/.codex/plugins/`). An update replaces them.
+- **Each game gets its own folder**, for example `~/Developer/my-game`. Start Claude Code or Codex there.
 - **Your own notes** go in a folder of your own in your Obsidian vault, for example `My Notes`. The updater never touches it.
-- **Your own skills** go in `~/.claude/skills/`, not in the plugin.
+- **Your own skills** go in `~/.claude/skills/` (Codex: `~/.agents/skills/`), not in the plugin.
 
-### Let Claude read your own notes too
+### Let Claude or Codex read your own notes too
 
 The vault search can cover your own notes as well. Do this once in each game folder:
 
-1. Make a folder `.claude` in your game folder, with a file `settings.json` in it. Change the path to your notes. On Windows, write it with forward slashes, like `C:/Users/you/Vault/My Notes`.
+1. Tell the search where your notes are. Change the path to yours. On Windows, write it with forward slashes, like `C:/Users/you/Vault/My Notes`.
+
+   **Claude Code:** make a folder `.claude` in your game folder, with a file `settings.json` in it:
 
    ```json
    { "env": { "DEVOS_MY_NOTES": "/full/path/to/my vault/My Notes" } }
    ```
 
-2. Add this to the file `CLAUDE.md` in your game folder:
+   **Codex:** make a folder `.codex` in your game folder, with a file `config.toml` in it:
+
+   ```toml
+   [shell_environment_policy]
+   set = { DEVOS_MY_NOTES = "/full/path/to/my vault/My Notes" }
+   ```
+
+2. Add this to the file `CLAUDE.md` (Codex: `AGENTS.md`) in your game folder:
 
    ```markdown
    ## Notes
@@ -292,6 +330,8 @@ cd ~/Developer/my-game && git init
 scripts/dev.sh        # installs pinned tools, starts Rojo live sync
 ```
 
+On Windows, copy the folder in Explorer, open a terminal in the copy, and run `git init`, `rokit install` and `rojo serve`.
+
 In Roblox Studio, press **Connect** in the Rojo panel. Edits on disk appear in Studio within a few seconds. The first time, Studio needs two permissions for the Rojo plugin (see section 6).
 
 The template's example `Jobs.server.luau` shows the pattern every remote should follow:
@@ -308,6 +348,8 @@ The template's example `Jobs.server.luau` shows the pattern every remote should 
   --python-expr "import sys; sys.dont_write_bytecode = True" \
   --python blender/devos_asset.py -- --out exports/
 ```
+
+On Windows the program is usually `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. In PowerShell, start the line with `& ` before the quoted path and write it all on one line. 
 
 The script rejects a model if it has:
 
@@ -332,7 +374,7 @@ If the model passes, it exports an FBX with its textures inside and writes a JSO
 2. In `roblox-template/`, run `rokit install`. Approve each tool once if asked (`rokit trust <tool>`). The pinned versions are Rojo 7.7.1, StyLua 2.6.0, Selene 0.32.0 and luau-lsp 1.71.0.
 3. For the type check: from the luau-lsp GitHub repo, save the file scripts/globalTypes.d.luau to `~/.cache/devos/globalTypes.d.luau`.
 4. In Roblox Studio, install the Rojo plugin. Then go to Plugins → Manage Plugins → Rojo: allow HTTP to `localhost:34872` only, and allow Script Injection.
-5. Run `scripts/check.sh`. Blender and the type check say SKIPPED if those tools are missing.
+5. Run `scripts/check.sh`. Blender and the type check say SKIPPED if those tools are missing. The `.sh` scripts are for people who change this repo: they need macOS, Linux or Git Bash.
 
 The vault is included, so it needs no setup. Since 2026-12-15 the vault is edited in this repo. `scripts/sync_vault.sh <path>` copies an outside Obsidian vault over `vault/` and deletes repo-only changes, so run it only on purpose and review `git diff --stat vault`.
 
@@ -342,15 +384,18 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 |---|---|
 | Luau unit tests, StyLua, Selene, luau-lsp, Rojo build | Pass (`scripts/check.sh`) |
 | Blender validator | 175/175 self-tests in Blender. **Studio check of the current version: not completed.** With an earlier version (2026-12-14) a 4-stud cube came into Studio at exactly 4.000 studs |
+| Model from a photo | One real photo measured, built and compared in Blender: outline match 96.8 % (`docs/examples/phone-box/`). Buildings, interiors and people are not tested |
 | Job remote, 2 players in Studio | Per-player cooldown works; bad input is ignored; a client cannot set another player's job |
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |
 | Vault | 1,606 notes, 0 check errors, 30 media files match their checksums (2026-12-28) |
-| Gameplay modules in `Kit/` | Unit tests pass; 25 checks passed in Studio 0.751 (2026-12-29). Radio needs a test with two real players |
+| Gameplay modules in `Kit/` | Unit tests pass; 27 checks passed in Studio 0.751 (2026-12-29). Radio needs a test with two real players |
+| Parallel Luau, React-Lua and Fusion examples | Ran in Studio on one Mac (2026-12-29). Not on a phone or a live server |
+| `publish_place.py` | Tested against a local stand-in. It has not uploaded to Roblox yet |
 | Code in the newest vault notes | Pure logic runs with the `luau` tool; engine code is only compiled |
-| Manual install | Tested on macOS from a clone and from a zip into an empty folder. Not tested on Windows |
+| Manual install | Tested on macOS from a clone and from a zip into an empty folder. On Windows and Linux its tests run for every pull request |
 
-Not tested yet: a full game built with this system. The first planned slice is in `docs/plans/PLAYER_HOUSING_PLAN.md`. Details: `docs/reports/VERIFICATION_REPORT.md`.
+Not tested yet: a full game built with this system. The first planned slice is in `docs/plans/PLAYER_HOUSING_PLAN.md`. Per app and system: `docs/reports/COMPATIBILITY.md`. Details: `docs/reports/VERIFICATION_REPORT.md`.
 
 ## 8. Rules the agent follows
 

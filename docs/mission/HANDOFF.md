@@ -69,3 +69,10 @@ FBX import test in Studio (uploads), voice radio listening test with two people,
 - Next phase must also cover: every skill, script and install path in Claude Code and Codex, on macOS and Windows (GitHub Windows runners).
 - After the merge: tag v1.1.0, build with `scripts/build_vault_release.sh`, attach the zip and `update.py`.
 - Then: plan for the next phase, wait for the owner's go. Inputs: vault-inbox folder (did not exist on 2026-12-29), past research, public links. No Discord access.
+
+## After 1.1.0 (2026-12-29, branch feat/cross-platform, PR 11, base main)
+- 1.1.0 is published (PR 10 merged, `ddb8ffb`). Evidence: `docs/reports/VERIFICATION_REPORT.md`.
+- Done on this branch: both apps on three systems, Obsidian plugin download, photo measuring in Blender, skills map, eight coding notes with run code, nine game profiles, FiveM saving guide, sixteen more projects compared, 30-question search test. What was tested where: `docs/reports/COMPATIBILITY.md`.
+- Waiting for the owner: merge of PR 11; what to do with PR 6 (privacy: do not merge as it is) and PR 7 (take the two skill texts, not the hook).
+- Not tested: Studio, Obsidian and a real model on Windows; `publish_place.py` against Roblox; FiveM guides on a server.
+- Research inbox was empty. Private notes and downloads stay in the git-ignored `local/` folder.

@@ -11,7 +11,7 @@ cssclasses: [filhao-dashboard]
 Filhao is one vault for Roblox development: knowledge, workflows, templates and project tracking.
 
 > [!planned] First five minutes
-> 1. Open [[00 Home]] (it opens automatically via the Homepage plugin).
+> 1. Get the plugins once: [[System Documentation]], "Obsidian setup". Then open [[00 Home]] (it opens by itself with the Homepage plugin).
 > 2. Pick what you are doing in the table below.
 > 3. To start work, create a note with **Alt+Ctrl+N** (Templater) and choose a template.
 
@@ -37,6 +37,6 @@ Filhao is one vault for Roblox development: knowledge, workflows, templates and 
 
 ## Using Claude Code with this vault
 
-Run Claude Code with this folder as the working directory, or add it as an extra directory. The `filhao-*` skills in `.claude/skills` read these notes. Details: [[System Documentation]].
+Install the `roblox-devos` plugin in Claude Code or Codex. Its `vault-research` skill searches these notes. Details: [[System Documentation]].
 
 Links: [[00 Home]] · [[Workflow Index]]

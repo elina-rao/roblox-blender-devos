@@ -17,27 +17,27 @@ Profiles of the 20 **Top Playing Now** games plus 7 chart staples, in chart orde
 | 4 | [[Brookhaven RP]] | Roleplay & Avatar Sim / Life | 288,954 | researched |
 | 5 | [[Adopt Me]] | Roleplay & Avatar Sim / Pet Care | 196,764 | researched |
 | 6 | [[Rivals]] | Shooter / Deathmatch Shooter | 154,803 | researched |
-| 7 | [[Break and Steal an Egg]] | Simulation / Tycoon | 148,138 | stub |
-| 8 | [[99 Nights in the Forest]] | Survival | 136,983 | stub |
-| 9 | [[Throw Food For Animals]] | Simulation / Tycoon | 119,149 | stub |
+| 7 | [[Break and Steal an Egg]] | Simulation / Tycoon | 148,138 | researched |
+| 8 | [[99 Nights in the Forest]] | Survival | 136,983 | researched |
+| 9 | [[Throw Food For Animals]] | Simulation / Tycoon | 119,149 | researched |
 | 10 | [[Anime Adventures]] | Strategy / Tower Defense | 78,111 | researched |
 | 11 | [[The Strongest Battlegrounds]] | Action / Battlegrounds & Fighting | 72,863 | researched |
 | 12 | [[Fisch]] | Simulation | 66,984 | researched |
 | 13 | [[Pet Simulator 99]] | Simulation / Incremental Simulator | 66,247 | researched |
 | 14 | [[Fish It]] | Simulation / Incremental Simulator | 64,602 | researched |
-| 15 | [[Dont Splash]] | Obby & Platformer / Runner | 60,423 | stub |
-| 16 | [[Jujutsu Shenanigans]] | Action / Battlegrounds & Fighting | 59,976 | stub |
+| 15 | [[Dont Splash]] | Obby & Platformer / Runner | 60,423 | researched |
+| 16 | [[Jujutsu Shenanigans]] | Action / Battlegrounds & Fighting | 59,976 | researched |
 | 17 | [[Steal a Brainrot]] | Simulation / Tycoon | 56,954 | researched |
-| 18 | [[Dandys World]] | Survival / Escape | 56,581 | stub |
+| 18 | [[Dandys World]] | Survival / Escape | 56,581 | researched |
 | 19 | [[Violence District]] | Survival / 1 vs All | 55,254 | researched |
 | 20 | [[Evade]] | Survival | 54,354 | researched |
 | 21 | [[Dress To Impress]] | Roleplay & Avatar Sim / Dress Up | 40,018 | researched |
 | 22 | [[Sols RNG]] | Simulation / Incremental Simulator | 41,579 | researched |
 | 23 | [[Grow a Garden]] | Simulation / Tycoon | 17,930 | researched |
 | 24 | [[Doors]] | Survival / Escape | 24,762 | researched |
-| 25 | [[Forsaken]] | Survival / 1 vs All | 28,221 | stub |
-| 26 | [[Tower Defense Simulator]] | Strategy / Tower Defense | 22,204 | stub |
-| 27 | [[Blade Ball]] | Action / Battlegrounds & Fighting | 12,066 | stub |
+| 25 | [[Forsaken]] | Survival / 1 vs All | 28,221 | researched |
+| 26 | [[Tower Defense Simulator]] | Strategy / Tower Defense | 22,204 | researched |
+| 27 | [[Blade Ball]] | Action / Battlegrounds & Fighting | 12,066 | researched |
 
 ## Supplementary game references
 
@@ -55,7 +55,7 @@ Profiles of the 20 **Top Playing Now** games plus 7 chart staples, in chart orde
 - **Incremental Simulator:** [[Pet Simulator 99]] · [[Fish It]] · [[Sols RNG]]
 - **Life:** [[Brookhaven RP]]
 - **Pet Care:** [[Adopt Me]]
-- **Runner:** [[Dont Splash]]
+- **Runner (Roblox's label; it is co-op horror):** [[Dont Splash]]
 - **Simulation:** [[Fisch]]
 - **Survival:** [[99 Nights in the Forest]] · [[Evade]]
 - **Tower Defense:** [[Anime Adventures]] · [[Tower Defense Simulator]]

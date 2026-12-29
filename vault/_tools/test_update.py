@@ -1,4 +1,7 @@
 """Tests for update.py with small fake releases. Standard library only, no network."""
+import contextlib
+import hashlib
+import io
 import json
 import os
 import shutil
@@ -52,6 +55,51 @@ class MergeJson(unittest.TestCase):
                                    {'list': ['a', 'new'], 'x': 3, 'y': 5}, where='f', notes=notes)
         self.assertEqual(merged, {'list': ['a', 'mine', 'new'], 'x': 2, 'y': 5})  # b removed upstream
         self.assertEqual(notes, ['f.x: kept your setting; the release changed it too'])
+
+
+class Plugins(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.bad = {}
+        self.addCleanup(setattr, update, 'fetch', update.fetch)
+        update.fetch = self.fetch
+
+    def fetch(self, url, target=None):
+        repo = '/'.join(url.split('/')[4:6] if 'api.github.com' in url else url.split('/')[3:5])
+        name = next((k for k, v in update.PLUGINS.items() if v == repo), None)
+        files = {'manifest.json': json.dumps({'id': name, 'version': '1.2.3'}).encode(),
+                 'main.js' if name else 'theme.css': b'code of ' + repo.encode()}
+        if 'api.github.com' in url:
+            return json.dumps({'assets': [
+                {'name': n, 'size': len(b), 'browser_download_url': f'https://github.com/{repo}/{n}',
+                 'digest': 'sha256:' + hashlib.sha256(b).hexdigest()} for n, b in files.items()]}).encode()
+        return self.bad.get(repo, files[url.rsplit('/', 1)[1]])
+
+    def test_the_list_matches_what_the_vault_turns_on(self):
+        on = json.loads((Path(update.__file__).parents[1] / '.obsidian/community-plugins.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(on), sorted(update.PLUGINS))
+
+    def test_downloads_missing_and_leaves_the_users_own(self):
+        mine = self.root / '.obsidian/plugins/my own dataview'
+        mine.mkdir(parents=True)
+        (mine / 'manifest.json').write_text('{"id": "dataview"}', encoding='utf-8')
+        with contextlib.redirect_stdout(io.StringIO()):
+            update.get_plugins(self.root, yes=True)
+        self.assertFalse((self.root / '.obsidian/plugins/dataview').exists())
+        self.assertEqual((self.root / '.obsidian/plugins/quickadd/main.js').read_bytes(), b'code of chhoumann/quickadd')
+        self.assertTrue((self.root / '.obsidian/themes/Minimal/theme.css').exists())
+        self.assertEqual(len(list((self.root / '.obsidian/plugins').iterdir())), len(update.PLUGINS))  # nothing left behind
+
+    def test_a_changed_file_is_refused_and_the_rest_go_on(self):
+        self.bad['chhoumann/quickadd'] = b'code of chhoumann/quickAdd'  # same length, other content
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
+            update.get_plugins(self.root, yes=True)
+        self.assertIn('FAILED quickadd', out.getvalue())
+        self.assertFalse((self.root / '.obsidian/plugins/quickadd').exists())
+        self.assertTrue((self.root / '.obsidian/plugins/homepage/main.js').exists())
 
 
 class Update(unittest.TestCase):
