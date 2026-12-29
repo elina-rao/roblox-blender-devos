@@ -28,7 +28,7 @@ Run `scripts/check.sh` before every commit. Push one new branch and open one PR 
 ## Progress
 - [x] Baseline: `scripts/check.sh` passed 2026-12-28 on `a097c8b`; vault 1,566 notes, 0 errors.
 - [x] 1 Exporter branch: self-test passes; `CHANGELOG.md` covers its commits. Not done: importing the new FBX in Studio (Studio uploads assets on import, needs a yes).
-- [x] Code: 15 modules in `roblox-template/src/shared/Kit/`. Pure ones in `tests/Kit.spec.luau`; 23 Studio checks in `tests/studio/KitTest.server.luau` (build `kit-test.project.json`, press Play, about 25 s). All passed 2026-12-28, Studio 0.751.
+- [x] Code: 15 modules in `roblox-template/src/shared/Kit/`. Pure ones in `tests/Kit.spec.luau`; 25 Studio checks in `tests/studio/KitTest.server.luau` (build `kit-test.project.json`, press Play, about 25 s). All passed 2026-12-29 after the review fixes, Studio 0.751.
 - [x] `check.sh` runs its steps at the same time (about 6 s) and still fails when one step fails (tested).
 - [x] 4 (most) Engine guides in `vault/18 Engine Guides/`; 5 rescue notes in `vault/12 Roleplay Systems/`; FiveM in `vault/19 FiveM/`.
 - [x] 2 Coverage map (`vault/00 Dashboards/Roblox Coverage Map.md`, 81 areas, all with a note) and five gap guides

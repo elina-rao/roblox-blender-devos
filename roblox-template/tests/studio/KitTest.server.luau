@@ -301,6 +301,33 @@ groups.more = function()
 	)
 end
 
+groups.review = function()
+	-- Fixes from the 2026-12-28 review
+	local calm = Sea.state(0, 0)
+	local tug, wreck =
+		block(Vector3.new(14, 6, 40), Vector3.new(-2000, Y + 1, 0)),
+		block(Vector3.new(10, 5, 28), Vector3.new(-2000, Y + 1, 90))
+	local stern, bow = Instance.new("Attachment"), Instance.new("Attachment")
+	stern.Parent, bow.Parent = tug, wreck
+	local rig = BoatRig.new(tug, options)
+	local line = TowLine.new(stern, bow, 60, 1)
+	sail({ rig }, calm, 1, 0, 0, function()
+		line:step()
+	end)
+	wreck:Destroy()
+	local ok, result = pcall(function()
+		return line:step()
+	end)
+	check("tow survives a despawned boat", ok and result == "broken", result)
+	local lever = block(Vector3.new(1, 4, 1), Vector3.new(0, 20, 60))
+	lever.Anchored = true
+	check(
+		"lever refuses a half turn or more",
+		not pcall((require(Kit.Lever) :: any).new, lever, 270, function() end),
+		"270 degrees"
+	)
+end
+
 local waiting = 0
 for name, group in groups do
 	waiting += 1
