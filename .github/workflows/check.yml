@@ -74,7 +74,7 @@ jobs:
         run: |
           curl -fsSLo rokit.zip https://github.com/rojo-rbx/rokit/releases/download/v1.2.0/rokit-1.2.0-windows-x86_64.zip
           echo "f9ba1704014ff67d51e8005f605955c7c26d2429a5312a9419dc477fc310e96d  rokit.zip" | sha256sum -c
-          unzip -q rokit.zip -d rokit-bin && rokit-bin/rokit.exe self-install
+          7z x -y -bso0 -orokit-bin rokit.zip && rokit-bin/rokit.exe self-install
           cygpath -w "$HOME/.rokit/bin" >> "$GITHUB_PATH"
       - name: rokit install, format, lint, build
         shell: pwsh
