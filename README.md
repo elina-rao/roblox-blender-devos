@@ -272,7 +272,7 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |
 | Vault | 1,606 notes, 0 check errors, 30 media files match their checksums (2026-12-28) |
-| Gameplay modules in `Kit/` | Unit tests pass; 23 checks passed in Studio 0.751 (2026-12-28). Later fixes to `TowLine`, `VoiceRadio` and `Lever` were not run in Studio |
+| Gameplay modules in `Kit/` | Unit tests pass; 25 checks passed in Studio 0.751 (2026-12-29). Radio needs a test with two real players |
 | Code in the newest vault notes | Pure logic runs with the `luau` tool; engine code is only compiled |
 | Manual install | Tested on macOS from a clone and from a zip into an empty folder. Not tested on Windows |
 
