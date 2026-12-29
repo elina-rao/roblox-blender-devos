@@ -10,6 +10,6 @@ SRC=$1
 # Personal Obsidian state, third-party plugin code and old agent skills stay out of the repo.
 rsync -a --delete \
 	--exclude '.obsidian/plugins/' --exclude '.obsidian/themes/' --exclude '.obsidian/workspace*.json' --exclude '.obsidian/cache' \
-	--exclude '.claude/' --exclude '.DS_Store' --exclude '__pycache__/' --exclude '*.pyc' --exclude '.trash/' \
+	--exclude '.claude/' --exclude '.devos/' --exclude '.DS_Store' --exclude '__pycache__/' --exclude '*.pyc' --exclude '.trash/' \
 	"$SRC/" vault/
 echo "vault/ refreshed from $SRC"

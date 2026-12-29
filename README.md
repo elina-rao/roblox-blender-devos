@@ -6,7 +6,7 @@ A toolkit for building **realistic Roblox roleplay games** with an AI coding age
 - **Standards** for buildings and interiors (door, ceiling, stair and corridor sizes in studs), tested in Studio.
 - **A Blender → Roblox pipeline** that checks a model and exports it at the right size.
 - **A Rojo game template** with tests, linting, type checking and a safe example system.
-- **A reference vault** of about 1,500 Obsidian notes on Roblox development, credited to their authors.
+- **A reference vault** of about 1,600 Obsidian notes on Roblox, Blender and FiveM development, credited to their authors.
 
 Everything here was built and tested on a Mac in December 2026. Section 7 shows what was tested and what wasn't.
 
@@ -17,6 +17,8 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 1. [What's inside](#1-whats-inside)
 2. [The vault](#2-the-vault)
 3. [Quick start](#3-quick-start)
+   - [Keep it up to date](#keep-it-up-to-date)
+   - [Keep your own work safe](#keep-your-own-work-safe), and let Claude read your own notes
 4. [Start a game](#4-start-a-game)
 5. [Blender → Roblox](#5-blender--roblox)
 6. [Set up on another computer](#6-set-up-on-another-computer)
@@ -39,10 +41,10 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `docs/plans/` | Plans for real game slices (first one: player housing) |
 | `docs/architecture/` | System map, decisions, git and release policy |
 | `docs/reports/` | What was built, what was tested, known weaknesses |
-| `blender/` | `devos_asset.py` (checks and exports a model), with a 28-check self-test |
+| `blender/` | `devos_asset.py` (checks and exports a model), with a 175-check self-test |
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
-| `scripts/` | `check.sh` (runs every check), `sync_vault.sh`, `vault_search_eval.py` |
+| `scripts/` | `check.sh` (runs every check), `install.py`, `check_updates.py`, `check_note_code.py`, `sync_vault.sh`, `vault_search_eval.py`, `build_vault_release.sh` |
 | `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins |
 
 `docs/README.md` maps each document to what it's for.
@@ -59,13 +61,13 @@ It combines three sources:
 |---|---|---|
 | **Roblox Obsidian Vault v2.5.0** | `00`–`10`, `_Data`, `_Media`, `_Templates`, `_tools`, `.plugins` | [Filhao2019/Roblox-Obsidian-Vault](https://github.com/Filhao2019/Roblox-Obsidian-Vault), MIT. Studies of popular Roblox games and guides on game design, 3D, UI, animation, SFX, VFX and code |
 | **LihFolk Vault V2** | `11 LihFolk V2` (~1,330 notes) | [lihfolk-cy/v2-vault](https://github.com/lihfolk-cy/v2-vault) at commit `43ba05db`, CC BY 4.0, copied unchanged. A deep Roblox engineering library: data, networking, security, performance, debugging, vehicles, case studies |
-| **Development OS additions** | `12 Roleplay Systems`, `13 Environment Building`, `14 Projects`, `15 Engineering Practice`, `_Templates/Dev OS` | Written for this project: police, EMS, MDT, housing, building scale, QA and security checklists, note templates |
+| **Development OS additions** | `00 Dashboards`, `12`–`15`, `18 Engine Guides`, `19 FiveM`, `_Templates/Dev OS` | Written for this project: coverage map, newest engine features, police, fire, EMS, sea rescue, FiveM, building scale, QA and security checklists |
 
 ### Folders
 
 | Folder | Notes | Topic |
 |---|---|---|
-| `00 Dashboards`, `00 Home.md` | 9 | Start pages and indexes |
+| `00 Dashboards`, `00 Home.md` | 12 | Start pages and indexes |
 | `01 Games` | 31 | Studies of top games (Brookhaven, Bloxburg, Doors…) |
 | `02 Game Design` | 14 | Loops, retention, economy |
 | `03 3D Assets and Models` | 14 | Modelling, voxel style, import |
@@ -75,12 +77,14 @@ It combines three sources:
 | `07 VFX` | 11 | Particles, beams, effects |
 | `08 Coding` | 15 | Luau and Roblox APIs |
 | `09 Visual References` | 32 | Image references, with media credits |
-| `10 Reference Workflows` | 16 | Turning references into build tasks |
+| `10 Reference Workflows` | 17 | Turning references into build tasks |
 | `11 LihFolk V2` | ~1,330 | LihFolk's engineering library. Start at `00 Start Here`, `SYMPTOMS` or `ROUTER` |
-| `12 Roleplay Systems` | 10 | Police, criminal, EMS/fire, MDT, jobs and housing, vehicles, Norwegian RP |
+| `12 Roleplay Systems` | 14 | Police, criminal, EMS/fire, sea rescue, MDT and radio, jobs and housing, vehicles, Norwegian RP |
 | `13 Environment Building` | 7 | Studs and proportions, environment types, material and lighting passes |
 | `14 Projects` | 1 | Your own projects go here |
 | `15 Engineering Practice` | 6 | Luau standards, QA, security and performance checklists, version control |
+| `18 Engine Guides` | 28 | What the engine can do now. Start at `Engine Guides MOC` |
+| `19 FiveM` | 4 | Versions, rules, safe events, ideas to reuse |
 
 ### How sure is each note?
 
@@ -102,7 +106,7 @@ python3 -I _tools/vault.py read "MDT and Dispatch" --heading "Security"
 python3 -I _tools/vault.py check                            # metadata, links and media checksums
 ```
 
-Search with 2–4 Roblox terms ("MDT dispatch"), not a long question. In a 10-question test, terms found the right note every time. Everyday questions found it in the top 3 only 7 times out of 10 (`scripts/vault_search_eval.py`).
+Start with `00 Dashboards/Roblox Coverage Map.md` to see which note covers an area. Search with 2–4 Roblox terms ("MDT dispatch"), not a long question. In a 10-question test, terms found the right note every time. Everyday questions found it in the top 3 only 7 times out of 10 (`scripts/vault_search_eval.py`).
 
 ### Open it in Obsidian
 
@@ -121,7 +125,7 @@ In Claude Code:
 
 `roblox-devos` gives you the five Dev OS skills, the standards, the template and the vault (about 125 MB). Once installed, it tells Claude at the start of every session to use these skills for any Roblox or Blender task, so you don't have to ask for them.
 
-To update later, run `/plugin marketplace update roblox-blender-devos`, then update `roblox-devos` from `/plugin`. Each release on the [Releases page](https://github.com/elina-rao/roblox-blender-devos/releases) has a new version number and a `vault` zip you can open in Obsidian. You can also install single vault topics from the same marketplace:
+To get new versions, see [Keep it up to date](#keep-it-up-to-date). You can also install single vault topics from the same marketplace:
 
 | Plugin | Topic |
 |---|---|
@@ -147,16 +151,138 @@ All five skills load in Codex. The session-start hint is a plugin hook: Codex as
 
 ChatGPT on the web or in the app cannot install this kind of plugin, because the skills need the vault files and a terminal. Use Codex, which signs in with the same ChatGPT account.
 
+### Option C: `/plugin` or "add marketplace" does not work
+
+Use this when your app has no `/plugin` command, or adding the marketplace fails.
+
+**Easiest: paste this into Claude Code** (terminal, or the Code tab in the desktop app):
+
+```text
+Install the Roblox x Blender Development OS for me without /plugin.
+1. Check that git and Python 3 are installed. If one is missing, tell me and stop.
+2. Clone https://github.com/elina-rao/roblox-blender-devos.git into a folder called
+   Developer/roblox-blender-devos in my home folder. If it is already there, run git pull in it.
+3. Read scripts/install.py and tell me in two lines what it will do.
+4. Run it with Python 3.
+5. In the vault folder, run: python3 -I _tools/vault.py search "session lock" -k 3
+   and show me the result.
+Do not install anything else and do not change other files.
+```
+
+**By hand:**
+
+1. Get the files. With git:
+
+   ```bash
+   git clone https://github.com/elina-rao/roblox-blender-devos.git ~/Developer/roblox-blender-devos
+   ```
+
+   Without git: on the GitHub page choose **Code → Download ZIP**, and unzip it where it can stay.
+2. In that folder, run (on Windows use `py` instead of `python3`):
+
+   ```bash
+   python3 scripts/install.py
+   ```
+
+3. Start a new Claude Code session and ask: "use vault-research to look up session locking".
+
+This writes the skills into `~/.claude/skills` with the folder's location in them. It never replaces a skill of yours with the same name. If you edited an installed skill, your copy is kept as `SKILL.md.backup`. Keep the folder where it is. After `git pull` or a move, run the script again. To remove the skills: `python3 scripts/install.py --remove`.
+
+You do not get the session-start hint or the topic plugins this way. Claude.ai chat cannot use these skills, because they need files and a terminal.
+
 ### Option B: clone the repo
 
 ```bash
-git clone <this repo> ~/Developer/roblox-blender-devos
+git clone https://github.com/elina-rao/roblox-blender-devos.git ~/Developer/roblox-blender-devos
 cd ~/Developer/roblox-blender-devos
-scripts/check.sh      # should end with ALL CHECKS PASSED
+scripts/check.sh      # optional: needs the tools in section 6
 claude                # Claude Code reads CLAUDE.md
 ```
 
 Then ask for what you want, for example "plan a police station" or "make an EMS clock-in". The agent loads the right skill and searches the vault first.
+
+## Keep it up to date
+
+There are two copies you can have. They update in different ways, and you can use both.
+
+| You have | Who may edit it | How it updates |
+|---|---|---|
+| The Claude Code plugin | Nobody: every update replaces it | By itself, once you turn auto-update on |
+| The vault zip, opened in Obsidian | You | You run the updater. It keeps your notes and edits |
+
+### Plugin: turn on auto-update
+
+Auto-update is off by default for this kind of marketplace. Turn it on once:
+
+1. In Claude Code, run `/plugin`.
+2. Open the **Marketplaces** tab and choose `roblox-blender-devos`.
+3. Turn auto-update on.
+
+New versions then arrive after you start a session, and load the next time you start Claude Code. To update right now, run these in your terminal, then restart Claude Code:
+
+```bash
+claude plugin marketplace update roblox-blender-devos
+claude plugin update roblox-devos@roblox-blender-devos
+```
+
+### Vault zip: run the updater
+
+You need Python 3.10 or newer (`python3 --version`). On Windows, type `py` instead of `python3`.
+
+1. Close Obsidian.
+2. **Only the first time, if your vault is 1.0.0:** download `update.py` from the [latest release](https://github.com/elina-rao/roblox-blender-devos/releases/latest) and put it in your vault's `_tools` folder.
+3. Open a terminal in your vault folder, the one that has `_tools` in it, and run:
+
+   ```bash
+   python3 _tools/update.py plan       # shows what would change; your notes are not touched
+   python3 _tools/update.py apply      # makes a backup, then updates
+   ```
+
+4. If you and the release changed the same lines, your version stays. `python3 _tools/update.py conflicts` lists those files.
+5. To undo everything: `python3 _tools/update.py rollback`.
+
+More detail: [Updating your vault](docs/workflows/UPDATING_YOUR_VAULT.md).
+
+## Keep your own work safe
+
+- **Never edit files inside the installed plugin** (`~/.claude/plugins/`). An update replaces them.
+- **Each game gets its own folder**, for example `~/Developer/my-game`. Start Claude there.
+- **Your own notes** go in a folder of your own in your Obsidian vault, for example `My Notes`. The updater never touches it.
+- **Your own skills** go in `~/.claude/skills/`, not in the plugin.
+
+### Let Claude read your own notes too
+
+The vault search can cover your own notes as well. Do this once in each game folder:
+
+1. Make a folder `.claude` in your game folder, with a file `settings.json` in it. Change the path to your notes. On Windows, write it with forward slashes, like `C:/Users/you/Vault/My Notes`.
+
+   ```json
+   { "env": { "DEVOS_MY_NOTES": "/full/path/to/my vault/My Notes" } }
+   ```
+
+2. Add this to the file `CLAUDE.md` in your game folder:
+
+   ```markdown
+   ## Notes
+   For Roblox, Blender or FiveM work, run the `vault-research` skill first, also for small questions.
+   Its search covers the Dev OS vault and my own notes together. Never say the notes have nothing before you have run it.
+   Results marked YOUR NOTE are mine. If they disagree with the vault, mine win; tell me about it.
+   ```
+
+3. Start a new session in the game folder and accept the question about trusting it. Then ask about something only your notes say.
+
+Your notes are only read, never changed.
+
+## Check for official updates
+
+Engine facts age fast. This compares today's official Roblox docs with the saved state (last saved 2026-12-28):
+
+```bash
+python3 -I scripts/check_updates.py          # show new and removed pages, new features, old APIs in notes
+python3 -I scripts/check_updates.py --save   # after you have updated the notes
+```
+
+It reports pages and listed features, not edits inside a page. Check by hand: [Blender release notes](https://developer.blender.org/docs/release_notes/) and [FiveM docs](https://docs.fivem.net/docs/).
 
 ## 4. Start a game
 
@@ -186,7 +312,9 @@ The template's example `Jobs.server.luau` shows the pattern every remote should 
 The script rejects a model if it has:
 
 - a bad name (must be `SM_`, `SK_` or `COL_` + PascalCase);
-- unapplied scale or rotation;
+- curves or text not converted to meshes;
+- objects switched off with the monitor icon, because they would lose their position and modifiers;
+- unapplied scale or rotation, on the object or from a parent;
 - too many triangles or materials;
 - no UV map;
 - an origin outside the mesh;
@@ -194,9 +322,9 @@ The script rejects a model if it has:
 - an open collision mesh;
 - normals pointing inward.
 
-If the model passes, it exports an FBX and writes a JSON record with sizes and a checksum.
+If the model passes, it exports an FBX with its textures inside and writes a JSON record with sizes, a checksum and warnings. Warnings do not stop the export; read them before you import. If the file has a collection named `EXPORT`, only that is checked and exported. The folder paths that Blender writes are left out, and a file that would still name your home folder is refused.
 
-**Scale:** 1 Blender unit = 1 stud (28 cm). In Studio's 3D Importer, set Scale Unit to Stud, and **untick "Upload to Roblox"** when testing.
+**Scale:** 1 Blender unit = 1 stud (28 cm). In Studio's 3D Importer, set Scale Unit to Stud. **Every import adds the meshes and images to your Roblox account, even with "Upload to Roblox" unticked**, and we found no way to delete them. Check the file in Blender first, and import only what you need.
 
 ## 6. Set up on another computer
 
@@ -213,11 +341,14 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Area | Result |
 |---|---|
 | Luau unit tests, StyLua, Selene, luau-lsp, Rojo build | Pass (`scripts/check.sh`) |
-| Blender validator | 28/28 self-tests. A 4-stud cube came into Studio at exactly 4.000 studs |
+| Blender validator | 175/175 self-tests in Blender. **Studio check of the current version: not completed.** With an earlier version (2026-12-14) a 4-stud cube came into Studio at exactly 4.000 studs |
 | Job remote, 2 players in Studio | Per-player cooldown works; bad input is ignored; a client cannot set another player's job |
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |
-| Vault | 1,566 notes, 0 check errors, 30 media files match their checksums |
+| Vault | 1,606 notes, 0 check errors, 30 media files match their checksums (2026-12-28) |
+| Gameplay modules in `Kit/` | Unit tests pass; 25 checks passed in Studio 0.751 (2026-12-29). Radio needs a test with two real players |
+| Code in the newest vault notes | Pure logic runs with the `luau` tool; engine code is only compiled |
+| Manual install | Tested on macOS from a clone and from a zip into an empty folder. Not tested on Windows |
 
 Not tested yet: a full game built with this system. The first planned slice is in `docs/plans/PLAYER_HOUSING_PLAN.md`. Details: `docs/reports/VERIFICATION_REPORT.md`.
 

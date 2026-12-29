@@ -3,13 +3,14 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED = {'.git', '.obsidian', '.plugins', '.cache', '__pycache__', '_tools', '.claude'}  # .claude holds agent skills, not notes
+EXCLUDED = {'.git', '.obsidian', '.plugins', '.cache', '__pycache__', '_tools', '.claude', '.devos'}  # .claude holds agent skills, not notes
 VENDORED = '11 LihFolk V2'  # third-party CC BY import: searchable, not held to this vault's note rules
 ADMIN = {'README.md', 'CHANGELOG.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE.md'}
 
@@ -29,7 +30,7 @@ def notes(root):
     for path in sorted(root.rglob('*.md')):
         if any(part in EXCLUDED for part in path.relative_to(root).parts):
             continue
-        text = path.read_text(encoding='utf-8-sig')
+        text = path.read_text(encoding='utf-8-sig', errors='replace')
         match = re.match(r'\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)', text, re.S)
         metadata = {}
         if match:
@@ -52,7 +53,8 @@ def search(root, query, limit=3):
     query_words = set(words(query))
     if not query_words:
         return []
-    docs = notes(root)
+    # The INDEX files list every note, so they match everything and bury the real answer.
+    docs = [d for d in notes(root) if d['title'] not in ('INDEX', 'INDEX_SLIM')]
     frequencies = Counter()
     indexed = []
     for doc in docs:
@@ -175,6 +177,18 @@ def check(root):
     return {'notes': len(docs), 'media_verified': verified, 'errors': errors}
 
 
+def my_notes():
+    """The user's own notes folder (setting DEVOS_MY_NOTES), or None. It is only read, never written."""
+    value = os.environ.get('DEVOS_MY_NOTES', '').strip()
+    if not value:
+        return None
+    folder = Path(value).expanduser()
+    if folder.is_dir():
+        return folder
+    print(f'DEVOS_MY_NOTES is not a folder: {folder}. Searching the vault only.', file=sys.stderr)
+    return None
+
+
 def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -192,7 +206,11 @@ def main():
     if args.command == 'search':
         if not 1 <= args.k <= 50:
             parser.error('-k must be between 1 and 50')
-        hits = search(ROOT, args.query, args.k)
+        mine = my_notes()
+        own = search(mine, args.query, args.k) if mine else []
+        for hit in own:
+            hit.update(status='YOUR NOTE', path=(mine / hit['path']).as_posix())
+        hits = own + search(ROOT, args.query, args.k)
         if args.json:
             print(json.dumps(hits, indent=2, ensure_ascii=False))
         else:
@@ -202,7 +220,11 @@ def main():
                 print('No matching notes.')
     elif args.command == 'read':
         try:
-            print(read_section(ROOT, args.title, args.heading))
+            mine = my_notes()
+            if mine and Path(args.title).is_absolute():  # the path a YOUR NOTE result prints
+                print(read_section(mine, Path(args.title).relative_to(mine).as_posix(), args.heading))
+            else:
+                print(read_section(ROOT, args.title, args.heading))
         except ValueError as error:
             parser.error(str(error))
     else:

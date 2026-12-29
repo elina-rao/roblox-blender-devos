@@ -18,7 +18,7 @@ A photo never shows hidden rooms or exact sizes. Do not invent them as fact; des
 
 ## Steps
 
-1. **Collect.** List every reference: file or URL, what it shows (front, side, interior, plan), date. Ask for more views if the back or the inside is missing and it matters. Use video for interiors when possible: it shows how rooms connect.
+1. **Collect.** List every reference: file or URL, what it shows (front, side, interior, plan), date. Ask for more views if the back or the inside is missing and it matters. Use video for interiors when possible: it shows how rooms connect. Record which sides have a reference (front, back, left, right, roof, interior). A side with none is UNKNOWN, and anything built there is ESTIMATED: say so in the plan and in the comparison (step 10).
 2. **Identify.** Building type, purpose, era, style, region. Note what makes it recognisable (3–5 traits: roof shape, window rhythm, materials, entrance).
 3. **Structure.** Floors, bays, structural grid (column spacing), roof form, entrances, windows per floor.
 4. **Measure.** Pick known-size objects in each image:
@@ -38,7 +38,7 @@ A photo never shows hidden rooms or exact sizes. Do not invent them as fact; des
 7. **Materials and light.** List materials with closest Roblox `Enum.Material` or a custom MaterialVariant; colour as hex sampled from the image; light colour and type.
 8. **Write the plan.** Output the brief, room schedule, floor grids and kit list from the planning workflow, each row labelled as above.
 9. **Adapt for play.** Apply space inflation, add gameplay rooms the real building lacks if the RP needs them, and remove real rooms that add nothing. List each change and why.
-10. **After building:** put screenshots next to the references, same angles, and list matches and differences (see vault note `Final Reference Comparison`).
+10. **After building:** put screenshots next to the references, same angles, and list matches and differences (see vault note `Final Reference Comparison`). For a Blender model, also render it before export from a camera placed at the reference photo's viewpoint, and put the render next to the photo. Status of this check: planned, not yet run.
 
 ## Output template
 

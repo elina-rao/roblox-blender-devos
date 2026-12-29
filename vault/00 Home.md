@@ -22,6 +22,9 @@ A reference library for making Roblox games with AI. The initial selection cover
 | Dashboards | [[Development Dashboard]] - [[Projects MOC]] - [[Asset Library]] - [[Reference Library]] - [[Learning Dashboard]] |
 | Workflows and docs | [[Workflow Index]] - [[Technical Documentation Index]] - [[System Documentation]] |
 | Roleplay systems | [[Roleplay Systems MOC]] |
+| What is covered | [[Roblox Coverage Map]] - [[Vault Inventory]] - [[Installed Skills Map]] |
+| Engine now (newest) | [[Engine Guides MOC]] |
+| FiveM | [[FiveM MOC]] |
 | Reference to Roblox building | [[Environment Building MOC]] |
 | Engineering standards | [[Engineering Practice MOC]] |
 ## Start here

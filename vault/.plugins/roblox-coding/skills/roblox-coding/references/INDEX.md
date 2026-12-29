@@ -1,20 +1,20 @@
 # roblox-coding note index
 
-- [Code Performance and Optimization](<Code Performance and Optimization.md>) [stub] — **Stub — not researched yet.** Scope: MicroProfiler, Parallel Luau, pooling, frame budgets, memory.
+- [Code Performance and Optimization](<Code Performance and Optimization.md>) [untested] — Measure, fix the biggest cost, measure again. Most lag is rendering, physics or replication, not Luau.
 - [Coding MOC](<Coding MOC.md>) [researched] — Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Ten notes remain stubs; none of this
 - [Coding References](<Coding References.md>) [researched] — Start with the owning Roblox documentation and distinguish API research from working code. The sources below were opened during this batch on 2026-11-02. This is a curated reading route, not a library
-- [Combat Systems](<Combat Systems.md>) [stub] — **Stub — not researched yet.** Scope: Hitboxes, M1 combos, stuns and state machines, knockback, server validation with client feel.
+- [Combat Systems](<Combat Systems.md>) [untested] — The client shows the attack at once; the server decides if it hit. Timing, range and state are server facts.
 - [Data Saving and Player Profiles](<Data Saving and Player Profiles.md>) [researched] — Persistent profiles need explicit ownership, failure handling and recovery. This note summarizes official documentation checked on 2026-11-02 and proposes acceptance tests; no profile module was insta
-- [Fishing Systems](<Fishing Systems.md>) [stub] — **Stub — not researched yet.** Scope: Cast, bite and reel minigames.
+- [Fishing Systems](<Fishing Systems.md>) [untested] — Cast, wait, bite, reel. The server rolls the fish and the timings; the client only shows them and sends input.
 - [Networking and Remotes](<Networking and Remotes.md>) [researched] — Design each remote as a small, documented request across a trust boundary. The transport choice does not establish permission to change game state. Reviewed against official documentation on 2026-11-0
-- [Open Source Libraries](<Open Source Libraries.md>) [stub] — **Stub — not researched yet.** Scope: Curated list of community libraries with links and licenses.
-- [Pet Egg and Gacha Systems](<Pet Egg and Gacha Systems.md>) [stub] — **Stub — not researched yet.** Scope: Weighted RNG, pity, luck multipliers, hatching, pet following, rarity tiers.
-- [Project Architecture and Frameworks](<Project Architecture and Frameworks.md>) [stub] — **Stub — not researched yet.** Scope: Script architecture, module loaders, Rojo/Wally, roblox-ts, UI frameworks and ECS.
-- [Round-Based and Horror Systems](<Round-Based and Horror Systems.md>) [stub] — **Stub — not researched yet.** Scope: Lobby/intermission/round loops, role assignment, procedural rooms, AI chasers.
+- [Open Source Libraries](<Open Source Libraries.md>) [untested] — Libraries worth knowing, with their licences. Licences were read from the GitHub API on 28 October 2026 (from the imported licence note); check the repository again before you ship.
+- [Pet Egg and Gacha Systems](<Pet Egg and Gacha Systems.md>) [untested] — The server rolls from a weighted table, takes the price and gives the item in one step. Paid random items have policy rules.
+- [Project Architecture and Frameworks](<Project Architecture and Frameworks.md>) [untested] — One obvious home for every script, one server entry point and one client entry point. You do not need a framework to get that.
+- [Round-Based and Horror Systems](<Round-Based and Horror Systems.md>) [untested] — A server loop moves the match through intermission, round and results. Roles are picked on the server and told only to who should know.
 - [Security and Anti-Exploit](<Security and Anti-Exploit.md>) [researched] — Treat client messages as requests for server-owned decisions. Validate before mutating shared state or relaying an effect. This note is researched guidance reviewed 2026-11-02; it is not a tested anti
-- [Steal and Base Systems](<Steal and Base Systems.md>) [stub] — **Stub — not researched yet.** Scope: Plots/bases, income per second, offline earnings, stealing/carrying, locks and defense timers.
-- [Tower Defense Systems](<Tower Defense Systems.md>) [stub] — **Stub — not researched yet.** Scope: Pathing, waves, targeting, upgrades.
-- [Trading Systems](<Trading Systems.md>) [stub] — **Stub — not researched yet.** Scope: Two-sided trades with locks, confirmation, cooldowns and scam prevention.
+- [Steal and Base Systems](<Steal and Base Systems.md>) [untested] — Plots, items that earn money, and carrying another player's item home. Ownership changes only on the server, in one place.
+- [Tower Defense Systems](<Tower Defense Systems.md>) [untested] — Server owns enemies, waves and money. Enemies are numbers on the server (distance along a path); clients only draw them.
+- [Trading Systems](<Trading Systems.md>) [untested] — A trade changes two players' data. Lock both offers, confirm twice, swap in one step that cannot half happen.
 - [Buffers and Binary Data](<Buffers and Binary Data.md>) [unspecified, LihFolk] — `buffer` is a Luau type for a fixed-size, mutable block of raw bytes, with functions to read and write integers, floats, strings and bit fields at byte offsets. It replaces most uses of `string.pack`/
 - [CollectionService Patterns](<CollectionService Patterns.md>) [unspecified, LihFolk] — `CollectionService` turns tags into behaviour. Instead of copying a script into every lava brick, door, coin or enemy, you tag the instances and one module handles all of them: present ones at startup
 - [Error Handling - pcall xpcall and Promise Patterns](<Error Handling - pcall xpcall and Promise Patterns.md>) [unspecified, LihFolk] — [[Error Handling and Retries]] covers the foundations: how errors propagate per thread, which Roblox APIs fail at runtime, retry with backoff, timeouts, result types and a circuit breaker. This note g

@@ -17,9 +17,9 @@ Points to get right when building an RP game set in Norway. This note is written
 
 ## Emergency services
 
-- Emergency numbers in Norway: 110 fire, 112 police, 113 medical *(verify)*. Mirroring these in the [[MDT and Dispatch]] "call" UI helps immersion.
+- Emergency numbers in Norway: 110 fire, 112 police, 113 medical, 120 coastal radio (checked 2026-12-28, see [[Emergency Calls and Radio in Norway]]). Mirroring these in the [[MDT and Dispatch]] "call" UI helps immersion.
 - Dispatch is split by service in reality (fire, police and medical each have their own coordination centre) *(verify)*; for gameplay you can merge them into one dispatcher role.
-- Norwegian police duty and equipment rules differ from US-style RP. Check current rules before designing weapons and arrest mechanics *(verify)*, and decide deliberately whether you follow realism or common RP expectations.
+- Norwegian police duty and equipment rules differ from US-style RP. **Changed:** Norwegian police have been generally armed since 1 July 2025, and parliament wrote it into law in June 2026 ([government page](https://www.regjeringen.no/no/aktuelt/regjeringen-vil-lovfeste-generell-bevapning-av-politiet/id3155024/), checked 2026-12-28). Older guides that say "weapons locked in the car" are out of date. Look at the rules again before you design weapons and arrests, and decide deliberately whether you follow realism or common RP expectations.
 
 ## Vehicles and environment
 

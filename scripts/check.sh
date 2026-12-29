@@ -5,37 +5,68 @@ cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 BLENDER=${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}
 TOOLS=${ROKIT_BIN:-$HOME/.rokit/bin}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
 fail=0
 step() { echo "== $1"; }
 run() { if "$@"; then echo "ok"; else echo "FAILED: $*"; fail=1; fi; }
 
+# The steps do not depend on each other, so they run at the same time. Output is printed in order at the end.
+
+check_luau_tests() {
 step "Luau unit tests"
-( cd roblox-template && run luau tests/Guard.spec.luau )
+cd roblox-template && run luau tests/Guard.spec.luau && run luau tests/Kit.spec.luau
+return $fail
+}
 
+check_install() {
+step "Manual installer"
+run python3 -B scripts/test_install.py
+return $fail
+}
+
+check_note_code() {
+step "Luau code in vault notes"
+run python3 -I scripts/check_note_code.py
+return $fail
+}
+
+check_format() {
 step "StyLua format"
-( cd roblox-template && run "$TOOLS/stylua" --check src tests )
+cd roblox-template && run "$TOOLS/stylua" --check src tests
+return $fail
+}
 
+check_lint() {
 step "Selene lint"
-( cd roblox-template && run "$TOOLS/selene" src )
+cd roblox-template && run "$TOOLS/selene" src
+return $fail
+}
 
+check_types() {
 step "Luau type check (luau-lsp)"
 DEFS=${LUAU_DEFS:-$HOME/.cache/devos/globalTypes.d.luau}
 if [ -x "$TOOLS/luau-lsp" ] && [ -f "$DEFS" ]; then
-	tmp=$(mktemp -d)
-	( cd roblox-template && "$TOOLS/rojo" sourcemap -o "$tmp/sourcemap.json" >/dev/null \
-		&& run "$TOOLS/luau-lsp" analyze --platform roblox --sourcemap "$tmp/sourcemap.json" \
-			--definitions "@roblox=$DEFS" src )
-	rm -rf "$tmp"
+	cd roblox-template
+	"$TOOLS/rojo" sourcemap -o "$work/sourcemap.json" >/dev/null || fail=1
+	run "$TOOLS/luau-lsp" analyze --platform roblox --sourcemap "$work/sourcemap.json" \
+		--definitions "@roblox=$DEFS" src
 else
 	# defs come from github.com/JohnnyMorganz/luau-lsp scripts/globalTypes.d.luau
 	echo "SKIPPED: needs luau-lsp (rokit install) and $DEFS"
 fi
+return $fail
+}
 
+check_rojo_build() {
 step "Rojo build"
-tmp=$(mktemp -d)
-( cd roblox-template && run "$TOOLS/rojo" build -o "$tmp/template.rbxl" )
-rm -rf "$tmp"
+cd roblox-template
+run "$TOOLS/rojo" build -o "$work/template.rbxl"
+run "$TOOLS/rojo" build kit-test.project.json -o "$work/kit-test.rbxl"
+return $fail
+}
 
+check_blender() {
 step "Blender pipeline self-test"
 if [ -x "$BLENDER" ]; then
 	run "$BLENDER" -b --factory-startup --python-exit-code 1 \
@@ -44,17 +75,38 @@ if [ -x "$BLENDER" ]; then
 else
 	echo "SKIPPED: Blender not found at $BLENDER"
 fi
+return $fail
+}
 
+check_paths() {
 step "Repo paths named in docs and skills exist"
 missing=$(grep -rhoE '`(docs|blender|roblox-template|scripts|\.claude)/[A-Za-z0-9_./-]+`' CLAUDE.md README.md docs .claude \
 	| tr -d '`' | sort -u | while read -r p; do [ -e "$ROOT/$p" ] || echo "$p"; done)
 if [ -n "$missing" ]; then echo "FAILED: missing paths:"; echo "$missing"; fail=1; else echo "ok"; fi
+return $fail
+}
 
+check_secrets() {
 step "Secret patterns in tracked and staged files"
-hits=$(git ls-files -co --exclude-standard | grep -v '^scripts/check.sh$' \
-	| xargs grep -nIE '(gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,}|[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27})' 2>/dev/null)
-if [ -n "$hits" ]; then echo "FAILED: possible secrets:"; echo "$hits"; fail=1; else echo "ok"; fi
+# git grep handles spaces and quotes in file names; 1 means nothing found, anything else is a problem
+git grep --untracked -nIE -e '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,}|[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27})' -- . ':!scripts/check.sh' ':!.github/workflows/check.yml'
+case $? in
+1) echo "ok" ;;
+0) echo "FAILED: possible secrets (above)"; fail=1 ;;
+*) echo "FAILED: the scan did not run"; fail=1 ;;
+esac
+return $fail
+}
 
-echo
+CHECKS="luau_tests install note_code format lint types rojo_build blender paths secrets"
+for c in $CHECKS; do
+	( "check_$c" ) >"$work/$c.log" 2>&1 &
+	echo $! >"$work/$c.pid"
+done
+for c in $CHECKS; do
+	wait "$(cat "$work/$c.pid")" || fail=1
+	cat "$work/$c.log"
+	echo
+done
 [ $fail -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED"
 exit $fail

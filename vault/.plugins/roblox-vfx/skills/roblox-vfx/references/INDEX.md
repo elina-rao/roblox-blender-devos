@@ -1,14 +1,14 @@
 # roblox-vfx note index
 
-- [Combat and Ability VFX](<Combat and Ability VFX.md>) [stub] — **Stub — not researched yet.** Scope: Slashes, impact frames, shockwaves, debris, hit sparks, lightning, beams, screen effects and hit-stop.
+- [Combat and Ability VFX](<Combat and Ability VFX.md>) [untested] — Every attack effect has three parts: anticipation, impact, fade. The effect must show where the attack really hits.
 - [Environmental and Weather VFX](<Environmental and Weather VFX.md>) [researched] — Build atmosphere from a small number of visual jobs: distant mood, local movement, and readable landmarks. This research was reviewed 2026-11-02. The suggested scene recipes below are design exercises
 - [Particles and Beams Visual Study](<Particles and Beams Visual Study.md>) [researched] — An offline study board using selected examples from Roblox Creator Documentation. These are teaching examples, not screenshots of the games profiled in this vault.
-- [Reward and Rarity VFX](<Reward and Rarity VFX.md>) [stub] — **Stub — not researched yet.** Scope: Level-ups, coin bursts, rarity tiers from common to secret, aura pillars, confetti and egg hatches.
+- [Reward and Rarity VFX](<Reward and Rarity VFX.md>) [untested] — A reward effect tells the player how good the result was before they read it. One ladder of strength, used everywhere.
 - [VFX Fundamentals](<VFX Fundamentals.md>) [researched] — The building blocks of Roblox effects and the design rules that make them read well: the ParticleEmitter, Beam, Trail, Attachment, light, Highlight and post-processing classes, plus timing (anticipati
 - [VFX Implementation in Luau](<VFX Implementation in Luau.md>) [untested] — Original, typed Luau for the five things almost every top game needs: a template-cloning VFX player with auto-cleanup, a shockwave ring, a lightning beam, a Highlight hit flash, and a camera-shake hoo
 - [VFX MOC](<VFX MOC.md>) [researched] — Visual effects: what the top games do and how to build it. Researched: [[VFX of Top Games]], [[VFX Fundamentals]], [[VFX Packs and Marketplaces]], [[VFX Implementation in Luau]]. Notes marked `stub` a
 - [VFX Packs and Marketplaces](<VFX Packs and Marketplaces.md>) [researched] — Where Roblox developers get ready-made effects: paid packs on BuiltByBit, plugins and listings on the Creator Store and DevForum, small texture and pack sellers on itch.io, and open-source helpers on 
-- [VFX References](<VFX References.md>) [stub] — **Stub — not researched yet.** Scope: Categorized link library for the VFX folder.
+- [VFX References](<VFX References.md>) [untested] — Where to look when you build effects: official pages first, then the deep notes in this vault.
 - [VFX Textures and Flipbooks](<VFX Textures and Flipbooks.md>) [researched] — Choose the texture and animation to support one readable event. The guidance below was checked against official documentation on 2026-11-02; the exercises have not been built or measured in Studio.
 - [VFX of Top Games](<VFX of Top Games.md>) [researched] — For each of the 27 chart games ([[Top Games Chart 2026-11-02]]) this note lists the signature visual effect the game is known for and how that effect is most likely built in Roblox. Build descriptions
 - [VFX Pack Board](<VFX Pack Board.md>) [researched] — 100 VFX references: Roblox Creator Store VFX/particle pack thumbnails and YouTube thumbnails of VFX pack and showcase videos. Each entry links its source so you can open the pack or watch the effect i

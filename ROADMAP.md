@@ -27,7 +27,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 | Item | Status |
 |---|---|
 | Vault of about 1,566 notes, 0 check errors (2026-12-14) | DONE |
-| Cross-community synthesis notes | PLANNED |
+| Cross-community synthesis | IN PROGRESS: first pass in `docs/mission/CROSS_COMMUNITY_SYNTHESIS.md`; P1, P3, P4 applied, P2 deferred. Vault notes PLANNED |
 | Index linking skills, prompts, resources and notes | PLANNED |
 
 ## Skills
@@ -44,7 +44,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 | Item | Status |
 |---|---|
 | First read-only Discord pass (4 communities, attachments not opened) | DONE |
-| Deep read-only pass (user chose full, ADR-20) | PLANNED |
+| Deep read-only pass (user chose full, ADR-20) | PAUSED 2026-12-15 (ADR-21), not completed: bounded pass done at list/top level 2026-12-15; deep thread reads and other servers remain |
 | Resource inventory with statuses (DISCOVERED to VERIFIED) | PLANNED |
 | Downloads | BLOCKED until the user approves each batch |
 
@@ -52,7 +52,7 @@ A release needs a passing `scripts/check.sh`, a dated `CHANGELOG.md` section, a 
 
 | Item | Status |
 |---|---|
-| Blender validator and FBX export, 28 self-tests | DONE |
+| Blender validator and FBX export, 175 self-tests | DONE |
 | Rojo template, Guard module, 16 Luau tests, 2-player Studio test | DONE |
 | Building standard walk-tested in Studio | DONE |
 | Reference-photo workflow on a real building | PLANNED: needs photos from the user |

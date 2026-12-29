@@ -56,5 +56,6 @@ The reviewed izzyfrm repository is a media collection, not an installable plugin
 - [[Troubleshooting Index]] — symptom-based starting points with uncertainty preserved.
 - [[Evidence and Quality Review]] · [[Evidence Record]] — explicit evidence and acceptance results.
 
+- [[Public Vaults and Skill Packs Compared 2026-12-28]]: which public packs to adopt, adapt, watch or skip
 
 Links: [[Reference Workflows MOC]] · [[Visual References MOC]] · [[00 Home]]

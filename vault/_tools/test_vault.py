@@ -1,6 +1,9 @@
 """Regression checks use isolated temporary vaults, never the user's notes."""
 import hashlib
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,6 +27,24 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(hits[0]['title'], 'Data Saving')
         self.assertEqual(hits[0]['status'], 'stub')
         self.assertEqual(search(self.root, '!!!'), [])
+
+    def test_own_notes_folder_is_searched_with_the_vault(self):
+        tool = Path(__file__).with_name('vault.py')
+        own = self.root / 'My Notes'
+        own.mkdir()
+        (own / 'Båt.md').write_text('The combat boat does 47 studs.', encoding='utf-8')
+
+        def run(folder, *args):
+            env = {**os.environ, 'DEVOS_MY_NOTES': str(folder)}
+            return subprocess.run([sys.executable, '-I', str(tool), *args], env=env, capture_output=True, encoding='utf-8')
+        found = run(own, 'search', 'combat boat').stdout
+        self.assertTrue(found.startswith('Båt [status: YOUR NOTE]'), found[:200])
+        self.assertIn('[status: ', found.split('YOUR NOTE', 1)[1])  # the vault's own results follow
+        self.assertIn('47 studs', run(own, 'read', found.splitlines()[1]).stdout)
+        missing = run(self.root / 'nowhere', 'search', 'combat')
+        self.assertEqual(missing.returncode, 0)
+        self.assertIn('not a folder', missing.stderr)
+        self.assertNotIn('No matching notes', missing.stdout)
 
     def test_section_stops_at_peer_and_ignores_fenced_heading(self):
         self.note('Example', '# Example\n## First\nbody\n```text\n## Fake\n```\n### Child\nchild\n## Second\nother')
