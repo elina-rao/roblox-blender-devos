@@ -64,6 +64,8 @@ FBX import test in Studio (uploads), voice radio listening test with two people,
 ## Release 1.1.0 (2026-12-29, branch release/1.1.0)
 - Contains PR 9, PR 5 and, through PR 5, all four commits of PR 4 (documents only: research summary, reference-workflow additions, Studio checklist, pause of automated Discord research). Conflicts in the workflow file, changelog and README are fixed.
 - Tested: edited 1.0.0 vault and a copy of a real vault updated to the built zip, no user content lost, rollback exact; clean update equals a fresh 1.1.0; plugin 1.0.0 to 1.1.0 in an isolated Claude setup.
-- Open: owner's OK to merge; a real `claude` run of the "own notes" README steps (terminal login had expired).
+- Own-notes test in real Claude Code, 2026-12-29: the first README text failed (Claude skipped the official vault). Better wording gave 3 of 4, 3 of 4 and 5 of 6 runs. Fixed by letting the vault search cover both (`DEVOS_MY_NOTES`): 6 of 6.
+- Open: owner's OK to merge, because a test failed on the way.
+- Next phase must also cover: every skill, script and install path in Claude Code and Codex, on macOS and Windows (GitHub Windows runners).
 - After the merge: tag v1.1.0, build with `scripts/build_vault_release.sh`, attach the zip and `update.py`.
 - Then: plan for the next phase, wait for the owner's go. Inputs: vault-inbox folder (did not exist on 2026-12-29), past research, public links. No Discord access.

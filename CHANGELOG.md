@@ -8,6 +8,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 ## [1.1.0] - 2026-12-29
 
 ### Added
+- Vault search can cover your own notes too: set `DEVOS_MY_NOTES` to your folder. README steps included.
 - Coverage map of 81 Roblox feature areas, five guides for the gaps, and the thirteen empty coding and VFX notes written out, with their pure logic run by `scripts/check.sh`.
 - `roblox-template/src/shared/Kit/`: 15 modules for boats, sea, towing, helicopters, dispatch, casualties, fire and more, with unit tests and Studio checks.
 - Engine guides, rescue and FiveM notes, a Blender 5 changes note and a comparison of public packs.
@@ -36,6 +37,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - ADR-09 status corrected to match the 2026-12-14 verified Studio MCP connection.
 
 ### Fixed
+- `vault-research` no longer tells the agent to `cd` into the vault. Claude Code blocked that from a game folder.
 - `blender/devos_asset.py` counts triangles and sizes after modifiers, as the exporters write them. A 12-triangle cube with a subdivision modifier used to pass and export 49,152 triangles. Assets that export with no triangles are now rejected.
 - `blender/devos_asset.py` rejects scenes whose Unit Scale is not 1, and the FBX export no longer applies it. A 4-stud cube at Unit Scale 0.01 used to pass and export at 0.04 studs. Set Unit Scale to 1 in files that now fail.
 - `blender/devos_asset.py` checks and exports only the collection named `EXPORT` when the file has one, as the pipeline doc already said. Reference objects used to ship too. Without that collection the whole scene still ships, and the new report field `scope` says which was used. Files with an `EXPORT` collection that rely on objects outside it need those moved in. An `EXPORT` collection that is empty or unticked is an error; it does not fall back to the whole scene.
