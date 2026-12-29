@@ -1,6 +1,6 @@
 # Updating your vault
 
-Status: reviewed and hardened on 2026-12-15. Tested with 40 unit tests (including damaged and malicious zips, interrupted updates, killed processes and failed rollbacks), and on copies of a real 1.0.0 vault: a bootstrap from 1.0.0 with the real GitHub download, a second update, and a `kill -9` halfway through a 2,852-file update followed by a rollback. Windows and Linux are covered by CI (`updater` job). No real release after 1.0.0 exists yet, so no user has run it on a live update.
+Status: reviewed and hardened on 2026-12-15. Tested with 40 unit tests (including damaged and malicious zips, interrupted updates, killed processes and failed rollbacks), and on copies of a real 1.0.0 vault: a bootstrap from 1.0.0 with the real GitHub download, a second update, and a `kill -9` halfway through a 2,852-file update followed by a rollback. Windows and Linux are covered by CI (`updater` job). Tested again on 2026-12-29 with the built 1.1.0 zip: an edited 1.0.0 vault (every note the release changes was also edited) and a copy of a real, heavily used vault. No user content was lost, and `rollback` restored every file.
 
 This guide is for people who installed the vault from a release zip, opened it in Obsidian and changed it. The updater brings in the new official files and keeps your work.
 

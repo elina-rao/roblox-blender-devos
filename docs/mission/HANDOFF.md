@@ -60,3 +60,10 @@ FBX import test in Studio (uploads), voice radio listening test with two people,
 - Update checker idea: fetch `https://create.roblox.com/docs/llms.txt`, `https://create.roblox.com/docs/best-practices.json` and `https://create.roblox.com/docs/en-us/updates/<date>.md`, compare with a saved snapshot, and print new pages, new features and notes that use a deprecated API. Standard library only. Say how to run it in the README. PR #5 already updates the vault itself.
 - The Documents vault has generated duplicates (" 2.md", " 3.md") in `.plugins/` from iCloud. Report them, do not delete.
 - Studio testing: use a separate window with a file in the scratch folder. Never touch the owner's open place "Place2".
+
+## Release 1.1.0 (2026-12-29, branch release/1.1.0)
+- Contains PR 9, PR 5 and, through PR 5, all four commits of PR 4 (documents only: research summary, reference-workflow additions, Studio checklist, pause of automated Discord research). Conflicts in the workflow file, changelog and README are fixed.
+- Tested: edited 1.0.0 vault and a copy of a real vault updated to the built zip, no user content lost, rollback exact; clean update equals a fresh 1.1.0; plugin 1.0.0 to 1.1.0 in an isolated Claude setup.
+- Open: owner's OK to merge; a real `claude` run of the "own notes" README steps (terminal login had expired).
+- After the merge: tag v1.1.0, build with `scripts/build_vault_release.sh`, attach the zip and `update.py`.
+- Then: plan for the next phase, wait for the owner's go. Inputs: vault-inbox folder (did not exist on 2026-12-29), past research, public links. No Discord access.
