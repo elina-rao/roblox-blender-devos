@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Install the Dev OS skills without /plugin: write them into your Claude Code skills folder.
+"""Install the Dev OS skills without a plugin: write them into your Claude Code or Codex skills folder.
 
     python3 scripts/install.py                  # into ~/.claude/skills
+    python3 scripts/install.py --codex          # into ~/.agents/skills, for Codex
     python3 scripts/install.py --target DIR     # somewhere else
     python3 scripts/install.py --remove         # take them out again
 
@@ -42,7 +43,9 @@ def backup(file: pathlib.Path) -> None:
 
 def main(argv: list) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
-    parser.add_argument("--target", type=pathlib.Path, default=pathlib.Path.home() / ".claude/skills")
+    place = parser.add_mutually_exclusive_group()
+    place.add_argument("--target", type=pathlib.Path, default=pathlib.Path.home() / ".claude/skills")
+    place.add_argument("--codex", dest="target", action="store_const", const=pathlib.Path.home() / ".agents/skills")
     parser.add_argument("--remove", action="store_true")
     args = parser.parse_args(argv)
     skipped = 0
@@ -75,7 +78,7 @@ def main(argv: list) -> int:
         file.write_text(text, encoding="utf-8")
         print(f"installed  {name}")
     if not args.remove:
-        print(f"\nSkills are in {args.target}. Start a new Claude Code session to use them.")
+        print(f"\nSkills are in {args.target}. Start a new session to use them.")
     return 1 if skipped else 0
 
 

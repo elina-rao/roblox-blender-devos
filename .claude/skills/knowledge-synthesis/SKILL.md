@@ -2,7 +2,7 @@
 name: knowledge-synthesis
 description: Combine findings from several sources (communities, repos, vault notes, docs) into evidence-labelled conclusions, spot contradictions and outdated advice, and turn them into vault notes, skills or standards. Use for "synthesise the research", "compare these approaches", "what is the best practice for X across sources".
 ---
-Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
+Paths below are relative to the Dev OS root. In the Claude Code plugin that is `${CLAUDE_PLUGIN_ROOT}`. Otherwise it is the folder that contains the `.claude/skills/` folder this file is in.
 
 # Knowledge synthesis
 

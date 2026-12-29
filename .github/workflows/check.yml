@@ -39,8 +39,33 @@ jobs:
           status=0
           git grep -nIE -e '(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abp]-[A-Za-z0-9-]{10,})' -- . ':!scripts/check.sh' ':!.github/workflows/check.yml' || status=$?
           [ "$status" -eq 1 ]
+  apps:
+    # The README's install, update and own-notes steps in the real programs. No login and no model: see the script.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the test updates from the tag v1.0.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm install -g @anthropic-ai/claude-code @openai/codex
+      - name: Claude Code
+        if: always()
+        run: python -I scripts/test_portability.py claude
+      - name: Codex
+        if: always()
+        run: python -I scripts/test_portability.py codex
+      - name: Session-start hint in PowerShell (Claude Code without Git Bash)
+        if: always() && runner.os == 'Windows'
+        shell: powershell
+        run: if (-not ((cat "$PWD/hooks/session-start.md") -match 'Roblox Dev OS')) { exit 1 }
   updater:
-    # The vault updater runs on users' own machines: test it where they are.
+    # The vault tools and the installer run on users' own machines: test them where they are.
     strategy:
       fail-fast: false
       matrix:
@@ -52,5 +77,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Updater tests
-        run: python -I -m unittest discover -s vault/_tools -p test_update.py -v
+      - name: Vault tool and updater tests
+        run: python -I -m unittest discover -s vault/_tools -p 'test_*.py' -v
+      - name: Vault check
+        run: python -I vault/_tools/vault.py check
+      - name: Installer tests
+        run: python -B scripts/test_install.py

@@ -2,7 +2,7 @@
 name: community-research
 description: Read Discord or other chat communities for Roblox and Blender development knowledge, read-only, and record what was covered. Use for "research the Discord servers", "what do creators say about X", "map this server", "find shared resources in the community".
 ---
-Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
+Paths below are relative to the Dev OS root. In the Claude Code plugin that is `${CLAUDE_PLUGIN_ROOT}`. Otherwise it is the folder that contains the `.claude/skills/` folder this file is in.
 
 # Community research
 

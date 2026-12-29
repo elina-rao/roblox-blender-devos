@@ -2,7 +2,7 @@
 name: resource-inspection
 description: Inventory and safely inspect downloaded or linked resources (zip, 7z, rar, tar, nested archives, GitHub repos, skill packs, Obsidian vaults, Blender add-ons, Roblox plugins and libraries), including licence, attribution and security review. Use for "inspect this zip", "is this safe to use", "can we reuse this", "add this to the resource inventory".
 ---
-Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
+Paths below are relative to the Dev OS root. In the Claude Code plugin that is `${CLAUDE_PLUGIN_ROOT}`. Otherwise it is the folder that contains the `.claude/skills/` folder this file is in.
 
 # Resource inspection
 

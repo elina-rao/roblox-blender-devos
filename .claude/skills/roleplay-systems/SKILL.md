@@ -1,8 +1,8 @@
 ---
 name: roleplay-systems
-description: Design or review systems for a realistic Roblox city roleplay game: jobs, police, EMS, fire, crime, dispatch/MDT, economy, housing, vehicles, permissions, onboarding. Use for "RP game", "police system", "economy balance", "job design", "why is my server empty", or planning an RP feature.
+description: 'Design or review systems for a realistic Roblox city roleplay game: jobs, police, EMS, fire, crime, dispatch/MDT, economy, housing, vehicles, permissions, onboarding. Use for "RP game", "police system", "economy balance", "job design", "why is my server empty", or planning an RP feature.'
 ---
-Paths below are relative to the Dev OS root: `${CLAUDE_PLUGIN_ROOT}` when this skill comes from the plugin, otherwise this repo's root.
+Paths below are relative to the Dev OS root. In the Claude Code plugin that is `${CLAUDE_PLUGIN_ROOT}`. Otherwise it is the folder that contains the `.claude/skills/` folder this file is in.
 
 # Roleplay systems
 
