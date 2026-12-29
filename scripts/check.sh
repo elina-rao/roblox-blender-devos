@@ -15,7 +15,7 @@ run() { if "$@"; then echo "ok"; else echo "FAILED: $*"; fail=1; fi; }
 
 check_luau_tests() {
 step "Luau unit tests"
-cd roblox-template && run luau tests/Guard.spec.luau && run luau tests/Kit.spec.luau
+cd roblox-template && run luau tests/Guard.spec.luau && run luau tests/Kit.spec.luau && run python3 -I tests/test_publish_place.py
 return $fail
 }
 
@@ -63,6 +63,7 @@ step "Rojo build"
 cd roblox-template
 run "$TOOLS/rojo" build -o "$work/template.rbxl"
 run "$TOOLS/rojo" build kit-test.project.json -o "$work/kit-test.rbxl"
+run "$TOOLS/rojo" build parallel-test.project.json -o "$work/parallel-test.rbxl"
 return $fail
 }
 

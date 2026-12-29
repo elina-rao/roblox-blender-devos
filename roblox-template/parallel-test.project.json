@@ -1,0 +1,23 @@
+{
+  "name": "ParallelTest",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "ParallelTest": {
+        "$path": "tests/studio/parallel/ParallelTest.server.luau"
+      },
+      "Worker": {
+        "$className": "Actor",
+        "Script": {
+          "$path": "tests/studio/parallel/Worker.server.luau",
+          "$properties": {
+            "Enabled": false
+          }
+        }
+      },
+      "Heights": {
+        "$path": "tests/studio/parallel/Heights.luau"
+      }
+    }
+  }
+}

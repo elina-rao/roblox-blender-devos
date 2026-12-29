@@ -1,8 +1,11 @@
 --!strict
 -- Run: luau tests/Kit.spec.luau   (from roblox-template/)
+local Behavior = require("../src/shared/Kit/Behavior")
 local Casualty = require("../src/shared/Kit/Casualty")
 local Dispatch = require("../src/shared/Kit/Dispatch")
 local Fire = require("../src/shared/Kit/Fire")
+local Pack = require("../src/shared/Kit/Pack")
+local Rooms = require("../src/shared/Kit/Rooms")
 local Sea = require("../src/shared/Kit/Sea")
 local Search = require("../src/shared/Kit/Search")
 
@@ -119,5 +122,131 @@ for _ = 1, 4000 do
 	Fire.tick(grid, 0.25, { x = 0, y = 0 })
 end
 assert(Fire.burning(grid) == 0, "a fire without fuel dies")
+
+-- Pack: every value comes back within the stated precision, and bad data gives nil instead of an error.
+local layout = {
+	{ name = "id", bits = 10, min = 0, max = 1023 },
+	{ name = "x", bits = 16, min = -2048, max = 2048 },
+	{ name = "yaw", bits = 8, min = 0, max = 360 },
+	{ name = "health", bits = 7, min = 0, max = 100 },
+	{ name = "alarm", bits = 1, min = 0, max = 1 },
+}
+local units = {}
+for i = 1, 37 do
+	units[i] = { id = i, x = i * 91.37 - 1700, yaw = i * 9.1, health = i * 2.5, alarm = i % 2 }
+end
+local packed = Pack.encode(layout, units)
+assert(buffer.len(packed) == math.ceil(42 * 37 / 8), "42 bits per row")
+local unpacked = assert(Pack.decode(layout, packed, 37))
+for i, unit in units do
+	for _, field in layout do
+		near((unpacked :: any)[i][field.name], (unit :: any)[field.name], Pack.precision(field) + 1e-9)
+	end
+end
+local outside = assert(
+	Pack.decode(layout, Pack.encode(layout, { { id = 5000, x = -9999, yaw = 0, health = 50, alarm = 0 } }), 1)
+)
+assert(outside[1].id == 1023 and outside[1].x == -2048, "values outside the range are clamped")
+assert(
+	Pack.decode(layout, packed, 36) == nil
+		and Pack.decode(layout, "text", 1) == nil
+		and Pack.decode(layout, packed, -1) == nil
+)
+assert(
+	not pcall(Pack.encode, layout, { { id = 0 / 0, x = 0, yaw = 0, health = 0, alarm = 0 } }),
+	"NaN is refused"
+)
+
+-- Behavior: a guard patrols, chases when it sees someone, and drops the patrol cleanly.
+type Guard = { sees: boolean, walked: number, stopped: number, shouted: number, chased: number }
+local function guardTree()
+	return Behavior.choose({
+		Behavior.sequence({
+			Behavior.condition(function(npc: Guard)
+				return npc.sees
+			end),
+			Behavior.action(function(npc: Guard)
+				npc.chased += 1
+				return "running"
+			end),
+		}),
+		Behavior.cooldown(
+			2,
+			Behavior.action(function(npc: Guard)
+				npc.shouted += 1
+				return "success"
+			end)
+		),
+		Behavior.action(function(npc: Guard)
+			npc.walked += 1
+			return "running"
+		end, function(npc: Guard)
+			npc.stopped += 1
+		end),
+	})
+end
+local guard: Guard = { sees = false, walked = 0, stopped = 0, shouted = 0, chased = 0 }
+local tree = guardTree()
+for _ = 1, 5 do
+	tree.tick(guard, 0.5)
+end
+assert(guard.shouted == 2 and guard.walked == 3, "shouts every 2 seconds and walks in between")
+tree.tick(guard, 0.5)
+guard.sees = true
+tree.tick(guard, 0.5)
+assert(guard.chased == 1 and guard.stopped >= 1, "seeing someone interrupts the walk")
+local other: Guard = { sees = false, walked = 0, stopped = 0, shouted = 0, chased = 0 }
+guardTree().tick(other, 0.5)
+assert(other.shouted == 1, "a second NPC has its own tree")
+local steps = {}
+local line = Behavior.sequence({
+	Behavior.action(function(_: any)
+		table.insert(steps, "a")
+		return "success"
+	end),
+	Behavior.action(function(_: any)
+		table.insert(steps, "b")
+		return if #steps < 4 then "running" else "success"
+	end),
+})
+assert(line.tick(nil, 0) == "running" and line.tick(nil, 0) == "running" and line.tick(nil, 0) == "success")
+assert(table.concat(steps) == "abbb", "goes on where it was: " .. table.concat(steps))
+
+-- Rooms: 300 floors. Same seed same floor, right sizes, no overlap, every room reachable.
+for seed = 1, 300 do
+	local width, depth = 32 + seed % 5 * 8, 24 + seed % 7 * 4
+	local rooms, doors = Rooms.split(width, depth, 12, seed, 4)
+	local again = Rooms.split(width, depth, 12, seed, 4)
+	assert(#rooms == #again and rooms[1].width == again[1].width, "same seed, same floor")
+	local area = 0
+	for i, room in rooms do
+		assert(
+			room.width >= 12 and room.depth >= 12 and room.width % 4 == 0 and room.depth % 4 == 0,
+			"room size"
+		)
+		area += room.width * room.depth
+		for j = i + 1, #rooms do
+			local b = rooms[j]
+			local apart = room.x + room.width <= b.x
+				or b.x + b.width <= room.x
+				or room.z + room.depth <= b.z
+				or b.z + b.depth <= room.z
+			assert(apart, "rooms overlap")
+		end
+	end
+	assert(area == width * depth, "rooms fill the floor")
+	local reached, open = { [rooms[1]] = true }, true
+	while open do
+		open = false
+		for _, door in doors do
+			if reached[door.a] ~= reached[door.b] then
+				reached[door.a], reached[door.b], open = true, true, true
+			end
+		end
+	end
+	for _, room in rooms do
+		assert(reached[room], `seed {seed}: a room cannot be reached`)
+	end
+end
 
 print("kit: all tests passed")

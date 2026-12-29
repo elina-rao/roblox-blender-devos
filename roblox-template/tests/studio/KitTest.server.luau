@@ -328,6 +328,62 @@ groups.review = function()
 	)
 end
 
+groups.advanced = function()
+	local Pack = require(Kit.Pack) :: any
+	local layout =
+		{ { name = "x", bits = 16, min = -2048, max = 2048 }, { name = "on", bits = 1, min = 0, max = 1 } }
+	local packed = Pack.encode(layout, { { x = 12.5, on = 1 }, { x = -700, on = 0 } })
+	local rows = Pack.decode(layout, packed, 2)
+	check(
+		"packed rows",
+		buffer.len(packed) == 5 and math.abs(rows[2].x + 700) < 0.04,
+		`{buffer.len(packed)} bytes`
+	)
+
+	-- Build a generated floor with real walls and let the engine find a way from the first room to every other.
+	local Rooms = require(Kit.Rooms) :: any
+	local at = Vector3.new(3000, 10, 0)
+	local rooms, doors = Rooms.split(80, 60, 16, 7, 4)
+	local floor = block(Vector3.new(80, 1, 60), at + Vector3.new(40, -0.5, 30))
+	floor.Anchored = true
+	local function wall(x: number, z: number, along: string)
+		for _, door in doors do
+			if door.along == along and math.abs(door.x - x) < 2.1 and math.abs(door.z - z) < 2.1 then
+				return
+			end
+		end
+		local size = if along == "x" then Vector3.new(2, 10, 1) else Vector3.new(1, 10, 2)
+		block(size, at + Vector3.new(x, 5, z)).Anchored = true
+	end
+	for _, room in rooms do
+		for x = room.x + 1, room.x + room.width - 1, 2 do
+			wall(x, room.z, "x")
+			wall(x, room.z + room.depth, "x")
+		end
+		for z = room.z + 1, room.z + room.depth - 1, 2 do
+			wall(room.x, z, "z")
+			wall(room.x + room.width, z, "z")
+		end
+	end
+	task.wait(3) -- the navigation mesh needs a moment
+	local function middle(room: any): Vector3
+		return at + Vector3.new(room.x + room.width / 2, 1, room.z + room.depth / 2)
+	end
+	local reached = 0
+	local path = game:GetService("PathfindingService"):CreatePath({ AgentRadius = 1.5, AgentCanJump = false })
+	for i = 2, #rooms do
+		path:ComputeAsync(middle(rooms[1]), middle(rooms[i]))
+		if path.Status == Enum.PathStatus.Success then
+			reached += 1
+		end
+	end
+	check(
+		"generated rooms can be walked",
+		reached == #rooms - 1,
+		`{reached} of {#rooms - 1} rooms, {#doors} doors`
+	)
+end
+
 local waiting = 0
 for name, group in groups do
 	waiting += 1

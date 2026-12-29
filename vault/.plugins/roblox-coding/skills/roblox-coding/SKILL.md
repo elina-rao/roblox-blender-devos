@@ -7,7 +7,7 @@ description: "Roblox Luau engineering: architecture, data saving, remotes, anti-
 
 Roblox Luau engineering: architecture, data saving, remotes, anti-exploit, performance, genre systems, physics and an API atlas. Use when writing, reviewing or debugging Roblox Luau code.
 
-This skill bundles 570 notes from the Roblox Obsidian Vault under `references/`.
+This skill bundles 578 notes from the Roblox Obsidian Vault under `references/`.
 
 ## How to use
 

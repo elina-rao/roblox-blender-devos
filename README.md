@@ -381,7 +381,9 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |
 | Vault | 1,606 notes, 0 check errors, 30 media files match their checksums (2026-12-28) |
-| Gameplay modules in `Kit/` | Unit tests pass; 25 checks passed in Studio 0.751 (2026-12-29). Radio needs a test with two real players |
+| Gameplay modules in `Kit/` | Unit tests pass; 27 checks passed in Studio 0.751 (2026-12-29). Radio needs a test with two real players |
+| Parallel Luau, React-Lua and Fusion examples | Ran in Studio on one Mac (2026-12-29). Not on a phone or a live server |
+| `publish_place.py` | Tested against a local stand-in. It has not uploaded to Roblox yet |
 | Code in the newest vault notes | Pure logic runs with the `luau` tool; engine code is only compiled |
 | Manual install | Tested on macOS from a clone and from a zip into an empty folder. Not tested on Windows |
 

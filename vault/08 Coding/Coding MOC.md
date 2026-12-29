@@ -7,33 +7,41 @@ status: researched
 
 # Coding MOC
 
-Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Ten notes remain stubs; none of this research establishes a tested implementation. Luau reference examples already live in [[UI Implementation in Luau]], [[Animation Implementation in Luau]], [[Audio Implementation in Luau]] and [[VFX Implementation in Luau]].
+Code architecture and genre systems. `verified` means the code was run where the note says so, `untested` that it has not run in a live place, `researched` that it was written from sources. More examples: [[UI Implementation in Luau]], [[Animation Implementation in Luau]], [[Audio Implementation in Luau]] and [[VFX Implementation in Luau]].
 
 | Note | Status |
 |---|---|
-| [[Code Performance and Optimization]] | stub |
+| [[Automatic Checks and Publishing]] | untested |
+| [[Behavior Trees for NPCs]] | untested |
+| [[Code Performance and Optimization]] | untested |
 | [[Coding References]] | researched |
-| [[Combat Systems]] | stub |
+| [[Combat Systems]] | untested |
 | [[Data Saving and Player Profiles]] | researched |
-| [[Fishing Systems]] | stub |
+| [[Fishing Systems]] | untested |
+| [[Luau Types in Practice]] | verified |
 | [[Networking and Remotes]] | researched |
-| [[Open Source Libraries]] | stub |
-| [[Pet Egg and Gacha Systems]] | stub |
-| [[Project Architecture and Frameworks]] | stub |
-| [[Round-Based and Horror Systems]] | stub |
+| [[Open Source Libraries]] | untested |
+| [[Packing State into Buffers]] | verified |
+| [[Parallel Luau With Actors]] | verified |
+| [[Pet Egg and Gacha Systems]] | untested |
+| [[Procedural Floor Plans]] | verified |
+| [[Project Architecture and Frameworks]] | untested |
+| [[React-Lua and Fusion]] | verified |
+| [[Reading the MicroProfiler]] | researched |
+| [[Round-Based and Horror Systems]] | untested |
 | [[Security and Anti-Exploit]] | researched |
-| [[Steal and Base Systems]] | stub |
-| [[Tower Defense Systems]] | stub |
-| [[Trading Systems]] | stub |
+| [[Steal and Base Systems]] | untested |
+| [[Tower Defense Systems]] | untested |
+| [[Trading Systems]] | untested |
 
 ## Reference-driven implementation
 
-[[Reference Workflows MOC]] provides task briefs that connect design evidence to implementation. The system notes above retain their existing stub status; these briefs do not supply or verify runnable code.
+[[Reference Workflows MOC]] provides task briefs that connect design evidence to implementation. The briefs do not supply or verify runnable code.
 
 
 ## Feature contracts and test evidence
 
-Use [[Feature Triage and Build Contract]] and [[Feature Build Contract]] to specify a complete behavior and its client/server ownership. [[Device and Multiplayer Test Plan]] and [[Playtest Record]] record actual runtime checks. These are planning/evidence documents; refer to the status table above for researched notes and remaining stubs.
+Use [[Feature Triage and Build Contract]] and [[Feature Build Contract]] to specify a complete behavior and its client/server ownership. [[Device and Multiplayer Test Plan]] and [[Playtest Record]] record actual runtime checks. These are planning/evidence documents; the status table above shows what has been run.
 
 ## Search and validation
 

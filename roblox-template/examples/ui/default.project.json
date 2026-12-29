@@ -1,0 +1,15 @@
+{
+  "name": "UiExample",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Ui": {
+        "$className": "Folder",
+        "Packages": { "$path": "Packages" },
+        "ShopReact": { "$path": "src/ShopReact.luau" },
+        "ShopFusion": { "$path": "src/ShopFusion.luau" }
+      }
+    },
+    "StarterPlayer": { "StarterPlayerScripts": { "UiTest": { "$path": "src/UiTest.client.luau" } } }
+  }
+}
