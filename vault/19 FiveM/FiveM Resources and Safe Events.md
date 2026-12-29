@@ -25,12 +25,12 @@ server_script 'server.lua'
 local last = {}
 RegisterNetEvent('rescue:treat', function(target)
 	local src = source
-	if type(target) ~= 'number' or target == src then return end
+	if type(target) ~= 'number' or target % 1 ~= 0 or target < 1 or target == src then return end
 	if last[src] and GetGameTimer() - last[src] < 3000 then return end
 	last[src] = GetGameTimer()
 	if not IsOnDuty(src, 'ambulance') then return end -- your framework's server-side check
 	local me, them = GetPlayerPed(src), GetPlayerPed(target)
-	if them == 0 or #(GetEntityCoords(me) - GetEntityCoords(them)) > 3.0 then return end
+	if me == 0 or them == 0 or #(GetEntityCoords(me) - GetEntityCoords(them)) > 3.0 then return end
 	Heal(target)
 end)
 AddEventHandler('playerDropped', function() last[source] = nil end)
@@ -50,7 +50,9 @@ AddEventHandler('playerDropped', function() last[source] = nil end)
 - Installing leaked or "free premium" resources. They often hold a back door.
 
 ## How to test
-From a second client, trigger the event with a wrong target, from far away, off duty and ten times a second. Nothing may happen. **Not run here**: there is no FiveM server on this machine. For an audit there is an installed skill, `fivem-security-audit`.
+From a second client, trigger the event with a wrong target, from far away, off duty and ten times a second. Nothing may happen.
+
+The rules above were run with stand-ins for the FiveM functions: wrong values, too far away, off duty, ten quick calls, and leaving the server. The full resource and its test are in the repository, in `docs/examples/fivem-treat/`. **Not run on a FiveM server.** For an audit there is an installed skill, `fivem-security-audit`.
 
 ## References
 - [Secure your events](https://docs.fivem.net/docs/developers/server-security/) — official docs · opened 2026-12-28

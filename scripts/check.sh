@@ -16,6 +16,7 @@ run() { if "$@"; then echo "ok"; else echo "FAILED: $*"; fail=1; fi; }
 check_luau_tests() {
 step "Luau unit tests"
 cd roblox-template && run luau tests/Guard.spec.luau && run luau tests/Kit.spec.luau && run python3 -I tests/test_publish_place.py
+cd "$ROOT/docs/examples/fivem-treat" && cat world.luau server.lua checks.luau > "$work/treat.luau" && run luau "$work/treat.luau"
 return $fail
 }
 

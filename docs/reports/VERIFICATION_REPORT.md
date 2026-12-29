@@ -96,6 +96,35 @@ Review of `vault/_tools/update.py` before merge. "Verified" means a test or run 
 
 Not verified here: a run on a real Windows machine (CI only), a real release after 1.0.0, iCloud or OneDrive placeholder files, and Obsidian running during an update (the guide says to close it).
 
+## Release 1.1.0 (2026-12-29)
+
+Release: https://github.com/elina-rao/roblox-blender-devos/releases/tag/v1.1.0, tag on merge commit `ddb8ffb`. Its files are identical to the tested commit `4947a4d`.
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `Roblox-DevOS-Vault-1.1.0.zip` | 102,112,964 bytes | `626424f1277cfd456e0f6ad5b6236690120700ab3150d302cd7c5b3a347678a7` |
+| `update.py` | 40,728 bytes | `78a84c5eaabdc5af3dcccdc58b4969b34fc1b660241576d1ad135b0b995f34ff` |
+
+**Before publishing**
+
+| Check | Result |
+|---|---|
+| CI, all 7 required jobs (static checks; updater on Linux, Windows and macOS with Python 3.10 and 3.13) | Pass: [run 52512184737, attempt 4](https://github.com/elina-rao/roblox-blender-devos/actions/runs/52512184737). Earlier attempts had no macOS machine available |
+| Update an edited 1.0.0 vault | 27 of the user's files untouched, 14 merged, 9 conflicts kept as the user's version, **0 lost**; rollback leaves 0 differences |
+| Update a copy of a real, heavily edited vault | 24,389 untouched, 2 merged, 3 conflicts, **0 lost**; rollback leaves 0 differences |
+| Does the update add errors to `vault.py check`? | 0 new errors in both. The errors the check reports there were in the test vaults already |
+| Update a clean 1.0.0 vault | 3,023 files, 0 differ from a fresh 1.1.0 |
+
+**After publishing, with the public files**
+
+| Check | Result |
+|---|---|
+| 1.0.0 vault with the public `update.py` | Updated to 1.1.0; an edit was merged, an own note kept |
+| Codex, fresh install in an empty profile | Gets 1.1.0 |
+| Claude Code, plugin 1.0.0 in an empty profile, then the two README commands | Updated to 1.1.0. The download needed close to Claude Code's two-minute limit |
+
+**Not tested:** auto-update arriving by itself, OneDrive or iCloud placeholder files, an update while Obsidian is open.
+
 ## Repository state
 
 PUSHED TO REMOTE: repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Public, with release `v1.0.0` (published 2026-12-14) and an MIT `LICENSE` file (checked on GitHub 2026-12-15).

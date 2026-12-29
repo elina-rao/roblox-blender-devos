@@ -235,6 +235,14 @@ claude plugin marketplace update roblox-blender-devos
 claude plugin update roblox-devos@roblox-blender-devos
 ```
 
+The download is about 100 MB, and Claude Code stops it after two minutes. If it says that the clone timed out, give it ten:
+
+```bash
+CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=600000 claude plugin marketplace update roblox-blender-devos
+```
+
+In Windows PowerShell, run `$env:CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS=600000` first, then the update command.
+
 ### Codex plugin: update by hand
 
 Run these in your terminal, then start a new Codex session:
@@ -385,9 +393,9 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 | Parallel Luau, React-Lua and Fusion examples | Ran in Studio on one Mac (2026-12-29). Not on a phone or a live server |
 | `publish_place.py` | Tested against a local stand-in. It has not uploaded to Roblox yet |
 | Code in the newest vault notes | Pure logic runs with the `luau` tool; engine code is only compiled |
-| Manual install | Tested on macOS from a clone and from a zip into an empty folder. Not tested on Windows |
+| Manual install | Tested on macOS from a clone and from a zip into an empty folder. On Windows and Linux its tests run for every pull request |
 
-Not tested yet: a full game built with this system. The first planned slice is in `docs/plans/PLAYER_HOUSING_PLAN.md`. Details: `docs/reports/VERIFICATION_REPORT.md`.
+Not tested yet: a full game built with this system. The first planned slice is in `docs/plans/PLAYER_HOUSING_PLAN.md`. Per app and system: `docs/reports/COMPATIBILITY.md`. Details: `docs/reports/VERIFICATION_REPORT.md`.
 
 ## 8. Rules the agent follows
 

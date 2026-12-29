@@ -88,6 +88,14 @@ jobs:
           stylua --check src tests
           selene src
           rojo build -o "$env:RUNNER_TEMP/check.rbxl"
+      - name: Luau tests
+        shell: bash
+        run: |
+          curl -fsSLo luau.zip https://github.com/luau-lang/luau/releases/download/0.751/luau-windows.zip
+          echo "07381c4c45006cbf4e26082729163ad89a7dea41430430c5dbb1322ab99e1752  luau.zip" | sha256sum -c
+          7z x -y -bso0 -oluau-bin luau.zip
+          (cd roblox-template && ../luau-bin/luau.exe tests/Guard.spec.luau && ../luau-bin/luau.exe tests/Kit.spec.luau)
+          cd docs/examples/fivem-treat && cat world.luau server.lua checks.luau > treat.luau && ../../../luau-bin/luau.exe treat.luau
   updater:
     # The vault tools and the installer run on users' own machines: test them where they are.
     strategy:

@@ -13,6 +13,8 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - Eight coding notes with run code where it says so: types, buffers, Parallel Luau, behavior trees, floor plans, React-Lua and Fusion, the MicroProfiler, and automatic checks and publishing.
 - Kit modules `Pack`, `Behavior` and `Rooms`; a Parallel Luau speed test; the same shop button in React-Lua and Fusion (`roblox-template/examples/ui/`).
 - `roblox-template/scripts/publish_place.py`: uploads a place with Open Cloud. Tested against a local stand-in, not against Roblox.
+- README: what to do when the plugin download takes longer than Claude Code's two minutes.
+- A small FiveM resource with one safe server event and a test that runs without a server (`docs/examples/fivem-treat/`).
 - The skills map says where to start when several skills do the same job, and lists the 55 `rbx-*` checkers.
 
 ### Fixed
