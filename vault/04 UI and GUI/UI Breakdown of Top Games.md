@@ -86,7 +86,7 @@ A per-game read of how the 27 chart games present their interface: where the HUD
 - **HUD / menus:** fishing-simulator flow with sell shop and rod/bait upgrades; layout similar to [[Fisch]]. `(unverified)`
 
 ## 15. [[Dont Splash]]
-- **HUD:** runner-obby: distance/score, lives or checkpoint indicator. `(unverified)`
+- **HUD:** no picture of the game's own screen was found. It is a co-op horror game with tools and downed teammates, not a runner.
 
 ## 16. [[Jujutsu Shenanigans]]
 - **HUD:** move hotbar with cooldown radial, cursed-energy/ultimate meter, health bar, anime-style bold text. `(unverified)`

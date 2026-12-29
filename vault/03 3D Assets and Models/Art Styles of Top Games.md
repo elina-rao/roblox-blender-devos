@@ -27,7 +27,7 @@ A game-by-game read of art direction across the 27 chart games (see [[Top Games 
 | [[Fisch]] | Cozy fishing | Warm, saturated | Readable fish silhouettes | Mixed (unverified) |
 | [[Pet Simulator 99]] | Candy/cosmic worlds | Highly saturated per world | Cute pets, rarity via color/size | Mesh pets; stylized worlds |
 | [[Fish It]] | Fishing incremental | Bright | Fish icons | Mixed (unverified) |
-| [[Dont Splash]] | Runner obby | Simple | Obby geometry | Mostly Parts (unverified) |
+| [[Dont Splash]] | Co-op horror in pool rooms | Bright pool, black monster | Tiled platforms and water | Mostly Parts (unverified) |
 | [[Steal a Brainrot]] | Meme-character collectors | Loud, meme saturated | Voxel-style characters | Characters mesh; bases Part-built |
 | [[Dandys World]] | Cartoon "Toons" vs twisted | Bright vs corrupted | Anthropomorphic Toons | Rigged mesh characters |
 | [[Violence District]] / [[Forsaken]] | Asymmetric horror | Dark moody | Slasher silhouettes | PBR/mesh environments (unverified) |

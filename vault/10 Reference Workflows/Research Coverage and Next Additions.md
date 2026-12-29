@@ -21,37 +21,7 @@ Three offline images and one offline demonstration clip were embedded directly i
 
 ## Remaining placeholders
 
-### 01 Games — 10
-
-- [[99 Nights in the Forest]]
-- [[Blade Ball]]
-- [[Break and Steal an Egg]]
-- [[Dandys World]]
-- [[Dont Splash]]
-- [[Forsaken]]
-- [[Jujutsu Shenanigans]]
-- [[Steal a Brainrot]]
-- [[Throw Food For Animals]]
-- [[Tower Defense Simulator]]
-
-### 07 VFX — 3
-
-- [[Combat and Ability VFX]]
-- [[Reward and Rarity VFX]]
-- [[VFX References]]
-
-### 08 Coding — 10
-
-- [[Code Performance and Optimization]]
-- [[Combat Systems]]
-- [[Fishing Systems]]
-- [[Open Source Libraries]]
-- [[Pet Egg and Gacha Systems]]
-- [[Project Architecture and Frameworks]]
-- [[Round-Based and Horror Systems]]
-- [[Steal and Base Systems]]
-- [[Tower Defense Systems]]
-- [[Trading Systems]]
+None on 2026-12-29: no note outside the templates has `status: stub`. Written does not mean tested. `researched` notes rest on sources, and the nine game profiles from that day rest mostly on guides and fan sites.
 
 ## Next useful research passes
 

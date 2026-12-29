@@ -125,6 +125,16 @@ Release: https://github.com/elina-rao/roblox-blender-devos/releases/tag/v1.1.0, 
 
 **Not tested:** auto-update arriving by itself, OneDrive or iCloud placeholder files, an update while Obsidian is open.
 
+## Search and token use (2026-12-29, branch after 1.1.0)
+
+`python3 -I scripts/vault_search_eval.py`: the right note is first in 16 of 30 questions and in the first three in 23 of 30. Fourteen of the questions were written before their first run. Ignoring filler words gained one question and joining singular with plural made the result worse, so the search was not changed.
+
+| What an agent reads | Tokens (characters / 4) |
+|---|---|
+| One search answer, three notes | about 700 on average, 1,215 at most |
+| One section of the best note | about 270 |
+| The whole best note | about 3,600 |
+
 ## Repository state
 
 PUSHED TO REMOTE: repo `elina-rao/roblox-blender-devos`, branch `main` (approved by the user 2026-12-14). Public, with release `v1.0.0` (published 2026-12-14) and an MIT `LICENSE` file (checked on GitHub 2026-12-15).

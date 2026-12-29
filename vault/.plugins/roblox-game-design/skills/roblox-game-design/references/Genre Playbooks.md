@@ -99,7 +99,7 @@ Short playbooks for each genre present in [[Top Games Chart 2026-11-02]]. Each g
 - **Risks:** grindy economy; anime IP.
 
 ## 13. Runner / obby
-- **Exemplar:** [[Dont Splash]].
+- **Exemplar:** none studied. Roblox files [[Dont Splash]] here, but that is a co-op horror game about noise.
 - **Loop:** attempt -> fail -> retry -> checkpoint -> cosmetics.
 - **Copy:** instant retry, bite-size sessions, social leaderboards.
 - **Risks:** short sessions hurt retention (GameAnalytics: short-session games struggle; D1 median about 4% for 0–3 minute games ([GameAnalytics 2025](https://www.gameanalytics.com/reports/2025-roblox-report))); add meta-progression.

@@ -15,9 +15,13 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `roblox-template/scripts/publish_place.py`: uploads a place with Open Cloud. Tested against a local stand-in, not against Roblox.
 - README: what to do when the plugin download takes longer than Claude Code's two minutes.
 - A small FiveM resource with one safe server event and a test that runs without a server (`docs/examples/fivem-treat/`).
+- The last nine game profiles are written, with sources and fresh numbers: Tower Defense Simulator, Forsaken, Dandy's World, Break and Steal an Egg, DONT SPLASH, Throw Food For Animals, 99 Nights in the Forest, Blade Ball and Jujutsu Shenanigans.
+- FiveM guide to saving, loops and menus, with a money bug that a common query causes.
+- Sixteen more public projects compared: licence, use and reason.
 - The skills map says where to start when several skills do the same job, and lists the 55 `rbx-*` checkers.
 
 ### Fixed
+- Seven notes called DONT SPLASH a runner. It is a co-op horror game about noise.
 - The session-start hint did not work in Codex on Windows, which has no `cat`.
 - Three skill descriptions were not valid YAML. Claude Code and Codex accepted them, stricter tools would not.
 - The coding map showed ten written notes as empty stubs.

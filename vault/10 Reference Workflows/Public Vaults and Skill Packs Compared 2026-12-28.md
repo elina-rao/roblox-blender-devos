@@ -25,6 +25,30 @@ Which public vaults, skill packs and tools are worth using next to this vault. L
 | [spencerrios64/roblox-gamedev](https://github.com/spencerrios64/roblox-gamedev) | Apache-2.0 | **SKIP** | little that is new |
 | [hope1026/weppy-roblox-mcp](https://github.com/hope1026/weppy-roblox-mcp) | own licence | **SKIP** | may not be copied |
 
+### Added on 29 December 2026
+Read: licence, file list and README. From the two marked * also parts of the skill text. Nothing was installed or run.
+
+| Project | Licence | Verdict | Why |
+|---|---|---|---|
+| [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) * | MIT | **ADOPT beside this** | 23 short skills. Its list of outdated Roblox calls was used to check this vault's code: none found in 81 code blocks |
+| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) * | MIT | **ADAPT** | dated engine facts that say what was tested in Studio |
+| [Crusherfire-Media/roblox-skills](https://github.com/Crusherfire-Media/roblox-skills) | MIT | **WATCH** | a Git, Rojo and Jest way of working; Vide for screens |
+| [VynoxGames/claude-roblox-blender-skill-uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) | MIT | **WATCH** | picture of a character to a model in coloured parts. Compare it with [[Final Reference Comparison]] |
+| [Flowerpotqq/Flowrpot-Roblox-Skills](https://github.com/Flowerpotqq/Flowrpot-Roblox-Skills) | MIT | **WATCH** | shows a model plan and waits before it builds |
+| [archieharris0n/StudUI-Roblox-Skill](https://github.com/archieharris0n/StudUI-Roblox-Skill) | MIT | **WATCH** | ready-made parts for the chunky simulator look |
+| [KanzeroG/roblox-vfx-animation](https://github.com/KanzeroG/roblox-vfx-animation) | MIT | **WATCH** | sizes effects to the character and checks them with pictures |
+| [Frxctured/roblox-vfxmith](https://github.com/Frxctured/roblox-vfxmith) | MIT for its own work | **REFERENCE ONLY** | cards that describe about 1,200 effects. The effects come from other creators, so check the rights of each one. Version 1.0 removed all scripts from its effect pack |
+| [SnowSable/Roblox-VFX-Skill](https://github.com/SnowSable/Roblox-VFX-Skill) | MIT, names Frxctured | **SKIP** | built on vfxmith; use the original |
+| [flabagizza/vibecheck](https://github.com/flabagizza/vibecheck) | MIT | **ADAPT the idea** | asks what "premium" means before it makes a sound |
+| [XyzinNyan/Xyzins-R6-Animation-skill](https://github.com/XyzinNyan/Xyzins-R6-Animation-skill) | MIT | **ADOPT for R6** | already in the skills map |
+| [IllusionAC/Illusion-InputActionSystem](https://github.com/IllusionAC/Illusion-InputActionSystem) | MIT | **ADOPT when you need key settings** | built on Roblox's own input system |
+| [HonzaVCX/roblox-blender-import-kit](https://github.com/HonzaVCX/roblox-blender-import-kit) | MIT | **ADAPTED** | its ideas led to fixes in our exporter |
+| [arnavsingh0418/rbx-checker-and-watcher](https://github.com/arnavsingh0418/rbx-checker-and-watcher) | MIT | **WATCH** | checks before you publish |
+| [Cautioned/Blender-Animations-Plugin](https://github.com/Cautioned/Blender-Animations-Plugin) | GPL-3.0 | **USE AS A TOOL** | moves animations between Blender and Studio; never copy its code here |
+| [dev-district/awesome-roblox-skills](https://github.com/dev-district/awesome-roblox-skills) | none | **LINK ONLY** | a list of 140 skills, updated daily |
+
+Left out: projects without a licence, and tools made for running code in other people's games.
+
 ## FiveM
 
 | Project | Licence | Verdict | Why |
@@ -59,7 +83,7 @@ Which public vaults, skill packs and tools are worth using next to this vault. L
 Stronger here: breadth, interface design, top-game studies, sea rescue, tested vehicle code. Weaker here: few automatic checks of the notes' code, FiveM is new and untested, and no measurement yet of whether the vault makes answers better.
 
 ## References
-- The linked repositories — licence, date and file list through the GitHub API, 2026-12-28
+- The linked repositories — licence, date and file list through the GitHub API, 2026-12-28 and 2026-12-29
 
 See also: [[FiveM Ideas in Roblox]]
 
