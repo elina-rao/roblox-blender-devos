@@ -72,6 +72,9 @@ if [ -x "$BLENDER" ]; then
 	run "$BLENDER" -b --factory-startup --python-exit-code 1 \
 		--python-expr "import sys; sys.dont_write_bytecode = True" \
 		--python blender/tests/test_devos_asset.py
+	run "$BLENDER" -b --factory-startup --python-exit-code 1 \
+		--python-expr "import sys; sys.dont_write_bytecode = True" \
+		--python blender/tests/test_reference_match.py
 else
 	echo "SKIPPED: Blender not found at $BLENDER"
 fi

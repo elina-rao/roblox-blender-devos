@@ -26,6 +26,7 @@ This project stands on other people's work. Thank you to everyone below.
 - **AshExplained/roblox-skills:** inspiration for the planning structure of some vault guides. The text is original (`vault/README.md`).
 - **izzyfrm/roblox-ai:** reference categories linked from `vault/10 Reference Workflows/Roblox AI External Library.md`. External images are not included.
 - **Roblox Creator Documentation:** the source for the scale (1 stud = 28 cm), avatar sizes and Blender export settings cited in `docs/`.
+- **Phone box photo** in `docs/examples/phone-box/`: Tomwsulcer, Wikimedia Commons, CC0 (https://commons.wikimedia.org/wiki/File:Bermuda_(UK)_image_number_253_telephone_booth_still_in_operation.jpg).
 - **HonzaVCX/roblox-blender-import-kit** (https://github.com/HonzaVCX/roblox-blender-import-kit, MIT): ideas for the exporter's warnings and for choosing what ships. The checks in `blender/devos_asset.py` are written from scratch; no code is copied.
 - **Community Discord research** (`docs/research/DISCORD_COMMUNITY_RESEARCH.md`): patterns summarised in our own words and marked as creator claims. No files from these communities are included.
 

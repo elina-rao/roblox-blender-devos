@@ -376,6 +376,7 @@ The vault is included, so it needs no setup. Since 2026-12-15 the vault is edite
 |---|---|
 | Luau unit tests, StyLua, Selene, luau-lsp, Rojo build | Pass (`scripts/check.sh`) |
 | Blender validator | 175/175 self-tests in Blender. **Studio check of the current version: not completed.** With an earlier version (2026-12-14) a 4-stud cube came into Studio at exactly 4.000 studs |
+| Model from a photo | One real photo measured, built and compared in Blender: outline match 96.8 % (`docs/examples/phone-box/`). Buildings, interiors and people are not tested |
 | Job remote, 2 players in Studio | Per-player cooldown works; bad input is ignored; a client cannot set another player's job |
 | Building sizes | Avatar walked an 8-stud corridor, through a 4 × 8 door and up a 0.7 × 1 stair to a landing |
 | Rojo live sync | Creating, editing and deleting a file on disk all showed up in Studio |

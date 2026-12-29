@@ -1,7 +1,7 @@
 name: blender
 on:
   pull_request:
-    paths: ['blender/**', '.github/workflows/blender.yml']
+    paths: ['blender/**', 'docs/examples/**', '.github/workflows/blender.yml']
 permissions:
   contents: read
 jobs:
@@ -19,5 +19,7 @@ jobs:
         shell: pwsh
         run: |
           $blender = (Get-ChildItem "$env:RUNNER_TEMP/blender/*/blender.exe").FullName
-          & $blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.dont_write_bytecode = True" --python blender/tests/test_devos_asset.py
-          exit $LASTEXITCODE
+          foreach ($test in 'test_devos_asset', 'test_reference_match') {
+            & $blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.dont_write_bytecode = True" --python "blender/tests/$test.py"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }

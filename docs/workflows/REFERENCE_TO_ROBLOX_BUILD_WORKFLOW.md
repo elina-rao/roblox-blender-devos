@@ -1,6 +1,6 @@
 # Reference-to-Roblox Build Workflow
 
-Status: **documented**. Turns photos, videos or floor plans of a real building into a buildable Roblox plan.
+Status: **steps 4 and 10 tested on one photo of a small object** (`docs/examples/phone-box/README.md`, Blender only). The rest is documented, not tested. Turns photos, videos or floor plans of a real building into a buildable Roblox plan.
 Feeds into step 2 of `ARCHITECTURAL_PLANNING_WORKFLOW.md`. Extends the vault notes `13 Environment Building/Reference-to-Roblox Workflow.md` and `Studs Scale and Proportions.md`.
 
 ## Rule zero: separate what you see from what you guess
@@ -32,13 +32,19 @@ A photo never shows hidden rooms or exact sizes. Do not invent them as fact; des
    | Car | 4.5 × 1.8 × 1.5 m |
    | Adult person | 1.7 m |
 
-   Count objects across the façade height and width. Correct for perspective: measure on the flattest view, or use two views and compare. Convert with the building standard (§1: touch sizes × 3.57, space sizes × 3.57 × 1.25–1.5), then snap to the 4-stud grid.
+   **For one main photo, let the script measure.** Mark 8 or more points in the photo, give at least one known size, and run `blender/reference_match.py` (the file format is at the top of the script). It works out the camera and the unknown sizes, each with a margin. Rules from the test:
+   - Mark corners you can see exactly, spread over the whole object, and give parts that stick out their own depth.
+   - A side that is only a thin strip in the photo cannot be measured. Use a second photo or a known size.
+   - A point error far above the others means a wrong pixel or a wrong position. Fix it before you build.
+   - Use a photo that is not cropped off-centre and not taken with a very wide lens.
+
+   Without the script: count objects across the façade height and width. Correct for perspective: measure on the flattest view, or use two views and compare. Convert with the building standard (§1: touch sizes × 3.57, space sizes × 3.57 × 1.25–1.5), then snap to the 4-stud grid.
 5. **Interior.** From interior images: room types, door and window positions, finishes, furniture, lighting. Where the interior is unknown, design it from the standard's room program to fit the observed façade.
 6. **Compare views.** Check counts and positions agree between images. Note conflicts and which image you trust more.
 7. **Materials and light.** List materials with closest Roblox `Enum.Material` or a custom MaterialVariant; colour as hex sampled from the image; light colour and type.
 8. **Write the plan.** Output the brief, room schedule, floor grids and kit list from the planning workflow, each row labelled as above.
 9. **Adapt for play.** Apply space inflation, add gameplay rooms the real building lacks if the RP needs them, and remove real rooms that add nothing. List each change and why.
-10. **After building:** put screenshots next to the references, same angles, and list matches and differences (see vault note `Final Reference Comparison`). For a Blender model, also render it before export from a camera placed at the reference photo's viewpoint, and put the render next to the photo. Status of this check: planned, not yet run.
+10. **After building:** put screenshots next to the references, same angles, and list matches and differences (see vault note `Final Reference Comparison`). For a Blender model, do this before export: add the object's `outline` to the same `.ref.json` file and run `blender/reference_match.py` on the model. Open `side_by_side.png` yourself. Red is missing in the model, blue is too much. Fix the largest area, run it again, and stop when the remaining difference does not matter for the game. The outline does not judge windows, colours or materials, so compare those by eye. Report the first and last numbers.
 
 ## Output template
 

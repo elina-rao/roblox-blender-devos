@@ -11,7 +11,7 @@ First, search the vault for the topic with the `vault-research` steps (2–4 Rob
 Read only what the task needs:
 - Always: `docs/standards/BUILDING_AND_INTERIOR_DESIGN_STANDARD.md` §1–2 (scale and dimensions).
 - New building or interior: `docs/workflows/ARCHITECTURAL_PLANNING_WORKFLOW.md` and standard §4 (room programs).
-- Reference images or video: `docs/workflows/REFERENCE_TO_ROBLOX_BUILD_WORKFLOW.md` first. Open every image yourself; label each fact OBSERVED / MEASURED / ESTIMATED / UNKNOWN.
+- Reference images or video: `docs/workflows/REFERENCE_TO_ROBLOX_BUILD_WORKFLOW.md` first. Open every image yourself; label each fact OBSERVED / MEASURED / ESTIMATED / UNKNOWN. Measure and compare with `blender/reference_match.py` (steps 4 and 10).
 - Kit pieces: standard §3; modelling goes to `blender-roblox`.
 
 Size the work (workflow table): a single room gets a short list; a hospital gets the full plan.
