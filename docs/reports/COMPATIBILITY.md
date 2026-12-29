@@ -11,7 +11,7 @@ State on 2026-12-29, for the branch after 1.1.0. "Pass" means it was run there. 
 | Vault search answers with the user's own notes, in a real Claude Code chat | Pass, 6 of 6 | Not tested | Not tested |
 | Obsidian plugin download (`update.py plugins`) | Pass, all 10 load in Obsidian 1.15.1 | Unit tests only | Unit tests only |
 | Game template: install tools, format, lint, build | Pass | Pass | Not tested |
-| Luau tests of the kit | Pass | Runs for every pull request | Not tested |
+| Luau tests of the kit and the FiveM example | Pass | Pass | Not tested |
 | Blender scripts' self-test | Pass, Blender 5.2.2 | Pass | Not tested |
 | A model from a real photo | Pass, one phone box | Not tested | Not tested |
 | Roblox Studio tests | Pass, one player | Not tested | Studio does not exist there |
