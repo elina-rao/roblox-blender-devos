@@ -25,6 +25,7 @@ REPO, PLUGIN, MARKET = "elina-rao/roblox-blender-devos", "roblox-devos", "roblox
 HINT = "Roblox Dev OS (roblox-devos plugin) is installed"
 SKILLS = sorted(p.parent.name for p in (ROOT / ".claude/skills").glob("*/SKILL.md"))
 VERSION = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+TOPICS = [p["name"] for p in json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"] if p["name"] != PLUGIN]
 failures = 0
 
 
@@ -149,6 +150,9 @@ def test(app: str, tmp: pathlib.Path) -> None:
         one, two = run("plugin", "marketplace", "upgrade", MARKET), run("plugin", "add", f"{PLUGIN}@{MARKET}")
     report(VERSION in installed(), f"{app}: update to {VERSION} with the README commands", one.stdout + two.stdout + str(installed()))
 
+    for topic in TOPICS:
+        run("plugin", "install" if app == "claude" else "add", f"{topic}@{MARKET}")
+
     # Own notes, set up as in the README. Claude's setting is passed as a file: the trust question needs a person.
     tool = home / f"plugins/cache/{MARKET}/{PLUGIN}/{VERSION}/vault/_tools/vault.py"
     if app == "claude":
@@ -167,8 +171,9 @@ def test(app: str, tmp: pathlib.Path) -> None:
     first = next((t for t in model.seen if HINT in t), "")
     report(bool(first), f"{app}: the session-start hint reaches the model", out)
     everything = "\n".join(model.seen)
-    missing = [s for s in SKILLS if f"{PLUGIN}:{s}" not in everything.replace(HINT, "")]
-    report(not missing, f"{app}: all {len(SKILLS)} skills are offered to the model", missing)
+    names = [f"{PLUGIN}:{s}" for s in SKILLS] + [f"{t}:{t}" for t in TOPICS]
+    missing = [n for n in names if n not in everything.replace(HINT, "")]
+    report(not missing, f"{app}: all {len(SKILLS)} skills and {len(TOPICS)} topic plugins are offered to the model", missing)
     last = model.seen[-1] if model.sent and model.seen else ""
     report("47 studs" in last and "YOUR NOTE" in last, f"{app}: its command tool runs the vault search and finds the user's own note", out + last[-1200:])
     report("[status: " in last.replace("[status: YOUR NOTE]", ""), f"{app}: the same search finds a note in the vault", last[-1200:])

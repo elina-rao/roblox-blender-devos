@@ -6,12 +6,14 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 ## [Unreleased]
 
 ### Added
+- `python3 _tools/update.py plugins` gets the 10 Obsidian plugins and the theme from their official releases. Tested in Obsidian 1.15.1 on macOS.
 - Codex steps for updating the plugin and for searching your own notes; `scripts/install.py --codex`; `AGENTS.md` for Codex.
 - `scripts/test_portability.py`: runs the README's install, update and own-notes steps in the real Claude Code and Codex programs, without a login. It runs on Windows and Linux for every pull request.
 
 ### Fixed
 - The session-start hint did not work in Codex on Windows, which has no `cat`.
 - Three skill descriptions were not valid YAML. Claude Code and Codex accepted them, stricter tools would not.
+- The vault's setup page named skills that are not in the download.
 - Skills and README no longer assume macOS or Claude Code.
 
 ## [1.1.0] - 2026-12-29

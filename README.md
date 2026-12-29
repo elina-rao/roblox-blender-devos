@@ -110,7 +110,15 @@ Start with `00 Dashboards/Roblox Coverage Map.md` to see which note covers an ar
 
 ### Open it in Obsidian
 
-Choose *Open folder as vault* → `vault/`. The dashboards use these community plugins, which Obsidian offers to install: Dataview, Homepage, QuickAdd, Omnisearch, Style Settings, Tasks, Templater, Kanban, 3D Graph, Graph Insight. Plugin and theme code is not included in this repo; the vault was made with the Minimal theme.
+Choose *Open folder as vault* → `vault/`. The vault uses 10 community plugins and the Minimal theme. Their code is not in the download. To get them, close Obsidian and run this in the vault folder (on Windows, `py` instead of `python3`):
+
+```bash
+python3 _tools/update.py plugins
+```
+
+It shows the list, asks first, and downloads each one from its author's official GitHub release. It never replaces a plugin you already have. Then open the vault in Obsidian and choose **Trust author and enable plugins**. The dashboards and templates need Dataview, Templater and Tasks; the others add shortcuts and views (Homepage, QuickAdd, Omnisearch, Style Settings, Kanban, 3D Graph, Graph Insight). Obsidian updates them later under Settings → Community plugins.
+
+This command is new after release 1.1.0. If your `update.py` does not know it, install the plugins in Obsidian under Settings → Community plugins → Browse.
 
 ## 3. Quick start
 
@@ -333,7 +341,7 @@ The template's example `Jobs.server.luau` shows the pattern every remote should 
   --python blender/devos_asset.py -- --out exports/
 ```
 
-On Windows the program is usually `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. In PowerShell, start the line with `& ` before the quoted path and write it all on one line. The script has not been run on Windows yet.
+On Windows the program is usually `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. In PowerShell, start the line with `& ` before the quoted path and write it all on one line. 
 
 The script rejects a model if it has:
 

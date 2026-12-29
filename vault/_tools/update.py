@@ -13,6 +13,7 @@ Close Obsidian before `apply`. Run from the vault root (on Windows, `py` instead
     python3 _tools/update.py conflicts   # list files that need your decision
     python3 _tools/update.py resolve PATH --use mine|official|merged
     python3 _tools/update.py rollback    # undo the last apply
+    python3 _tools/update.py plugins     # get the Obsidian plugins and theme this vault uses
 """
 import argparse
 import hashlib
@@ -36,6 +37,15 @@ from pathlib import Path, PurePosixPath
 REPO = 'elina-rao/roblox-blender-devos'
 ASSET = re.compile(r'Roblox-DevOS-Vault-(\d+\.\d+\.\d+)\.zip$')
 FIRST_VERSION = '1.0.0'  # the only release made before this updater; it has no _tools/release.json
+# What .obsidian/community-plugins.json turns on, with the repository each has in Obsidian's own plugin list
+# (github.com/obsidianmd/obsidian-releases). The dashboards and templates need the first three.
+PLUGINS = {'dataview': 'blacksmithgu/obsidian-dataview', 'templater-obsidian': 'silentvoid13/Templater',
+           'obsidian-tasks-plugin': 'obsidian-tasks-group/obsidian-tasks', 'homepage': 'mirnovov/obsidian-homepage',
+           'quickadd': 'chhoumann/quickadd', 'omnisearch': 'scambier/obsidian-omnisearch',
+           'obsidian-style-settings': 'community-archive/obsidian-style-settings',
+           'obsidian-kanban': 'community-archive/obsidian-kanban', '3d-graph-new': 'hananoshikayomaru/obsidian-3d-graph',
+           'graph-insight': 'n23eos/advanced_graph_view'}
+THEME = ('Minimal', 'kepano/obsidian-minimal')
 STATE_DIR = '.devos'
 FORMAT = 1  # version of the files in .devos/
 # Never managed: Obsidian's per-device state, third-party plugin/theme code, trash, caches, this tool's state.
@@ -541,6 +551,58 @@ def download(asset, folder):
     return target
 
 
+def get_addon(folder, repo, needed, plugin_id=None):
+    """Put one Obsidian plugin or theme in folder, from the latest release its author published on GitHub."""
+    data = fetch_json(f'https://api.github.com/repos/{repo}/releases/latest')
+    files, checked = {}, True
+    for asset in data['assets']:
+        if asset['name'] in (*needed, 'styles.css'):
+            body, digest = fetch(asset['browser_download_url']), asset.get('digest')
+            if len(body) != asset['size'] or (digest and digest != 'sha256:' + hashlib.sha256(body).hexdigest()):
+                raise SystemExit(f"{repo}: {asset['name']} does not match what GitHub lists. Not installed.")
+            files[asset['name']], checked = body, checked and bool(digest)
+    if set(needed) - set(files):
+        raise SystemExit(f'{repo}: the latest release has no {", ".join(sorted(set(needed) - set(files)))}. Not installed.')
+    manifest = json.loads(files['manifest.json'])
+    if plugin_id and manifest.get('id') != plugin_id:
+        raise SystemExit(f"{repo}: this is the plugin {manifest.get('id')!r}, not {plugin_id!r}. Not installed.")
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder.parent, prefix='.devos-') as tmp:  # all files or none
+        for name, body in files.items():
+            (Path(tmp) / 'new' / name).parent.mkdir(exist_ok=True)
+            (Path(tmp) / 'new' / name).write_bytes(body)
+        (Path(tmp) / 'new').rename(folder)
+    return manifest['version'], checked
+
+
+def get_plugins(root, yes):
+    wanted = [(root / '.obsidian/plugins' / name, repo, ('main.js', 'manifest.json'), name) for name, repo in PLUGINS.items()]
+    wanted.append((root / '.obsidian/themes' / THEME[0], THEME[1], ('theme.css', 'manifest.json'), None))
+    # Obsidian lets a plugin's folder have any name, so look at the ids too.
+    have = {read_json(m).get('id') for m in (root / '.obsidian/plugins').glob('*/manifest.json')}
+    missing = [w for w in wanted if not w[0].exists() and w[3] not in have - {None}]
+    for folder, repo, _, _ in wanted:
+        print(f"{'get     ' if (folder, repo) in [m[:2] for m in missing] else 'present '} {folder.name}  https://github.com/{repo}")
+    if not missing:
+        print('Nothing to download.')
+        return
+    print('\nThese are programs by other people, not checked by this project. Each comes from its author\'s latest GitHub release.')
+    if not yes and input('Download the missing ones into .obsidian? [y/N] ').strip().lower() != 'y':
+        print('Nothing changed.')
+        return
+    failed = []
+    for folder, repo, needed, plugin_id in missing:
+        try:
+            version, checked = get_addon(folder, repo, needed, plugin_id)
+            print(f"{folder.name} {version}" + ('' if checked else '  (its author\'s release has no checksum to compare with)'), flush=True)
+        except (SystemExit, OSError, subprocess.CalledProcessError, KeyError, ValueError) as error:
+            failed.append(folder.name)
+            print(f'FAILED {folder.name}: {error}', flush=True)
+    print('\nNow open the vault in Obsidian. When it asks, choose "Trust author and enable plugins".')
+    if failed:
+        raise SystemExit(f"Not installed: {', '.join(failed)}. Run this again, or install them in Obsidian under Settings > Community plugins.")
+
+
 def installed_version(root, state):
     if state:
         return state['version']
@@ -824,6 +886,8 @@ def main(argv=None):
     res = commands.add_parser('resolve', help='Finish one conflict')
     res.add_argument('path')
     res.add_argument('--use', choices=('mine', 'official', 'merged'), required=True)
+    plug = commands.add_parser('plugins', help='Get the Obsidian plugins and theme this vault uses')
+    plug.add_argument('--yes', action='store_true', help='do not ask before downloading')
     roll = commands.add_parser('rollback', help='Undo the last apply')
     roll.add_argument('--force', action='store_true', help='roll back even files you changed since')
     args = parser.parse_args(argv)
@@ -880,6 +944,8 @@ def run(args):
         print(resolve(root, args.path, args.use))
     elif args.command == 'rollback':
         print(rollback(root, args.force))
+    elif args.command == 'plugins':
+        get_plugins(root, args.yes)
 
 
 if __name__ == '__main__':

@@ -64,6 +64,30 @@ jobs:
         if: always() && runner.os == 'Windows'
         shell: powershell
         run: if (-not ((cat "$PWD/hooks/session-start.md") -match 'Roblox Dev OS')) { exit 1 }
+  template:
+    # The game template's own tools, installed the way the README says.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rokit 1.2.0
+        shell: bash
+        run: |
+          curl -fsSLo rokit.zip https://github.com/rojo-rbx/rokit/releases/download/v1.2.0/rokit-1.2.0-windows-x86_64.zip
+          echo "f9ba1704014ff67d51e8005f605955c7c26d2429a5312a9419dc477fc310e96d  rokit.zip" | sha256sum -c
+          unzip -q rokit.zip -d rokit-bin && rokit-bin/rokit.exe self-install
+          cygpath -w "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+      - name: rokit install, format, lint, build
+        shell: pwsh
+        working-directory: roblox-template
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          rokit install --no-trust-check
+          stylua --check src tests
+          selene src
+          rojo build -o "$env:RUNNER_TEMP/check.rbxl"
   updater:
     # The vault tools and the installer run on users' own machines: test them where they are.
     strategy:

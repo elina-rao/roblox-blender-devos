@@ -1,0 +1,23 @@
+name: blender
+on:
+  pull_request:
+    paths: ['blender/**', '.github/workflows/blender.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender 5.2.2 (checksum from download.blender.org)
+        shell: bash
+        run: |
+          curl -fsSLo blender.zip https://download.blender.org/release/Blender5.2/blender-5.2.2-windows-x64.zip
+          echo "3849d17a682cba006075aaa3f3597ecb5c9c30ec31035b2e092c53e40679b535  blender.zip" | sha256sum -c
+          7z x -y -bso0 -o"$RUNNER_TEMP/blender" blender.zip
+      - name: Pipeline self-test
+        shell: pwsh
+        run: |
+          $blender = (Get-ChildItem "$env:RUNNER_TEMP/blender/*/blender.exe").FullName
+          & $blender -b --factory-startup --python-exit-code 1 --python-expr "import sys; sys.dont_write_bytecode = True" --python blender/tests/test_devos_asset.py
+          exit $LASTEXITCODE
