@@ -5,6 +5,8 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
 ### Added
 - Coverage map of 81 Roblox feature areas, five guides for the gaps, and the thirteen empty coding and VFX notes written out, with their pure logic run by `scripts/check.sh`.
 - `roblox-template/src/shared/Kit/`: 15 modules for boats, sea, towing, helicopters, dispatch, casualties, fire and more, with unit tests and Studio checks.
@@ -12,11 +14,26 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `scripts/check_updates.py`: shows what is new in the official Roblox docs.
 - `scripts/install.py` and README steps for people who cannot use `/plugin`.
 - Installed skills map and vault inventory.
+- `blender/devos_asset.py` reports `warnings` per object. They do not block the export: a rig that would not be exported, neighbouring faces that point opposite ways, closed loose parts that point inward, faces without area, more than one UV map, missing image files, wrong colour space, more than 20,000 triangles, and glow colour without a texture. Ideas from HonzaVCX's import kit (see `CREDITS.md`); no code copied.
+- Vault updater `vault/_tools/update.py` (ADR-22): `check`, `plan`, `apply`, `conflicts`, `resolve` and `rollback`. It keeps users' edits, personal files and Obsidian settings while taking official updates. `scripts/build_vault_release.sh` builds release zips from committed files; `vault/_tools/release.json` holds the vault version. Guide: `docs/workflows/UPDATING_YOUR_VAULT.md`. CI job `updater` runs its tests on Windows, macOS and Linux with Python 3.10 and 3.13.
+- Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
+- `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
+- GitHub Actions workflow `.github/workflows/check.yml` (the `static` job passed on PR 1 and PR 2).
+- `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.
+- `docs/mission/CROSS_COMMUNITY_SYNTHESIS.md`: first cross-community synthesis (evidence-labelled findings, overlaps, proposals P1-P4, Discord terms check).
+- `docs/workflows/STUDIO_MCP_CONNECTION_CHECKLIST.md` (P3; not yet run).
+- ADR-21 (automated Discord research paused).
+- ADR-18 to ADR-20 (single workspace, vault edited in repo, Discord research and download rules).
 
 ### Changed
 - Vault search leaves out the two index files. On 16 test questions the right note is in the top three 12 times instead of 11, and a lookup reads about a third as many words as before this release.
 - `scripts/check.sh` runs its steps at the same time.
 - The secret scan now reads files with spaces or quotes in their names. It skipped most of the vault before.
+- `CLAUDE.md` has a short work order for tasks that need several skills.
+- `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.
+- `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
+- Reference workflow: record which sides have a reference; render a Blender model from the reference camera before export (P1).
+- ADR-09 status corrected to match the 2026-12-14 verified Studio MCP connection.
 
 ### Fixed
 - `blender/devos_asset.py` counts triangles and sizes after modifiers, as the exporters write them. A 12-triangle cube with a subdivision modifier used to pass and export 49,152 triangles. Assets that export with no triangles are now rejected.
@@ -35,21 +52,14 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 - `blender/devos_asset.py` writes one report per format, `<asset>.fbx.json` and `<asset>.glb.json`. Both formats used `<asset>.json`, so the second export overwrote the first report. Reports with the old name are not updated any more; delete them after the next export.
 - `blender/devos_asset.py` measures `dimensions_studs` on the mesh after modifiers. With Subdivision as the last modifier the report said 4 studs for a mesh exported at 3.36.
 
+### Paused
+- Automated Discord research (ADR-21): compliance of AI-controlled Discord browsing is unresolved. Existing findings kept; Phase 5 stays incomplete.
+
+### Deferred
+- P2 (UI standard): waits for contrast and spacing figures checked against official Roblox documentation.
+
 ### Not verified
 - The FBX that the changed exporter writes has not been imported into Roblox Studio. It was checked in Blender only.
-
-### Changed
-- `CLAUDE.md` has a short work order for tasks that need several skills.
-- `scripts/sync_vault.sh` now requires the source vault path. It used to default to an old path and run `rsync --delete` over `vault/`, which would erase edits made in this repo. Breaking for anyone who ran it without an argument: pass the path explicitly.
-- `vault/` is now edited in this repository (ADR-19); `CLAUDE.md`, `README.md` and `docs/README.md` say so.
-
-### Added
-- `blender/devos_asset.py` reports `warnings` per object. They do not block the export: a rig that would not be exported, neighbouring faces that point opposite ways, closed loose parts that point inward, faces without area, more than one UV map, missing image files, wrong colour space, more than 20,000 triangles, and glow colour without a texture. Ideas from HonzaVCX's import kit (see `CREDITS.md`); no code copied.
-- Skills `community-research`, `resource-inspection`, `knowledge-synthesis`, plus `docs/mission/RESEARCH_COVERAGE.md` and `docs/mission/KNOWLEDGE_EXTRACTION.md`.
-- `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, and `docs/SKILL_REGISTRY.md`.
-- GitHub Actions workflow `.github/workflows/check.yml` (not yet run on GitHub: see `ROADMAP.md`).
-- `docs/mission/`: baseline audit of 2026-12-15 and a mission status file with resume steps.
-- ADR-18 to ADR-20 (single workspace, vault edited in repo, Discord research and download rules).
 
 ## [1.0.0] - 2026-12-14
 
