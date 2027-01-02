@@ -56,6 +56,21 @@ Licence and file lists read; scripts scanned for network and shell calls. Nothin
 | [VynoxGames/claude-roblox-blender-skill-uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) | MIT | **SKIP on Mac** | needs Windows and an NVIDIA graphics card |
 | [105hua/roblox-ai-development-workflow](https://github.com/105hua/roblox-ai-development-workflow) | no licence file | **SKIP copying** | example setup for Studio and Blender connections |
 
+### Now bundled as optional plugins
+Copied with their licences into `third-party/` in the repository: AshExplained/roblox-skills, EL4CTEO/blender-skills, SyphoDev-yt/roblox-ai-skills, XyzinNyan/Xyzins-R6-Animation-skill, IllusionAC/Illusion-InputActionSystem, adnvli/vfxskill, flabagizza/get-references and flabagizza/vibecheck. Also two Luau modules: IllusionAC/Illusion-ScaleManager and JaddenHerron/geometry. Scanned for malware and searched for hidden instructions; not tested.
+
+### Linked only
+Licence and size read through the GitHub API. The code was not read, except for Stud-UI-Clean-Roblox.
+
+| Project | Licence | Verdict | Why |
+|---|---|---|---|
+| [Vel136/Vetra](https://github.com/Vel136/Vetra) | MIT | **WATCH** | projectiles from a formula, with separate server and client solvers |
+| [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | MIT | **WATCH** | 190 Blender skills; likely overlap with the bundled pack |
+| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 | **WATCH** | a checker for skills |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | **WATCH** | large collection for several engines |
+| [TemporaryLooker22/Stud-UI-Clean-Roblox](https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox) | MIT | **SKIP copying** | its README says it was measured from a shipped simulator and does not say who owns that game |
+| [SnowSable/Roblox-VFX-Skill](https://github.com/SnowSable/Roblox-VFX-Skill) | own licence | **SKIP copying** | not an open licence |
+
 ## Ideas taken from them (own words, own code)
 
 | Idea | Here |

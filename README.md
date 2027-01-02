@@ -45,7 +45,8 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
 | `scripts/` | `check.sh` (runs every check), `install.py`, `check_updates.py`, `check_note_code.py`, `sync_vault.sh`, `vault_search_eval.py`, `build_vault_release.sh` |
-| `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins |
+| `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins and 8 optional community packs |
+| `third-party/` | Community skill packs and two Luau modules, each with its own licence and source commit |
 
 `docs/README.md` maps each document to what it's for.
 
@@ -137,6 +138,23 @@ To get new versions, see [Keep it up to date](#keep-it-up-to-date). You can also
 | `roblox-animation`, `roblox-audio`, `roblox-vfx` | Animation, sound, effects |
 
 For example: `/plugin install roblox-coding@roblox-blender-devos`. The topic plugins come from the Roblox Obsidian Vault by Filhao2019 (MIT).
+
+#### Optional community packs
+
+These are other people's skills, copied with their licences so you do not have to find them one by one. None is installed by default. Install only what you need, because every skill adds to what Claude loads at the start.
+
+| Plugin | Skills | Source | Licence |
+|---|---|---|---|
+| `ashexplained-roblox-skills` | 40 | [AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) | MIT |
+| `blender-agent-skills` | 28 | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | MIT |
+| `syphodev-roblox-skills` | 18 | [SyphoDev-yt/roblox-ai-skills](https://github.com/SyphoDev-yt/roblox-ai-skills) | own free licence |
+| `xyzin-r6-animation` | 1 | [XyzinNyan/Xyzins-R6-Animation-skill](https://github.com/XyzinNyan/Xyzins-R6-Animation-skill) | MIT |
+| `illusion-input-action-system` | 1 | [IllusionAC/Illusion-InputActionSystem](https://github.com/IllusionAC/Illusion-InputActionSystem) | MIT |
+| `vfxskill` | 1 | [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | MIT |
+| `get-references` | 1 | [flabagizza/get-references](https://github.com/flabagizza/get-references) | MIT |
+| `vibecheck` | 1 | [flabagizza/vibecheck](https://github.com/flabagizza/vibecheck) | MIT |
+
+For example: `/plugin install blender-agent-skills@roblox-blender-devos`. If you already have one of them in `~/.claude/skills/`, keep only one copy. They were scanned for malware and searched for hidden instructions, but not tested here.
 
 ### Option A2: install in Codex (OpenAI, works with a ChatGPT plan)
 

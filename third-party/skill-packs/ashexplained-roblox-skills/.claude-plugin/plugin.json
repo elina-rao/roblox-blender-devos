@@ -1,0 +1,10 @@
+{
+  "name": "ashexplained-roblox-skills",
+  "version": "0.0.0+a3a7b94",
+  "description": "40 Roblox skills from idea to release: PRDs, architecture, DataStores, security, combat, economy, UI, live ops and QA. Third-party pack by AshExplained.",
+  "author": {
+    "name": "AshExplained"
+  },
+  "repository": "https://github.com/AshExplained/roblox-skills",
+  "license": "MIT"
+}

@@ -67,6 +67,54 @@
       "name": "voxel-models",
       "source": "./vault/.plugins/voxel-models",
       "description": "Voxel and blocky \"brainrot\" Roblox models: voxel, Part-built and low-poly flat styles, palettes, stud scale, greedy meshing, a Blender voxel-to-GLB script, plus brainrot game teardowns and their UI kit. Use when asked for voxel, voxelated, blocky, stud-style, \"slop\" or Steal a Brainrot-style models."
+    },
+    {
+      "name": "ashexplained-roblox-skills",
+      "source": "./third-party/skill-packs/ashexplained-roblox-skills",
+      "description": "40 Roblox skills from idea to release: PRDs, architecture, DataStores, security, combat, economy, UI, live ops and QA. Third-party pack by AshExplained.",
+      "license": "MIT"
+    },
+    {
+      "name": "blender-agent-skills",
+      "source": "./third-party/skill-packs/blender-agent-skills",
+      "description": "28 Blender skills for modelling, materials, rigging, animation, rendering and export checks. Third-party pack by EL4CTEO.",
+      "license": "MIT"
+    },
+    {
+      "name": "syphodev-roblox-skills",
+      "source": "./third-party/skill-packs/syphodev-roblox-skills",
+      "description": "18 Roblox skills: 3D models, animation, cutscenes, maps, UI, VFX, sound, game health and market research, plus their build agents. Third-party pack by SyphoDev (https://www.youtube.com/@SyphoDev); free to share, may not be sold.",
+      "license": "LicenseRef-SyphoDev-free"
+    },
+    {
+      "name": "xyzin-r6-animation",
+      "source": "./third-party/skill-packs/xyzin-r6-animation",
+      "description": "R6 character animation from a reference, with pose checks and export to Roblox. Third-party skill by Xyzin.",
+      "license": "MIT"
+    },
+    {
+      "name": "illusion-input-action-system",
+      "source": "./third-party/skill-packs/illusion-input-action-system",
+      "description": "Skill and Luau module for Roblox's Input Action System: rebinding, conflicts, saving keybinds. Third-party pack by Illusion.",
+      "license": "MIT"
+    },
+    {
+      "name": "vfxskill",
+      "source": "./third-party/skill-packs/vfxskill",
+      "description": "Roblox VFX skill: references, templates and texture tools. Third-party skill by adnvli.",
+      "license": "MIT"
+    },
+    {
+      "name": "get-references",
+      "source": "./third-party/skill-packs/get-references",
+      "description": "Finds and sorts reference images before modelling. Third-party skill by flabagizza.",
+      "license": "MIT"
+    },
+    {
+      "name": "vibecheck",
+      "source": "./third-party/skill-packs/vibecheck",
+      "description": "Works out what a sound \"feel\" means before any Roblox sound is made. Third-party skill by flabagizza.",
+      "license": "MIT"
     }
   ]
 }

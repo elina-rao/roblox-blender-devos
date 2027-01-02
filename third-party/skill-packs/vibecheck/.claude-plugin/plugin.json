@@ -1,0 +1,10 @@
+{
+  "name": "vibecheck",
+  "version": "0.0.0+1de1c77",
+  "description": "Works out what a sound \"feel\" means before any Roblox sound is made. Third-party skill by flabagizza.",
+  "author": {
+    "name": "flabagizza"
+  },
+  "repository": "https://github.com/flabagizza/vibecheck",
+  "license": "MIT"
+}
