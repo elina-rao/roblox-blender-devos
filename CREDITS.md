@@ -23,6 +23,7 @@ This project stands on other people's work. Thank you to everyone below.
 
 ## Credited, not bundled
 
+- **arkypoo1/claudecar** (https://github.com/arkypoo1/claudecar, MIT with Commons Clause): the lessons and numbers in `vault/03 3D Assets and Models/Real Cars From Photos.md`, in our own words. No code, text or pictures are copied; the skill is installed separately.
 - **AshExplained/roblox-skills:** inspiration for the planning structure of some vault guides. The text is original (`vault/README.md`).
 - **izzyfrm/roblox-ai:** reference categories linked from `vault/10 Reference Workflows/Roblox AI External Library.md`. External images are not included.
 - **Roblox Creator Documentation:** the source for the scale (1 stud = 28 cm), avatar sizes and Blender export settings cited in `docs/`.

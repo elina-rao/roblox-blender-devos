@@ -5,6 +5,12 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+## [1.2.0] - 2027-01-02
+
+### Added
+- Vault note `Real Cars From Photos`: building a real car in Blender from photos and making it light enough for Roblox, with the `car-from-photos` skill (linked, not bundled), its licence and its limits. The `blender-roblox` skill points to it.
+- Five more public projects in the vault's comparison of skill packs.
+
 ## [1.1.1] - 2027-01-02
 
 ### Added

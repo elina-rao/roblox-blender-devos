@@ -14,6 +14,7 @@ Read `docs/pipelines/BLENDER_TO_ROBLOX_PIPELINE.md` (contract table + steps). Ke
 - Validate and export headless with `blender/devos_asset.py` (command in the pipeline doc). Always include
   `--python-expr "import sys; sys.dont_write_bytecode = True"` on macOS.
 - Scripted modelling: write a bpy script, run it headless, then validate. Do not hand-edit .blend files you cannot inspect.
+- Real, named car from photos: read `vault/03 3D Assets and Models/Real Cars From Photos.md`; use the `car-from-photos` skill if it is installed.
 - Studio import: Scale Unit = Stud, Forward = Front, Up = Top. The sidecar stays `exported-not-imported` until checked in Studio.
 
 Blender is at `/Applications/Blender.app/Contents/MacOS/Blender` (5.2.2 LTS). After a Blender upgrade, re-run `scripts/check.sh`.

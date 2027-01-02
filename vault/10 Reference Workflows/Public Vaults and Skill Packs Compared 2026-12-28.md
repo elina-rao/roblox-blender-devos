@@ -45,6 +45,17 @@ Which public vaults, skill packs and tools are worth using next to this vault. L
 | [dcc-mcp/dcc-mcp-blender](https://github.com/dcc-mcp/dcc-mcp-blender) | MIT | **WATCH** | list of assembly mistakes |
 | [dillydog580/animate-roblox-characters](https://github.com/dillydog580/animate-roblox-characters) | MIT | **ADAPT** | rig checks; quiet since July |
 
+## Added 2 January 2027
+Licence and file lists read; scripts scanned for network and shell calls. Nothing was run.
+
+| Project | Licence | Verdict | Why |
+|---|---|---|---|
+| [arkypoo1/claudecar](https://github.com/arkypoo1/claudecar) | MIT with Commons Clause | **ADOPT as a tool** | real cars from photos; may not be sold, so linked only. See [[Real Cars From Photos]] |
+| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | MIT | **WATCH** | 27 skills from idea to release; overlaps a lot with skills already installed, and promotes its own service |
+| [dazacode/roblox-mcp-workflow](https://github.com/dazacode/roblox-mcp-workflow) | MIT | **WATCH** | Blender checks plus Studio diagnostics as data; finds Blender only through a path setting on Mac |
+| [VynoxGames/claude-roblox-blender-skill-uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) | MIT | **SKIP on Mac** | needs Windows and an NVIDIA graphics card |
+| [105hua/roblox-ai-development-workflow](https://github.com/105hua/roblox-ai-development-workflow) | no licence file | **SKIP copying** | example setup for Studio and Blender connections |
+
 ## Ideas taken from them (own words, own code)
 
 | Idea | Here |
