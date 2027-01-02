@@ -1,0 +1,10 @@
+{
+  "name": "roblox-r15-animator",
+  "version": "0.0.0+43f1899",
+  "description": "R15 animations made in Blender one move at a time, with a preview for each. Third-party pack by JLKunakorn.",
+  "author": {
+    "name": "JLKunakorn"
+  },
+  "repository": "https://github.com/JLKunakorn/roblox-r15-animator",
+  "license": "MIT"
+}

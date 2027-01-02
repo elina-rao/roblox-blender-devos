@@ -1,0 +1,10 @@
+{
+  "name": "blender-agent-skills",
+  "version": "0.0.0+b41afe2",
+  "description": "28 Blender skills for modelling, materials, rigging, animation, rendering and export checks. Third-party pack by EL4CTEO.",
+  "author": {
+    "name": "EL4CTEO"
+  },
+  "repository": "https://github.com/EL4CTEO/blender-skills",
+  "license": "MIT"
+}

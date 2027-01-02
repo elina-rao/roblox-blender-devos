@@ -1,0 +1,10 @@
+{
+  "name": "syphodev-roblox-skills",
+  "version": "0.0.0+cf6891a",
+  "description": "18 Roblox skills: 3D models, animation, cutscenes, maps, UI, VFX, sound, game health and market research, plus their build agents. Third-party pack by SyphoDev (https://www.youtube.com/@SyphoDev); free to share, may not be sold.",
+  "author": {
+    "name": "SyphoDev"
+  },
+  "repository": "https://github.com/SyphoDev-yt/roblox-ai-skills",
+  "license": "LicenseRef-SyphoDev-free"
+}

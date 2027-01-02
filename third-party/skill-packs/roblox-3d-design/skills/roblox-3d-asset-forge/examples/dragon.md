@@ -1,0 +1,3 @@
+# Dragon / Mount Example
+
+Use the `roblox-3d-asset-forge` skill and `references/reference-driven-workflow.md`. Inspect the supplied dragon reference first. Default to MATCH unless told otherwise. Extract silhouette, body proportions, head/horns, limb placement, wing span and structure, tail, scale pattern, palette, and material response into a Reference Match Brief. Block out the major forms before detailing. If the current dragon differs substantially from the reference, rebuild those forms rather than merely polishing them. Choose Motor6D, bones, or hybrid by actual movement requirements. Test ground, turn, idle, and flight poses if required.

@@ -1,0 +1,10 @@
+{
+  "name": "figma-to-roblox-ui",
+  "version": "0.0.0+6d5f376",
+  "description": "Figma frames to Roblox UI: Scale layout, strokes, corners and image upload steps. Third-party pack by xtrair.",
+  "author": {
+    "name": "xtrair"
+  },
+  "repository": "https://github.com/xtrair/figma-to-roblox-ui",
+  "license": "MIT"
+}

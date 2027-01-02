@@ -1,0 +1,10 @@
+node_modules/
+*.tgz
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+.gamedoctor/
+*.local.json
+*.local.html
+.DS_Store

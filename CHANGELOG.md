@@ -5,6 +5,13 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+### Added
+- `third-party/`: 21 optional community skill packs (123 skills) and five Luau modules, each with its own licence and source commit. They are separate plugins; none is installed by default.
+- `third-party/vaults/voxel-animal-pipeline/`: a complete vault and toolset for voxel animals, from concept sheet to Roblox export. Not a plugin; open the folder as its own vault.
+- `third-party/vaults/roblox-game-making-vault/`: a separate vault with 404 notes on planning, building and releasing a small game, most of them about combat.
+- More public projects in the vault's comparison of skill packs.
+- Vault note `Working Methods From Shared Projects`: how creators rebuild references, lay out weapons, package effects and mix sound. Own words, untested.
+
 ## [1.2.0] - 2027-01-02
 
 ### Added

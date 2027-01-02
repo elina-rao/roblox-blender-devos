@@ -45,7 +45,8 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `roblox-template/` | Rojo game template: pinned tools, `Guard` input checks, an example job remote, unit tests, `roblox-template/scripts/dev.sh` |
 | `vault/` | The reference vault (see below) |
 | `scripts/` | `check.sh` (runs every check), `install.py`, `check_updates.py`, `check_note_code.py`, `sync_vault.sh`, `vault_search_eval.py`, `build_vault_release.sh` |
-| `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins |
+| `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins and 8 optional community packs |
+| `third-party/` | Community skill packs and five Luau modules, each with its own licence and source commit |
 
 `docs/README.md` maps each document to what it's for.
 
@@ -137,6 +138,40 @@ To get new versions, see [Keep it up to date](#keep-it-up-to-date). You can also
 | `roblox-animation`, `roblox-audio`, `roblox-vfx` | Animation, sound, effects |
 
 For example: `/plugin install roblox-coding@roblox-blender-devos`. The topic plugins come from the Roblox Obsidian Vault by Filhao2019 (MIT).
+
+#### Optional community packs
+
+These are other people's skills, copied with their licences so you do not have to find them one by one. None is installed by default. Install only what you need, because every skill adds to what Claude loads at the start.
+
+| Plugin | Skills | Source | Licence |
+|---|---|---|---|
+| `ashexplained-roblox-skills` | 40 | [AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) | MIT |
+| `blender-agent-skills` | 28 | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | MIT |
+| `syphodev-roblox-skills` | 18 | [SyphoDev-yt/roblox-ai-skills](https://github.com/SyphoDev-yt/roblox-ai-skills) | own free licence |
+| `xyzin-r6-animation` | 1 | [XyzinNyan/Xyzins-R6-Animation-skill](https://github.com/XyzinNyan/Xyzins-R6-Animation-skill) | MIT |
+| `illusion-input-action-system` | 1 | [IllusionAC/Illusion-InputActionSystem](https://github.com/IllusionAC/Illusion-InputActionSystem) | MIT |
+| `vfxskill` | 1 | [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | MIT |
+| `get-references` | 1 | [flabagizza/get-references](https://github.com/flabagizza/get-references) | MIT |
+| `vibecheck` | 1 | [flabagizza/vibecheck](https://github.com/flabagizza/vibecheck) | MIT |
+| `roblox-lighting-eureka` | 1 | [cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-](https://github.com/cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-) | MIT |
+| `roblox-mobile-ui` | 2 | [16kfrosty123-eng/roblox-mobile-ui-skills](https://github.com/16kfrosty123-eng/roblox-mobile-ui-skills) | MIT |
+| `roblox-art-pipeline` | 13 | [arcade-kitten/roblox-art-pipeline](https://github.com/arcade-kitten/roblox-art-pipeline) | MIT |
+| `roblox-design-critic` | 5 | [arcade-kitten/roblox-design-critic](https://github.com/arcade-kitten/roblox-design-critic) | MIT |
+| `blender-roblox-models` | 2 | [christineandblake17-coder/blender-roblox-skills](https://github.com/christineandblake17-coder/blender-roblox-skills) | MIT |
+| `roblox-icon-generator` | 1 | [mvvthw/roblox-icon-generator](https://github.com/mvvthw/roblox-icon-generator) | MIT |
+| `figma-to-roblox-ui` | 1 | [xtrair/figma-to-roblox-ui](https://github.com/xtrair/figma-to-roblox-ui) | MIT |
+| `gamedoctor` | 1 | [developingBAT/GameDoctor](https://github.com/developingBAT/GameDoctor) | MIT |
+| `roblox-glow-vfx` | 1 | [JLKunakorn/roblox-glow-vfx](https://github.com/JLKunakorn/roblox-glow-vfx) | MIT |
+| `roblox-r15-animator` | 1 | [JLKunakorn/roblox-r15-animator](https://github.com/JLKunakorn/roblox-r15-animator) | MIT |
+| `stylized-character-modeling` | 1 | [lelouchsvg/zekes-3d-modeling-skill](https://github.com/lelouchsvg/zekes-3d-modeling-skill) | MIT |
+| `roblox-3d-design` | 2 | [mjclavillas/roblox-3d-design-skills](https://github.com/mjclavillas/roblox-3d-design-skills) | MIT |
+| `game-tri-optimizer` | 1 | free download, no public repository found | MIT |
+
+For example: `/plugin install blender-agent-skills@roblox-blender-devos`. If you already have one of them in `~/.claude/skills/`, keep only one copy. They were scanned for malware and searched for hidden instructions, but not tested here.
+
+`third-party/vaults/voxel-animal-pipeline/` is a separate Obsidian vault with tools for making voxel animals, from concept sheet to Roblox export. It is not a plugin: open that folder on its own and start with `000 Start Here.md`.
+
+`third-party/vaults/roblox-game-making-vault/` is another separate vault, with 404 notes on planning, building and releasing a small game, most of them about combat. Open it on its own and start with `00 Start Here.md`.
 
 ### Option A2: install in Codex (OpenAI, works with a ChatGPT plan)
 

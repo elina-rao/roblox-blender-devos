@@ -11,3 +11,6 @@
 *.mp4 binary
 *.mp3 binary
 *.ogg binary
+
+# Other people's files stay byte for byte as published
+third-party/** -text linguist-vendored

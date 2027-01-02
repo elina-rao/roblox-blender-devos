@@ -1,0 +1,10 @@
+{
+  "name": "roblox-art-pipeline",
+  "version": "0.0.0+1b9b8a9",
+  "description": "13 short skills for art direction, interiors, map layout, light presets, model specs, sound and clips. Third-party pack by arcade-kitten.",
+  "author": {
+    "name": "arcade-kitten"
+  },
+  "repository": "https://github.com/arcade-kitten/roblox-art-pipeline",
+  "license": "MIT"
+}

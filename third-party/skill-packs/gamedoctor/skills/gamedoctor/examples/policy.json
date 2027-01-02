@@ -1,0 +1,10 @@
+{
+  "studs": 0.02,
+  "degrees": 0.25,
+  "allow": ["/Workspace/Block/Garden"],
+  "protect": ["/Workspace/Block/Cafe", "/Workspace/Block/Road"],
+  "zones": [
+    {"id":"Front entry", "pos":[-5,3,4],"size":[6,6,8]},
+    {"id":"Pickup lane", "pos":[14,3,-3],"size":[7,6,28]}
+  ]
+}

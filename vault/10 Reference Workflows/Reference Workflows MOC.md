@@ -57,5 +57,6 @@ The reviewed izzyfrm repository is a media collection, not an installable plugin
 - [[Evidence and Quality Review]] · [[Evidence Record]] — explicit evidence and acceptance results.
 
 - [[Public Vaults and Skill Packs Compared 2026-12-28]]: which public packs to adopt, adapt, watch or skip
+- [[Working Methods From Shared Projects]]: rebuild-and-compare, weapon layout, effect modules, projectile formula and a frequency guide
 
 Links: [[Reference Workflows MOC]] · [[Visual References MOC]] · [[00 Home]]
