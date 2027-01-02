@@ -7,7 +7,7 @@ description: "Roblox game design: virality, core loops, retention, monetization,
 
 Roblox game design: virality, core loops, retention, monetization, onboarding, thumbnails, live ops, level design and economy. Use when planning or reviewing a Roblox game concept or system design.
 
-This skill bundles 166 notes from the Roblox Obsidian Vault under `references/`.
+This skill bundles 167 notes from the Roblox Obsidian Vault under `references/`.
 
 ## How to use
 

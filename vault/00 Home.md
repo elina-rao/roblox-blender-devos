@@ -50,6 +50,7 @@ Seven stubs expanded: [[Data Saving and Player Profiles]], [[Networking and Remo
 
 ## Quick paths
 
+- **Any game, with its models?** [[All-in-One Game and Model Guide]] points to the right notes for each game type.
 - **Starting a new game?** [[What Every Roblox Game Needs]] → [[Core Gameplay Loops]] → [[Genre Playbooks]] → the matching game profiles.
 - **Want it to go viral?** [[What Makes a Roblox Game Go Viral]] → [[Thumbnails Icons and Titles]] → [[Live Ops and Update Cadence]].
 - **Making a steal/collect tycoon?** [[Steal and Collect Tycoon Formula]] → [[Steal and Base Systems]] → [[Steal a Brainrot]] · [[Steal An Egg]] · [[Grow a Garden]].

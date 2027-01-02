@@ -22,6 +22,7 @@ Map of content for the 3D Assets and Models folder: how top Roblox games look, w
 - [[Characters Pets and Creatures]] — collectible design, rarity reads, rigs, monsters
 - [[Free and Paid Asset Sources]] — license cheat sheet and backdoor warnings
 - [[Voxel and Brainrot Model Style]] — voxel, Part-built and low-poly routes for the brainrot look, style rules, and a Blender voxel-to-GLB script
+- [[All-in-One Game and Model Guide]] — which model notes fit each game type, and the AI-to-Blender steps
 - [[Third Party Asset Intake Review]] · [[Asset Intake Record]] — passive provenance, script/permission and unresolved-risk review worksheets
 - [[3D Asset References]] — large categorized link library
 

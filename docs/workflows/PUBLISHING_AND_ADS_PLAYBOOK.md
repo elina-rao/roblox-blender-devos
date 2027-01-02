@@ -51,6 +51,13 @@ All of the above is CREATOR CLAIM. From the vault's notes on the Roblox docs (`S
 - Plays can take up to 48 hours to show. At $5 to $12 a day each thumbnail gets only $1 to $2, so do not judge on day one.
 - Ads do not change the Recommended for You ranking. Retention has to earn that.
 
+**Other creators** (CREATOR CLAIM, sources in `vault/02 Game Design/All-in-One Game and Model Guide.md`):
+
+- Test thumbnails first: Plays, lifetime budget, $10 over two days. Aim for at least 2% CTR.
+- Give the game 8 to 12 days of ads before calling it a flop.
+- Retention from ad players is lower than from the home page (3% against 11% D1 in one game). Judge each source on its own before you use the 70th percentile rule.
+- One creator skips the engagement campaign now that the threshold is 100, except for kid-focused games. LihFolk's order stays the default here. Plays first is worth a test for games aimed at older players.
+
 No ad money: post organic TikToks of the game.
 
 ## 5. Read the numbers
@@ -58,7 +65,7 @@ No ad money: post organic TikToks of the game.
 | You see | Likely cause | Do |
 |---|---|---|
 | Low CTR (he had under 1% with seven thumbnails) | Weak idea or weak thumbnails | Try new thumbnails. Still low: change the idea |
-| Good CTR, low retention | Core loop or bugs | Stop scaling, fix the game |
+| Good CTR, low retention | Mostly ad players, or the core loop or bugs | Check retention by source. If home page players leave too, stop scaling and fix the game |
 | Good CTR, good retention | It works | Raise the budget in steps |
 
 ## 6. Brainrot and steal-a-X games
