@@ -65,10 +65,17 @@ Licence and size read through the GitHub API. The code was not read, except for 
 | Project | Licence | Verdict | Why |
 |---|---|---|---|
 | [Vel136/Vetra](https://github.com/Vel136/Vetra) | MIT | **WATCH** | projectiles from a formula, with separate server and client solvers |
+| [Vel136/Grove](https://github.com/Vel136/Grove) | MIT | **WATCH** | octree: find things near a point in 3D |
+| [Vel136/Meadow](https://github.com/Vel136/Meadow) | MIT | **WATCH** | quadtree: the same in 2D |
+| [Vel136/Stratix](https://github.com/Vel136/Stratix) | MIT | **WATCH** | hierarchical state machine |
+| [Vel136/Fluix](https://github.com/Vel136/Fluix) | MIT | **WATCH** | object pool that grows and shrinks with use |
+| [Vel136/Heln](https://github.com/Vel136/Heln) | MIT | **WATCH** | plays KeyframeSequence animations from code |
+| [Vel136/Motix](https://github.com/Vel136/Motix) | MIT | **WATCH** | animation controller |
 | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | MIT | **WATCH** | 190 Blender skills; likely overlap with the bundled pack |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 | **WATCH** | a checker for skills |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | **WATCH** | large collection for several engines |
 | [TemporaryLooker22/Stud-UI-Clean-Roblox](https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox) | MIT | **SKIP copying** | its README says it was measured from a shipped simulator and does not say who owns that game |
+| [NoobIsCool0/UI-Icon-Pack-Catalog](https://github.com/NoobIsCool0/UI-Icon-Pack-Catalog) | no licence file | **SKIP copying** | over 1,500 interface icons collected from several artists; ask each artist before you share them |
 | [SnowSable/Roblox-VFX-Skill](https://github.com/SnowSable/Roblox-VFX-Skill) | own licence | **SKIP copying** | not an open licence |
 
 ## Ideas taken from them (own words, own code)
