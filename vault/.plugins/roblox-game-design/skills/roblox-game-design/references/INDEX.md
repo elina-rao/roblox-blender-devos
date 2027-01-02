@@ -1,5 +1,6 @@
 # roblox-game-design note index
 
+- [All-in-One Game and Model Guide](<All-in-One Game and Model Guide.md>) [researched] — One start page for any Roblox game and the models it needs. Pick the game type, open the notes it names, then use the build, model and ad lessons below. Full genre detail is in [[Genre Playbooks]].
 - [Core Gameplay Loops](<Core Gameplay Loops.md>) [researched] — A core loop is the repeating cycle everything else hangs on. Roblox's design docs define it as three parts: the minute-to-minute interaction, the most repeated actions (usually the defining mechanic),
 - [Game Design MOC](<Game Design MOC.md>) [researched] — Map of the `02 Game Design/` folder: what makes top Roblox games spread, loop, retain and earn, grounded in the 27 games of [[Top Games Chart 2026-11-02]] and Roblox's official creator docs. Read in t
 - [Game Design References](<Game Design References.md>) [researched] — Categorized link library for everything cited or surfaced while researching the [[Game Design MOC]] folder. Source quality is marked: **official** (Roblox docs, staff posts, filings), **press** (news 

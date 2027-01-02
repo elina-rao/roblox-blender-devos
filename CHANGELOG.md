@@ -5,8 +5,11 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+## [1.1.1] - 2027-01-02
+
 ### Added
 - `docs/workflows/PUBLISHING_AND_ADS_PLAYBOOK.md`: idea choice, all-ages threshold, ad setup, reading the stats, and brainrot games. Based on a creator's video, with Roblox's own rules marked separately. The `vault-research` skill points to it.
+- Vault note `All-in-One Game and Model Guide`: one start page for every game type and its models, with lessons from six creator videos on AI building, Blender models, ads and sales. Linked from Home, the Game Design and 3D Assets maps, and the `vault-research` skill.
 
 ## [1.1.0] - 2026-12-29
 

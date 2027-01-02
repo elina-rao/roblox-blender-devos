@@ -40,6 +40,7 @@ Map of the `02 Game Design/` folder: what makes top Roblox games spread, loop, r
 | [[Roblox Discovery Algorithm and Metrics]] | Signals, metrics glossary, ads, payouts, platform context |
 | [[Social Features and Multiplayer Hooks]] | Trading, invites, social proof, server size, anti-grief |
 | [[What Every Roblox Game Needs]] | Eleven-section go/no-go launch checklist |
+| [[All-in-One Game and Model Guide]] | Start page for every game type and its models, with creator lessons on building, models, ads and sales |
 | [[Genre Playbooks]] | 13 genre playbooks with exemplars, loops, monetization and risks |
 | [[Game Design References]] | Link library by source type |
 
