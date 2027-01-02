@@ -11,9 +11,12 @@ Bundled third-party work keeps its own licence; see CREDITS.md:
 - vault/ (Roblox Obsidian Vault by Filhao2019): MIT, vault/LICENSE
 - vault/11 LihFolk V2 (LihFolk Vault V2 by LihFolk): CC BY 4.0
 - Roblox documentation media in vault/_Media/Roblox: CC BY 4.0
-- third-party/: each folder has its own licence file. All are MIT except
-  third-party/skill-packs/syphodev-roblox-skills, which may not be sold, and
-  the notes and images in third-party/vaults/voxel-animal-pipeline (CC BY 4.0).
+- third-party/: each folder has its own licence file, except
+  third-party/vaults/roblox-game-making-vault, which has none: its own credits
+  page says it is free to use and share (see SOURCE.md there). The others are
+  MIT except third-party/skill-packs/syphodev-roblox-skills, which may not be
+  sold, and the notes and images in third-party/vaults/voxel-animal-pipeline
+  (CC BY 4.0).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
