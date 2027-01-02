@@ -53,6 +53,7 @@ Copied on 2 January 2027, from their public repositories unless the table says o
 | `third-party/luau/raycast-hitbox/` (melee hit detection with raycasts) | [Swordphin/raycastHitboxRbxl](https://github.com/Swordphin/raycastHitboxRbxl) by Swordphin | `ed076f39` | MIT |
 | `third-party/luau/spr/` (spring-based motion for any property) | [fraktality/spr](https://github.com/fraktality/spr) by fraktality | `665be172` | MIT |
 | `third-party/vaults/voxel-animal-pipeline/` (Obsidian vault and tools for voxel animals) | Voxel Animal Pipeline 0.1.0 by the Voxel Animal Pipeline authors; free download, no public repository found | file hash in `SOURCE.md` | code MIT, notes and images [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); examples under another licence left out |
+| `third-party/vaults/roblox-game-making-vault/` (Obsidian vault about small games and combat) | Roblox Game Making Vault by its authors; free download, no public repository found. Adapts parts of [LihFolk Vault V2](https://github.com/lihfolk-cy/v2-vault) (CC BY 4.0) | file hash in `SOURCE.md` | free to use and share, by its own statement |
 
 - **SyphoDev Roblox Skills** come from the SyphoDev YouTube channel: https://www.youtube.com/@SyphoDev. They are free to use and share with that link. They may **not** be sold or put in a paid bundle, so this folder is not under this repository's MIT licence. Its `THIRD_PARTY_NOTICES.txt` covers the projects it builds on.
 

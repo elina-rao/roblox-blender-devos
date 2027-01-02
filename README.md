@@ -171,6 +171,8 @@ For example: `/plugin install blender-agent-skills@roblox-blender-devos`. If you
 
 `third-party/vaults/voxel-animal-pipeline/` is a separate Obsidian vault with tools for making voxel animals, from concept sheet to Roblox export. It is not a plugin: open that folder on its own and start with `000 Start Here.md`.
 
+`third-party/vaults/roblox-game-making-vault/` is another separate vault, with 404 notes on planning, building and releasing a small game, most of them about combat. Open it on its own and start with `00 Start Here.md`.
+
 ### Option A2: install in Codex (OpenAI, works with a ChatGPT plan)
 
 Codex reads the same plugin files, so no extra setup is needed:
