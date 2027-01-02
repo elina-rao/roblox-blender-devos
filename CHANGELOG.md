@@ -8,6 +8,7 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 ### Added
 - `third-party/`: eight optional community skill packs (91 skills) and two Luau modules, each with its own licence and source commit. They are separate plugins; none is installed by default.
 - More public projects in the vault's comparison of skill packs.
+- Vault note `Working Methods From Shared Projects`: how creators rebuild references, lay out weapons, package effects and mix sound. Own words, untested.
 
 ## [1.2.0] - 2027-01-02
 
