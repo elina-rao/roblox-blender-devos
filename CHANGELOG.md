@@ -5,6 +5,9 @@ Entries for 1.0.0 and earlier were written on the day of the release; they are k
 
 ## [Unreleased]
 
+### Added
+- `docs/workflows/PUBLISHING_AND_ADS_PLAYBOOK.md`: idea choice, all-ages threshold, ad setup, reading the stats, and brainrot games. Based on a creator's video, with Roblox's own rules marked separately.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added
