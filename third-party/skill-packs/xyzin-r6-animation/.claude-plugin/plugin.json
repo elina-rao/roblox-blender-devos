@@ -1,0 +1,10 @@
+{
+  "name": "xyzin-r6-animation",
+  "version": "0.0.0+d4fc526",
+  "description": "R6 character animation from a reference, with pose checks and export to Roblox. Third-party skill by Xyzin.",
+  "author": {
+    "name": "Xyzin"
+  },
+  "repository": "https://github.com/XyzinNyan/Xyzins-R6-Animation-skill",
+  "license": "MIT"
+}

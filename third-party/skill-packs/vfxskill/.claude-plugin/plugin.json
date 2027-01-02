@@ -1,0 +1,10 @@
+{
+  "name": "vfxskill",
+  "version": "0.0.0+f17b9a6",
+  "description": "Roblox VFX skill: references, templates and texture tools. Third-party skill by adnvli.",
+  "author": {
+    "name": "adnvli"
+  },
+  "repository": "https://github.com/adnvli/vfxskill",
+  "license": "MIT"
+}

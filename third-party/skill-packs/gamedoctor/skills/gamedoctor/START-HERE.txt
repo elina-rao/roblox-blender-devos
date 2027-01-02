@@ -1,0 +1,20 @@
+GameDoctor v0.1.0 | Optional local live smoke test
+Requires Node.js 20+ on the same Windows PC or Mac as Studio.
+
+1. Leave all current projects alone. Open a NEW blank Baseplate, unpublished.
+2. In Studio, Assistant > ... > Settings > MCP Servers, enable Studio as MCP server
+   if needed. ChatGPT Quick Connect is optional for this standalone test.
+3. Run Baseplate-Windows.cmd or Baseplate-Mac.command from the extracted folder.
+   Terminal alternative: node baseplate-check.mjs
+4. Inspect the local Studio list and supply only the exact studio_id of the
+   new Baseplate. If the list is ambiguous, press Enter to cancel. Never select
+   an existing project. Confirm the selected window by typing BASEPLATE.
+5. The program reads the named part twice and tests a synthetic movement on an
+   in-memory clone. Results print in the terminal. Share only PASS or STOP
+   lines after checking them for private information.
+
+The launcher requires a structured Studio list and checks for a unique,
+unsaved Edit window before each read. Confirm the blank template yourself.
+The launcher also checks the returned place ID after reading. No API key,
+installation, scene writes or snapshot files are required.
+Live part capture is experimental. Both PASS lines are required.

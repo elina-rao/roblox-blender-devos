@@ -1,0 +1,10 @@
+{
+  "name": "illusion-input-action-system",
+  "version": "0.0.0+6399ffd",
+  "description": "Skill and Luau module for Roblox's Input Action System: rebinding, conflicts, saving keybinds. Third-party pack by Illusion.",
+  "author": {
+    "name": "Illusion"
+  },
+  "repository": "https://github.com/IllusionAC/Illusion-InputActionSystem",
+  "license": "MIT"
+}

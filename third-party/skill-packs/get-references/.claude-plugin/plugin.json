@@ -1,0 +1,10 @@
+{
+  "name": "get-references",
+  "version": "0.0.0+2148636",
+  "description": "Finds and sorts reference images before modelling. Third-party skill by flabagizza.",
+  "author": {
+    "name": "flabagizza"
+  },
+  "repository": "https://github.com/flabagizza/get-references",
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "blender-roblox-models",
+  "version": "0.0.0+ca6e9ea",
+  "description": "Two skills: Roblox models and moving characters built in Blender. The no-upload Studio preview script is for Windows only. Third-party pack by christineandblake17-coder.",
+  "author": {
+    "name": "christineandblake17-coder"
+  },
+  "repository": "https://github.com/christineandblake17-coder/blender-roblox-skills",
+  "license": "MIT"
+}

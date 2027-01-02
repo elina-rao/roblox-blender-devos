@@ -1,0 +1,10 @@
+{
+  "name": "stylized-character-modeling",
+  "version": "0.0.0+d9d7c8f",
+  "description": "Stylized 3D models in Blender from reference art, checked against the reference silhouette. Third-party pack by lelouchsvg.",
+  "author": {
+    "name": "lelouchsvg"
+  },
+  "repository": "https://github.com/lelouchsvg/zekes-3d-modeling-skill",
+  "license": "MIT"
+}

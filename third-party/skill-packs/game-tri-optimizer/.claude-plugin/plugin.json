@@ -1,0 +1,9 @@
+{
+  "name": "game-tri-optimizer",
+  "version": "0.0.0",
+  "description": "Cuts the triangles of a 3D model in Blender and shows before and after pictures. Third-party pack by the authors of game-tri-optimizer.",
+  "author": {
+    "name": "the authors of game-tri-optimizer"
+  },
+  "license": "MIT"
+}

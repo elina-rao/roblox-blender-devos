@@ -1,0 +1,10 @@
+{
+  "name": "roblox-glow-vfx",
+  "version": "0.0.0+79036ec",
+  "description": "Glowing slash and hit effects from flipbook textures it makes itself. Third-party pack by JLKunakorn.",
+  "author": {
+    "name": "JLKunakorn"
+  },
+  "repository": "https://github.com/JLKunakorn/roblox-glow-vfx",
+  "license": "MIT"
+}

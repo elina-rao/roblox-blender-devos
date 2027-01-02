@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js World Design"
+  short_description: "Build image-matched worlds with Blender-ready exports"
+  default_prompt: "Use $threejs-world-design to build a 3D world from my brief or reference image and export a runnable Three.js project plus a Blender-compatible GLB."

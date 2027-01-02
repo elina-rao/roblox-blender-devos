@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roblox 3D Asset Forge"
+  short_description: "Forge rigged Roblox assets with Three.js previews"
+  default_prompt: "Use $roblox-3d-asset-forge to build or repair my reference-matched asset, validate its rig and deformation, and export it for the requested runtime."

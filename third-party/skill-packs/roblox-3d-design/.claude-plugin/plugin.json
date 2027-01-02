@@ -1,0 +1,10 @@
+{
+  "name": "roblox-3d-design",
+  "version": "0.0.0+f82026a",
+  "description": "Two skills: Roblox characters, props and equipment built in Three.js and Blender, and 3D worlds matched to a reference image. Third-party pack by mjclavillas.",
+  "author": {
+    "name": "mjclavillas"
+  },
+  "repository": "https://github.com/mjclavillas/roblox-3d-design-skills",
+  "license": "MIT"
+}

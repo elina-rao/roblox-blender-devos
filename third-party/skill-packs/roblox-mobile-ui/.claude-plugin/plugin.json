@@ -1,0 +1,10 @@
+{
+  "name": "roblox-mobile-ui",
+  "version": "0.0.0+9a38773",
+  "description": "Two skills that scale Roblox UI to phones and check that nothing overlaps. Third-party pack by 16kfrosty123-eng.",
+  "author": {
+    "name": "16kfrosty123-eng"
+  },
+  "repository": "https://github.com/16kfrosty123-eng/roblox-mobile-ui-skills",
+  "license": "MIT"
+}

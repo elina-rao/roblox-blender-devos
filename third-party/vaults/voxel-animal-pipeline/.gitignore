@@ -1,0 +1,10 @@
+.obsidian/workspace*.json
+.obsidian/cache
+pipeline.config.json
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/
+.venv/
+venv/
+*.tmp
