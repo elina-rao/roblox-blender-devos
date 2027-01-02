@@ -164,6 +164,8 @@ These are other people's skills, copied with their licences so you do not have t
 | `roblox-glow-vfx` | 1 | [JLKunakorn/roblox-glow-vfx](https://github.com/JLKunakorn/roblox-glow-vfx) | MIT |
 | `roblox-r15-animator` | 1 | [JLKunakorn/roblox-r15-animator](https://github.com/JLKunakorn/roblox-r15-animator) | MIT |
 | `stylized-character-modeling` | 1 | [lelouchsvg/zekes-3d-modeling-skill](https://github.com/lelouchsvg/zekes-3d-modeling-skill) | MIT |
+| `roblox-3d-design` | 2 | [mjclavillas/roblox-3d-design-skills](https://github.com/mjclavillas/roblox-3d-design-skills) | MIT |
+| `game-tri-optimizer` | 1 | free download, no public repository found | MIT |
 
 For example: `/plugin install blender-agent-skills@roblox-blender-devos`. If you already have one of them in `~/.claude/skills/`, keep only one copy. They were scanned for malware and searched for hidden instructions, but not tested here.
 

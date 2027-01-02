@@ -47,6 +47,8 @@ Copied on 2 January 2027, from their public repositories unless the table says o
 | `third-party/skill-packs/roblox-glow-vfx/` | [JLKunakorn/roblox-glow-vfx](https://github.com/JLKunakorn/roblox-glow-vfx) by JLKunakorn | `79036ec2` | MIT |
 | `third-party/skill-packs/roblox-r15-animator/` | [JLKunakorn/roblox-r15-animator](https://github.com/JLKunakorn/roblox-r15-animator) by JLKunakorn | `43f1899c` | MIT |
 | `third-party/skill-packs/stylized-character-modeling/` | [lelouchsvg/zekes-3d-modeling-skill](https://github.com/lelouchsvg/zekes-3d-modeling-skill) by lelouchsvg | `d9d7c8f6` | MIT |
+| `third-party/skill-packs/roblox-3d-design/` | [mjclavillas/roblox-3d-design-skills](https://github.com/mjclavillas/roblox-3d-design-skills) by mjclavillas | `f82026a5` | MIT |
+| `third-party/skill-packs/game-tri-optimizer/` | game-tri-optimizer by its authors; builds on [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) and [itsmesarath/blender-master](https://github.com/itsmesarath/blender-master) | file hash in `SOURCE.md` | MIT |
 | `third-party/luau/lightning-beams/` (lightning bolts made from parts) | [SamyBlue/Lightning-Beams](https://github.com/SamyBlue/Lightning-Beams) by SamyBlue | `406c3b93` | MIT |
 | `third-party/luau/raycast-hitbox/` (melee hit detection with raycasts) | [Swordphin/raycastHitboxRbxl](https://github.com/Swordphin/raycastHitboxRbxl) by Swordphin | `ed076f39` | MIT |
 | `third-party/luau/spr/` (spring-based motion for any property) | [fraktality/spr](https://github.com/fraktality/spr) by fraktality | `665be172` | MIT |

@@ -181,6 +181,18 @@
       "source": "./third-party/skill-packs/stylized-character-modeling",
       "description": "Stylized 3D models in Blender from reference art, checked against the reference silhouette. Third-party pack by lelouchsvg.",
       "license": "MIT"
+    },
+    {
+      "name": "roblox-3d-design",
+      "source": "./third-party/skill-packs/roblox-3d-design",
+      "description": "Two skills: Roblox characters, props and equipment built in Three.js and Blender, and 3D worlds matched to a reference image. Third-party pack by mjclavillas.",
+      "license": "MIT"
+    },
+    {
+      "name": "game-tri-optimizer",
+      "source": "./third-party/skill-packs/game-tri-optimizer",
+      "description": "Cuts the triangles of a 3D model in Blender and shows before and after pictures. Third-party pack by the authors of game-tri-optimizer.",
+      "license": "MIT"
     }
   ]
 }
