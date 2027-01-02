@@ -22,7 +22,7 @@ This project stands on other people's work. Thank you to everyone below.
 - Files: `vault/_Media/Roblox/`, with checksums in `vault/_Data/visual-media-*.json` and per-file attribution in `vault/09 Visual References/Media Attribution and Reuse.md`.
 
 ### Community skill packs and Luau modules
-Copied from their public repositories on 2 January 2027. Each folder has the original licence and a `SOURCE.md` with the full commit and what was left out.
+Copied on 2 January 2027, from their public repositories unless the table says otherwise. Each folder has the original licence and a `SOURCE.md` with the full commit or file hash and what was left out.
 
 | Folder | Source | Commit | Licence |
 |---|---|---|---|
@@ -36,6 +36,7 @@ Copied from their public repositories on 2 January 2027. Each folder has the ori
 | `third-party/skill-packs/vibecheck/` | [flabagizza/vibecheck](https://github.com/flabagizza/vibecheck) by flabagizza | `1de1c772` | MIT |
 | `third-party/luau/illusion-scalemanager/` (UI scaling across screen sizes) | [IllusionAC/Illusion-ScaleManager](https://github.com/IllusionAC/Illusion-ScaleManager) by Illusion | `847e343a` | MIT |
 | `third-party/luau/geometry/` (Bezier curves and geometry helpers) | [JaddenHerron/geometry](https://github.com/JaddenHerron/geometry) by JaddenHerron | `88294813` | MIT |
+| `third-party/vaults/voxel-animal-pipeline/` (Obsidian vault and tools for voxel animals) | Voxel Animal Pipeline 0.1.0 by the Voxel Animal Pipeline authors; free download, no public repository found | file hash in `SOURCE.md` | code MIT, notes and images [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); examples under another licence left out |
 
 - **SyphoDev Roblox Skills** come from the SyphoDev YouTube channel: https://www.youtube.com/@SyphoDev. They are free to use and share with that link. They may **not** be sold or put in a paid bundle, so this folder is not under this repository's MIT licence. Its `THIRD_PARTY_NOTICES.txt` covers the projects it builds on.
 

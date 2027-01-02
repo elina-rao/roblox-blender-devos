@@ -156,6 +156,8 @@ These are other people's skills, copied with their licences so you do not have t
 
 For example: `/plugin install blender-agent-skills@roblox-blender-devos`. If you already have one of them in `~/.claude/skills/`, keep only one copy. They were scanned for malware and searched for hidden instructions, but not tested here.
 
+`third-party/vaults/voxel-animal-pipeline/` is a separate Obsidian vault with tools for making voxel animals, from concept sheet to Roblox export. It is not a plugin: open that folder on its own and start with `000 Start Here.md`.
+
 ### Option A2: install in Codex (OpenAI, works with a ChatGPT plan)
 
 Codex reads the same plugin files, so no extra setup is needed:
