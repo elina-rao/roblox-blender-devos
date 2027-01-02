@@ -1,0 +1,10 @@
+{
+  "name": "roblox-design-critic",
+  "version": "0.0.0+8c9de21",
+  "description": "Five skills for reviewing a game before building it: research, interactivity, HUD, fair monetization. Third-party pack by arcade-kitten.",
+  "author": {
+    "name": "arcade-kitten"
+  },
+  "repository": "https://github.com/arcade-kitten/roblox-design-critic",
+  "license": "MIT"
+}

@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "place": "Sample \u2022 Market Street",
+  "root": "/Workspace/Block",
+  "parts": [
+    {
+      "id": "/Workspace/Block/Cafe/Main hall",
+      "pos": [
+        -5,
+        5.0,
+        -7
+      ],
+      "size": [
+        24,
+        10,
+        14
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Cafe/Side room",
+      "pos": [
+        -19,
+        2.5,
+        -9
+      ],
+      "size": [
+        4,
+        5,
+        10
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Road",
+      "pos": [
+        0,
+        -0.5,
+        13
+      ],
+      "size": [
+        50,
+        1,
+        8
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Tree -21",
+      "pos": [
+        -21,
+        2.5,
+        4
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Tree -16",
+      "pos": [
+        -16,
+        2.5,
+        4
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Tree -11",
+      "pos": [
+        -11,
+        2.5,
+        4
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Tree 1",
+      "pos": [
+        1,
+        2.5,
+        4
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Tree 6",
+      "pos": [
+        6,
+        2.5,
+        4
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Tree 21",
+      "pos": [
+        21,
+        2.5,
+        4
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Garden/Hedge",
+      "pos": [
+        -9,
+        2.5,
+        -18
+      ],
+      "size": [
+        25,
+        5,
+        2
+      ],
+      "solid": true,
+      "alpha": 0
+    },
+    {
+      "id": "/Workspace/Block/Shed",
+      "pos": [
+        22,
+        2.5,
+        -8
+      ],
+      "size": [
+        6,
+        5,
+        10
+      ],
+      "solid": true,
+      "alpha": 0
+    }
+  ]
+}

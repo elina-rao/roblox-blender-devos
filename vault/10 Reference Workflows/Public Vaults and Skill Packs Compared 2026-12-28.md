@@ -59,8 +59,10 @@ Licence and file lists read; scripts scanned for network and shell calls. Nothin
 ### Now bundled as optional plugins
 Copied with their licences into `third-party/` in the repository: AshExplained/roblox-skills, EL4CTEO/blender-skills, SyphoDev-yt/roblox-ai-skills, XyzinNyan/Xyzins-R6-Animation-skill, IllusionAC/Illusion-InputActionSystem, adnvli/vfxskill, flabagizza/get-references and flabagizza/vibecheck. Also two Luau modules: IllusionAC/Illusion-ScaleManager and JaddenHerron/geometry. Scanned for malware and searched for hidden instructions; not tested.
 
+Second batch, same rules: cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-, 16kfrosty123-eng/roblox-mobile-ui-skills, arcade-kitten/roblox-art-pipeline, arcade-kitten/roblox-design-critic, christineandblake17-coder/blender-roblox-skills, mvvthw/roblox-icon-generator, xtrair/figma-to-roblox-ui, developingBAT/GameDoctor, JLKunakorn/roblox-glow-vfx, JLKunakorn/roblox-r15-animator and lelouchsvg/zekes-3d-modeling-skill. Also three Luau modules: SamyBlue/Lightning-Beams, Swordphin/raycastHitboxRbxl and fraktality/spr. Scanned for malware and searched for hidden instructions and risky calls. Not run. In the last skill pack some paths in the text point to an `examples` folder, but its author published those files beside the skill.
+
 ### Linked only
-Licence and size read through the GitHub API. The code was not read, except for Stud-UI-Clean-Roblox.
+Licence and size read through the GitHub API. The code was not read, except for Stud-UI-Clean-Roblox. The rows from n1cohh/vfx-forge to EgoMoose/Rbx-PSD-UI were also scanned for malware and hidden instructions.
 
 | Project | Licence | Verdict | Why |
 |---|---|---|---|
@@ -71,6 +73,22 @@ Licence and size read through the GitHub API. The code was not read, except for 
 | [Vel136/Fluix](https://github.com/Vel136/Fluix) | MIT | **WATCH** | object pool that grows and shrinks with use |
 | [Vel136/Heln](https://github.com/Vel136/Heln) | MIT | **WATCH** | plays KeyframeSequence animations from code |
 | [Vel136/Motix](https://github.com/Vel136/Motix) | MIT | **WATCH** | animation controller |
+| [n1cohh/vfx-forge](https://github.com/n1cohh/vfx-forge) | MIT | **WATCH** | effects from a sentence or a clip, 236 Luau files; large |
+| [TwitchFizzyyyz/roblox-vfx-skill](https://github.com/TwitchFizzyyyz/roblox-vfx-skill) | MIT | **WATCH** | anime-style effects with textures; overlaps the bundled effect packs |
+| [lelouchsvg/fx-beta](https://github.com/lelouchsvg/fx-beta) | MIT | **WATCH** | hand-painted effect textures, and sounds cut from CC0 recordings |
+| [sideicon/roblox-blender-animation-vfx-skill](https://github.com/sideicon/roblox-blender-animation-vfx-skill) | Apache-2.0 | **WATCH** | R15 and R6 animation from a clip; 39 MB |
+| [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | MIT | **WATCH** | 244 pixel-art effects in JavaScript; its skill suggests an installer piped into the shell, so skip that step |
+| [flyxz-studio/Roblox-Monster-Pack](https://github.com/flyxz-studio/Roblox-Monster-Pack) | MIT | **WATCH** | 21 animated monsters in one `.rbxm`; check its scripts before use |
+| [rynalde/biblioteca-fauna](https://github.com/rynalde/biblioteca-fauna) | MIT | **WATCH** | 15 animal models as `.glb`, with the scripts that made them |
+| [archieharris0n/StudUI-Roblox-Skill](https://github.com/archieharris0n/StudUI-Roblox-Skill) | MIT | **WATCH** | stud-style UI library; does not name who drew its 390 icons |
+| [mytomoriapp-collab/roblox-craft-skills](https://github.com/mytomoriapp-collab/roblox-craft-skills) | MIT | **WATCH** | 8 skills tied to the author's own three-agent setup |
+| [realmadafaka/ui-sentinel-roblox](https://github.com/realmadafaka/ui-sentinel-roblox) | MIT | **WATCH** | checks Roblox UI for layout faults |
+| [maisamakife1-ai/studio-scene-audit](https://github.com/maisamakife1-ai/studio-scene-audit) | MIT | **WATCH** | one Luau script that audits a scene |
+| [lukasdevahive/asset-janitor](https://github.com/lukasdevahive/asset-janitor) | MIT | **WATCH** | backs up your own assets; needs an API key |
+| [pts1667/mixamo-2-roblox](https://github.com/pts1667/mixamo-2-roblox) | MIT | **WATCH** | Mixamo animations to Roblox rigs; Mixamo has its own terms |
+| [science6uru/Spritely](https://github.com/science6uru/Spritely) | MIT | **WATCH** | sprite sheets from Blender |
+| [UiUyHerrera/FigmaToRoblox](https://github.com/UiUyHerrera/FigmaToRoblox) | MIT | **WATCH** | Figma plugin to Roblox; installer scripts are for Windows |
+| [EgoMoose/Rbx-PSD-UI](https://github.com/EgoMoose/Rbx-PSD-UI) | MIT | **WATCH** | Photoshop files to Roblox UI; archived since 2021 |
 | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | MIT | **WATCH** | 190 Blender skills; likely overlap with the bundled pack |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 | **WATCH** | a checker for skills |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | **WATCH** | large collection for several engines |

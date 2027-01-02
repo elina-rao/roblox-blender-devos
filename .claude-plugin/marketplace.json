@@ -115,6 +115,72 @@
       "source": "./third-party/skill-packs/vibecheck",
       "description": "Works out what a sound \"feel\" means before any Roblox sound is made. Third-party skill by flabagizza.",
       "license": "MIT"
+    },
+    {
+      "name": "roblox-lighting-eureka",
+      "source": "./third-party/skill-packs/roblox-lighting-eureka",
+      "description": "Roblox light setup and debugging: sun, fog, sky, bloom, day and night, with Luau scripts and named sources. Third-party pack by cramjah-coder.",
+      "license": "MIT"
+    },
+    {
+      "name": "roblox-mobile-ui",
+      "source": "./third-party/skill-packs/roblox-mobile-ui",
+      "description": "Two skills that scale Roblox UI to phones and check that nothing overlaps. Third-party pack by 16kfrosty123-eng.",
+      "license": "MIT"
+    },
+    {
+      "name": "roblox-art-pipeline",
+      "source": "./third-party/skill-packs/roblox-art-pipeline",
+      "description": "13 short skills for art direction, interiors, map layout, light presets, model specs, sound and clips. Third-party pack by arcade-kitten.",
+      "license": "MIT"
+    },
+    {
+      "name": "roblox-design-critic",
+      "source": "./third-party/skill-packs/roblox-design-critic",
+      "description": "Five skills for reviewing a game before building it: research, interactivity, HUD, fair monetization. Third-party pack by arcade-kitten.",
+      "license": "MIT"
+    },
+    {
+      "name": "blender-roblox-models",
+      "source": "./third-party/skill-packs/blender-roblox-models",
+      "description": "Two skills: Roblox models and moving characters built in Blender. The no-upload Studio preview script is for Windows only. Third-party pack by christineandblake17-coder.",
+      "license": "MIT"
+    },
+    {
+      "name": "roblox-icon-generator",
+      "source": "./third-party/skill-packs/roblox-icon-generator",
+      "description": "Draws chunky game icons with a Python script, without an image generator. Third-party pack by mvvthw.",
+      "license": "MIT"
+    },
+    {
+      "name": "figma-to-roblox-ui",
+      "source": "./third-party/skill-packs/figma-to-roblox-ui",
+      "description": "Figma frames to Roblox UI: Scale layout, strokes, corners and image upload steps. Third-party pack by xtrair.",
+      "license": "MIT"
+    },
+    {
+      "name": "gamedoctor",
+      "source": "./third-party/skill-packs/gamedoctor",
+      "description": "Compares a Roblox map before and after an edit and flags parts that changed by mistake. Needs Node 20; replace @DIR@ in the skill with its folder. Third-party pack by developingBAT.",
+      "license": "MIT"
+    },
+    {
+      "name": "roblox-glow-vfx",
+      "source": "./third-party/skill-packs/roblox-glow-vfx",
+      "description": "Glowing slash and hit effects from flipbook textures it makes itself. Third-party pack by JLKunakorn.",
+      "license": "MIT"
+    },
+    {
+      "name": "roblox-r15-animator",
+      "source": "./third-party/skill-packs/roblox-r15-animator",
+      "description": "R15 animations made in Blender one move at a time, with a preview for each. Third-party pack by JLKunakorn.",
+      "license": "MIT"
+    },
+    {
+      "name": "stylized-character-modeling",
+      "source": "./third-party/skill-packs/stylized-character-modeling",
+      "description": "Stylized 3D models in Blender from reference art, checked against the reference silhouette. Third-party pack by lelouchsvg.",
+      "license": "MIT"
     }
   ]
 }

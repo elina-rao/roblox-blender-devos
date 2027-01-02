@@ -1,0 +1,10 @@
+{
+  "name": "roblox-lighting-eureka",
+  "version": "0.0.0+35d6e6c",
+  "description": "Roblox light setup and debugging: sun, fog, sky, bloom, day and night, with Luau scripts and named sources. Third-party pack by cramjah-coder.",
+  "author": {
+    "name": "cramjah-coder"
+  },
+  "repository": "https://github.com/cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-",
+  "license": "MIT"
+}

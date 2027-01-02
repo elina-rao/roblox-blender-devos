@@ -1,0 +1,10 @@
+{
+  "name": "gamedoctor",
+  "version": "0.0.0+c5ea445",
+  "description": "Compares a Roblox map before and after an edit and flags parts that changed by mistake. Needs Node 20; replace @DIR@ in the skill with its folder. Third-party pack by developingBAT.",
+  "author": {
+    "name": "developingBAT"
+  },
+  "repository": "https://github.com/developingBAT/GameDoctor",
+  "license": "MIT"
+}

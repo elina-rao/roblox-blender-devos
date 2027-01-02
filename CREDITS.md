@@ -36,6 +36,20 @@ Copied on 2 January 2027, from their public repositories unless the table says o
 | `third-party/skill-packs/vibecheck/` | [flabagizza/vibecheck](https://github.com/flabagizza/vibecheck) by flabagizza | `1de1c772` | MIT |
 | `third-party/luau/illusion-scalemanager/` (UI scaling across screen sizes) | [IllusionAC/Illusion-ScaleManager](https://github.com/IllusionAC/Illusion-ScaleManager) by Illusion | `847e343a` | MIT |
 | `third-party/luau/geometry/` (Bezier curves and geometry helpers) | [JaddenHerron/geometry](https://github.com/JaddenHerron/geometry) by JaddenHerron | `88294813` | MIT |
+| `third-party/skill-packs/roblox-lighting-eureka/` | [cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-](https://github.com/cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-) by cramjah-coder | `35d6e6cf` | MIT |
+| `third-party/skill-packs/roblox-mobile-ui/` | [16kfrosty123-eng/roblox-mobile-ui-skills](https://github.com/16kfrosty123-eng/roblox-mobile-ui-skills) by 16kfrosty123-eng | `9a38773c` | MIT |
+| `third-party/skill-packs/roblox-art-pipeline/` | [arcade-kitten/roblox-art-pipeline](https://github.com/arcade-kitten/roblox-art-pipeline) by arcade-kitten | `1b9b8a98` | MIT |
+| `third-party/skill-packs/roblox-design-critic/` | [arcade-kitten/roblox-design-critic](https://github.com/arcade-kitten/roblox-design-critic) by arcade-kitten | `8c9de214` | MIT |
+| `third-party/skill-packs/blender-roblox-models/` | [christineandblake17-coder/blender-roblox-skills](https://github.com/christineandblake17-coder/blender-roblox-skills) by christineandblake17-coder | `ca6e9ea2` | MIT |
+| `third-party/skill-packs/roblox-icon-generator/` | [mvvthw/roblox-icon-generator](https://github.com/mvvthw/roblox-icon-generator) by mvvthw | `73381dd3` | MIT |
+| `third-party/skill-packs/figma-to-roblox-ui/` | [xtrair/figma-to-roblox-ui](https://github.com/xtrair/figma-to-roblox-ui) by xtrair | `6d5f376a` | MIT |
+| `third-party/skill-packs/gamedoctor/` | [developingBAT/GameDoctor](https://github.com/developingBAT/GameDoctor) by developingBAT | `c5ea4451` | MIT |
+| `third-party/skill-packs/roblox-glow-vfx/` | [JLKunakorn/roblox-glow-vfx](https://github.com/JLKunakorn/roblox-glow-vfx) by JLKunakorn | `79036ec2` | MIT |
+| `third-party/skill-packs/roblox-r15-animator/` | [JLKunakorn/roblox-r15-animator](https://github.com/JLKunakorn/roblox-r15-animator) by JLKunakorn | `43f1899c` | MIT |
+| `third-party/skill-packs/stylized-character-modeling/` | [lelouchsvg/zekes-3d-modeling-skill](https://github.com/lelouchsvg/zekes-3d-modeling-skill) by lelouchsvg | `d9d7c8f6` | MIT |
+| `third-party/luau/lightning-beams/` (lightning bolts made from parts) | [SamyBlue/Lightning-Beams](https://github.com/SamyBlue/Lightning-Beams) by SamyBlue | `406c3b93` | MIT |
+| `third-party/luau/raycast-hitbox/` (melee hit detection with raycasts) | [Swordphin/raycastHitboxRbxl](https://github.com/Swordphin/raycastHitboxRbxl) by Swordphin | `ed076f39` | MIT |
+| `third-party/luau/spr/` (spring-based motion for any property) | [fraktality/spr](https://github.com/fraktality/spr) by fraktality | `665be172` | MIT |
 | `third-party/vaults/voxel-animal-pipeline/` (Obsidian vault and tools for voxel animals) | Voxel Animal Pipeline 0.1.0 by the Voxel Animal Pipeline authors; free download, no public repository found | file hash in `SOURCE.md` | code MIT, notes and images [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); examples under another licence left out |
 
 - **SyphoDev Roblox Skills** come from the SyphoDev YouTube channel: https://www.youtube.com/@SyphoDev. They are free to use and share with that link. They may **not** be sold or put in a paid bundle, so this folder is not under this repository's MIT licence. Its `THIRD_PARTY_NOTICES.txt` covers the projects it builds on.

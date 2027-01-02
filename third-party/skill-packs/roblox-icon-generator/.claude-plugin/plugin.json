@@ -1,0 +1,10 @@
+{
+  "name": "roblox-icon-generator",
+  "version": "0.0.0+73381dd",
+  "description": "Draws chunky game icons with a Python script, without an image generator. Third-party pack by mvvthw.",
+  "author": {
+    "name": "mvvthw"
+  },
+  "repository": "https://github.com/mvvthw/roblox-icon-generator",
+  "license": "MIT"
+}

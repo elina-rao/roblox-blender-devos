@@ -46,7 +46,7 @@ Everything here was built and tested on a Mac in December 2026. Section 7 shows 
 | `vault/` | The reference vault (see below) |
 | `scripts/` | `check.sh` (runs every check), `install.py`, `check_updates.py`, `check_note_code.py`, `sync_vault.sh`, `vault_search_eval.py`, `build_vault_release.sh` |
 | `.claude-plugin/` | Plugin marketplace: `roblox-devos` plus 11 vault topic plugins and 8 optional community packs |
-| `third-party/` | Community skill packs and two Luau modules, each with its own licence and source commit |
+| `third-party/` | Community skill packs and five Luau modules, each with its own licence and source commit |
 
 `docs/README.md` maps each document to what it's for.
 
@@ -153,6 +153,17 @@ These are other people's skills, copied with their licences so you do not have t
 | `vfxskill` | 1 | [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | MIT |
 | `get-references` | 1 | [flabagizza/get-references](https://github.com/flabagizza/get-references) | MIT |
 | `vibecheck` | 1 | [flabagizza/vibecheck](https://github.com/flabagizza/vibecheck) | MIT |
+| `roblox-lighting-eureka` | 1 | [cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-](https://github.com/cramjah-coder/Roblox-Lighting-CLAUDE-SKILL-Eureka-) | MIT |
+| `roblox-mobile-ui` | 2 | [16kfrosty123-eng/roblox-mobile-ui-skills](https://github.com/16kfrosty123-eng/roblox-mobile-ui-skills) | MIT |
+| `roblox-art-pipeline` | 13 | [arcade-kitten/roblox-art-pipeline](https://github.com/arcade-kitten/roblox-art-pipeline) | MIT |
+| `roblox-design-critic` | 5 | [arcade-kitten/roblox-design-critic](https://github.com/arcade-kitten/roblox-design-critic) | MIT |
+| `blender-roblox-models` | 2 | [christineandblake17-coder/blender-roblox-skills](https://github.com/christineandblake17-coder/blender-roblox-skills) | MIT |
+| `roblox-icon-generator` | 1 | [mvvthw/roblox-icon-generator](https://github.com/mvvthw/roblox-icon-generator) | MIT |
+| `figma-to-roblox-ui` | 1 | [xtrair/figma-to-roblox-ui](https://github.com/xtrair/figma-to-roblox-ui) | MIT |
+| `gamedoctor` | 1 | [developingBAT/GameDoctor](https://github.com/developingBAT/GameDoctor) | MIT |
+| `roblox-glow-vfx` | 1 | [JLKunakorn/roblox-glow-vfx](https://github.com/JLKunakorn/roblox-glow-vfx) | MIT |
+| `roblox-r15-animator` | 1 | [JLKunakorn/roblox-r15-animator](https://github.com/JLKunakorn/roblox-r15-animator) | MIT |
+| `stylized-character-modeling` | 1 | [lelouchsvg/zekes-3d-modeling-skill](https://github.com/lelouchsvg/zekes-3d-modeling-skill) | MIT |
 
 For example: `/plugin install blender-agent-skills@roblox-blender-devos`. If you already have one of them in `~/.claude/skills/`, keep only one copy. They were scanned for malware and searched for hidden instructions, but not tested here.
 
